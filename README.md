@@ -57,11 +57,34 @@ Screenshots from the Access study: travel time and floods.
 
 ![Access page in dark mode](docs/images/access-dark-mode.png)
 
+### Availability and Statistics pages
+
+Captured from the live site in December 2026 (light mode). They show the saved DGHS availability baseline and the published national indicators.
+
+**Availability by area.** Active DGHS listings for the six care tiers, mapped by division (the Availability page has 10 downloadable maps across division, district and upazila).
+
+![Availability page: active listings by care tier, division maps](docs/images/availability-maps.png)
+
+**Six care tiers nationally.** 20,206 active listings in the six selected tiers: community clinics 14,393, union-level facilities 5,245, upazila health complexes 434, urban primary care centres 15, district/general hospitals 60 and tertiary facilities 59. Coordinate availability ranges from 19.9% for union-level facilities to 98.3% for district/general hospitals.
+
+![Availability page: active listings and coordinate availability by care tier](docs/images/availability-care-tiers.png)
+
+**National indicators.** Published 2025 figures from the BBS Statistical Yearbook: 652 government hospitals, 2,898 private hospitals and clinics, 5,592 private diagnostic centres and 71,962 functional hospital beds under DGHS.
+
+![Statistics page: national indicators](docs/images/statistics-national-indicators.png)
+
+**Hospitals per 100,000 residents by division.** For hospitals and health complexes, the rate runs from 6.32 in Khulna to 3.23 in Sylhet (national 4.92). A listing counts a small facility and a large hospital the same.
+
+![Statistics page: hospitals per 100,000 residents by division](docs/images/statistics-division-rates.png)
+
+These screenshots are 800 px wide because they were captured from a browser pane; the Access screenshots above are 1600 px wide.
+
 ## Information and sources
 
 Statistics use the adjusted **2022 census population** as a baseline. Facility availability is not the same as travel-time access or quality of care. See [sources, definitions and reproducibility](docs/STATISTICS.md).
 
-The initial DGHS directory contains **39,442 institutions** and **62 public report
+The initial DGHS directory contains **39,442 institutions** (39,438 active; four are
+inactive, and the live Statistics and Access pages count active records) and **62 public report
 fields** per record. **28,464** records currently pass the Bangladesh national-boundary check.
 **915** outside-boundary coordinates are withheld from maps and routes; their
 original values and all institution records remain available for review. Another
