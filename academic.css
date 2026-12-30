@@ -87,7 +87,7 @@ html[lang="bn"] table[data-table] caption::before{content:"সারণি " cou
 .analysis-table thead th:not(:first-child){text-align:right}
 
 /* Headline figures: a ruled row */
-.atlas-kpis,.analysis-kpis,.stat-kpis,.overview-stats{gap:0 32px;border:solid var(--line);border-width:1px 0;border-radius:0;background:none;padding:20px 0;margin:0 0 32px}
+.atlas-kpis,.analysis-kpis,.stat-kpis,.overview-stats{gap:24px 32px;border:solid var(--line);border-width:1px 0;border-radius:0;background:none;padding:20px 0;margin:0 0 32px}
 .atlas-kpis,.analysis-kpis{border-width:0;margin:0;padding:8px 0 32px}.analysis-kpis{padding-top:16px}.analysis-jump{border-bottom:0;margin:0}
 .stat-kpis{margin:24px 0 32px}
 .atlas-kpis article,.analysis-kpis article,.stat-kpi{background:none;border:0;border-radius:0;padding:0}
