@@ -3,12 +3,12 @@
 .atlas-intro{max-width:900px}
 .atlas-intro h1{font-size:clamp(2rem,4vw,3.4rem);line-height:1.13;margin:14px 0 20px}
 .atlas-main p{line-height:1.65}
-.atlas-note{background:#f0f5f2;border-left:3px solid #708f80;padding:12px 16px;font-size:.93rem}
+.atlas-note{background:#f0f5f2;border-left:3px solid #708f80;padding:12px 16px;font-size:1rem}
 .atlas-jump{display:flex;flex-wrap:wrap;gap:22px;padding:20px 0;border-bottom:1px solid #d4e1da}
 .atlas-panel{margin-top:30px;padding:25px;background:#fff;border:1px solid #d4e1da;border-radius:8px;scroll-margin-top:20px}
 .atlas-panel h2{font-size:1.45rem;margin:0 0 16px}
 .atlas-filters{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:20px 0}
-.atlas-main label{display:flex;flex-direction:column;gap:7px;font-size:.86rem;font-weight:600}
+.atlas-main label{display:flex;flex-direction:column;gap:7px;font-size:.9375rem;font-weight:600}
 .atlas-main select,.atlas-main input[type=search],.atlas-main input[type=number]{padding:10px;border:1px solid #91aca0;border-radius:4px;background:white;max-width:100%;min-height:42px}
 .atlas-main select{max-width:320px}
 .atlas-main button{padding:9px 14px;border:1px solid #9bb2a7;background:#f8faf8;color:#214a3c;border-radius:4px;cursor:pointer;min-height:40px}
@@ -17,7 +17,7 @@
 .atlas-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
 .atlas-kpis article{padding:16px;background:#f3f7f4;border-top:3px solid #39745d}
 .atlas-kpis strong{display:block;font-size:1.9rem;font-variant-numeric:tabular-nums}
-.atlas-kpis span{font-size:.8rem}
+.atlas-kpis span{font-size:.9375rem}
 .atlas-main details{margin:18px 0}
 .atlas-main summary{cursor:pointer;font-weight:600}
 .atlas-main [hidden]{display:none!important}
@@ -29,22 +29,22 @@
    Everything else reuses charts.css. */
 .atlas-map-row { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; margin: 16px 0 24px; }
 #atlas-map { height: 620px; border: 1px solid #d9e3db; border-radius: 8px; background: #f7f8f4; }
-.atlas-detail { border: 1px solid #d9e3db; border-radius: 8px; background: #fff; padding: 16px; font-size: 13px; align-self: start; }
-.atlas-detail h3 { margin: 0 0 10px; font-size: 16px; }
+.atlas-detail { border: 1px solid #d9e3db; border-radius: 8px; background: #fff; padding: 16px; font-size: 15px; align-self: start; }
+.atlas-detail h3 { margin: 0 0 10px; font-size: 17px; }
 .atlas-detail dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 10px; }
 .atlas-detail dt { color: #5e756c; }
 .atlas-detail dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: #21473f; }
-.choropleth-legend { background: rgba(255, 255, 255, 0.95); padding: 8px 10px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15); font: 11px/1.5 Montserrat,system-ui, sans-serif; color: #21473f; max-width: 220px; }
+.choropleth-legend { background: rgba(255, 255, 255, 0.95); padding: 8px 10px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15); font: 13px/1.5 "Source Sans 3",system-ui, sans-serif; color: #21473f; max-width: 220px; }
 .choropleth-legend strong { display: block; margin-bottom: 4px; }
 .choropleth-legend span { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
 .choropleth-legend i { width: 14px; height: 10px; border-radius: 2px; flex: none; border: 1px solid rgba(0, 0, 0, 0.08); }
 #atlas-main .analysis-table { overflow-x: auto; margin: 16px 0; }
-#atlas-main .analysis-table table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+#atlas-main .analysis-table table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
 #atlas-main .analysis-table th, #atlas-main .analysis-table td { padding: 7px 9px; border-bottom: 1px solid #e3ebe5; text-align: right; }
 #atlas-main .analysis-table th[scope="row"], #atlas-main .analysis-table thead th:first-child { text-align: left; }
-#atlas-main .analysis-table caption { text-align: left; font-size: 12px; color: #5e756c; padding-bottom: 6px; }
+#atlas-main .analysis-table caption { text-align: left; font-size: 14px; color: #5e756c; padding-bottom: 6px; }
 #atlas-main .figure-card { margin-bottom: 16px; }
-#atlas-main .analysis-downloads { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 12px 0; font-size: 13px; }
+#atlas-main .analysis-downloads { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 12px 0; font-size: 15px; }
 #atlas-main input[type="search"] { width: 100%; }
 @media (max-width: 900px) {
   .atlas-map-row { grid-template-columns: 1fr; }
@@ -53,7 +53,7 @@
 }
 .atlas-methods { padding-left: 18px; line-height: 1.6; }
 .atlas-methods li { margin-bottom: 8px; }
-.atlas-code { margin: -6px 0 10px; font-size: 12px; color: #5e756c; font-variant-numeric: tabular-nums; }
+.atlas-code { margin: -6px 0 10px; font-size: 14px; color: #5e756c; font-variant-numeric: tabular-nums; }
 #atlas-map.loading { opacity: 0.55; transition: opacity 0.2s; }
 .atlas-filters label span { font-weight: 600; }
 .figure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }

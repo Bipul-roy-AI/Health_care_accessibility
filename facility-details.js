@@ -67,9 +67,9 @@
       if (!f.registry) source.append(create('p', this.t('locationQuality')), create('p', this.t('dghsNoMatch')), externalLink(this.t('dghsRegistry'), registryURL));
       else source.append(create('p', this.t('registryCoordinateQuality')), create('p', this.t('moreOfficialDetails')));
       const meta = create('dl', null, 'details-grid'); this.row(meta, 'sourceType', f.registry ? this.t('dghsSource') : this.t('osmSource'));
-      if (f.retrievedAt) this.row(meta, 'fetchedOn', new Date(f.retrievedAt).toLocaleString());
+      if (f.retrievedAt) this.row(meta, 'fetchedOn', new Date(f.retrievedAt).toLocaleDateString(document.documentElement.lang === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
       if (f.osmSnapshot) this.row(meta, 'osmSnapshot', f.osmSnapshot);
-      if (f.registry?.profileRetrievedAt) this.row(meta, 'profileSnapshot', new Date(f.registry.profileRetrievedAt).toLocaleString());
+      if (f.registry?.profileRetrievedAt) this.row(meta, 'profileSnapshot', new Date(f.registry.profileRetrievedAt).toLocaleDateString(document.documentElement.lang === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
       source.append(meta); content.append(source);
       const raw = create('details', null, 'details-raw'); raw.append(create('summary', this.t('allSourceFields')));
       const table = create('table'); const head = create('thead'); const heading = create('tr'); heading.append(create('th', this.t('field')), create('th', this.t('value'))); head.append(heading); const body = create('tbody');

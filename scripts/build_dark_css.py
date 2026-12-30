@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCES = ["styles.css", "atlas.css", "accessibility.css", "analysis.css", "statistics.css", "charts.css",
+SOURCES = ["styles.css", "atlas.css", "accessibility.css", "analysis.css", "statistics.css", "charts.css", "academic.css",
            "vendor/leaflet/leaflet.css", "vendor/markercluster/MarkerCluster.css", "vendor/markercluster/MarkerCluster.Default.css"]
 OUT = ROOT / "dark.css"
 DARK = 'html[data-theme="dark"]'
@@ -28,13 +28,14 @@ DARK = 'html[data-theme="dark"]'
 VARS = {"--ink": "#e3ece8", "--green": "#62c79e", "--muted": "#a3b7af", "--line": "#2c3f39", "--paper": "#0f1a17",
         "--light": "#1a2a25", "--white": "#16231f",
         # used by charts.js / statistics-charts.js / maps
-        "--chart-bg": "#16231f", "--chart-text": "#c9d8d2", "--chart-muted": "#93aaa1", "--chart-grid": "#2c3f39",
+        "--chart-bg": "#0f1a17", "--chart-text": "#c9d8d2", "--chart-muted": "#93aaa1", "--chart-grid": "#2c3f39",
         "--chart-track": "#22332e", "--chart-bar": "#4fb38a", "--chart-title": "#e3ece8",
         "--chart-ref": "#e6a46c"}
 ON_ACCENT = "#0b1512"
 SURFACE = "#16231f"                      # cards and panels (light theme: white)
 THEME_HUE = 0.44                        # green-grey           # text on light-green buttons in the dark theme
 
+LAYOUT = {"border-width"}
 NAMED = {"white": "#ffffff", "black": "#000000"}
 COLOUR = re.compile(r"#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|\b(?:white|black)\b")
 PROPS = {"color", "background", "background-color", "border", "border-color", "border-top", "border-bottom", "border-left",
@@ -165,6 +166,9 @@ def build():
                         l = colorsys.rgb_to_hls(*parse_colour(value.strip())[:3])[1]
                         out.append(f"{prop}:{recolour(value.strip(), 'bg' if l >= 0.6 else 'text')}")
                     continue
+                if name == "academic.css" and (prop in PROPS or prop in LAYOUT) and not COLOUR.search(value):
+                    out.append(f"{prop}:{value}")  # repeat resets (none, 0, var()) so they beat the overrides above
+                    continue
                 if prop not in PROPS or not COLOUR.search(value):
                     continue
                 new = COLOUR.sub(lambda m: recolour(m.group(0), kind_of(prop)), value)
@@ -204,8 +208,9 @@ html[data-theme="dark"] .leaflet-boundaries-pane path.boundary-upazila{stroke:#8
 /* Flood layers and their legend swatches: flip lightness so more water reads brighter on the dark map. */
 html[data-theme="dark"] .flood-raster,html[data-theme="dark"] .flood-legend:not(.connect-legend) i{filter:invert(1) hue-rotate(180deg)}
 html[data-theme="dark"] select,html[data-theme="dark"] input,html[data-theme="dark"] textarea{background:#0f1a17;color:var(--ink);border-color:#3a4e47}
+html[data-theme="dark"] .filter.selected{background:var(--green);color:#0b1512}
 .theme-toggle{display:inline-flex;align-items:center;gap:6px}
-.theme-toggle .theme-icon{font-size:15px;line-height:1}
+.theme-toggle .theme-icon{display:inline-flex}
 @media(max-width:700px){.theme-toggle .theme-label{display:none}}
 """
 

@@ -151,3 +151,7 @@ Browser checks cover navigation, source-backed figures, map changes, division-on
 The Statistics page uses vendored Chart.js 4.5.1 (`vendor/chartjs/`, official npm integrity verified, MIT) through `statistics-charts.js`. The other pages retain `charts.js`. Seven Statistics charts cover bed and ownership donuts, grouped workforce columns, facility/district rankings, division columns and population-share comparisons. Source tables/definitions remain unchanged. Figures include filter context and source dates; each offers PNG export and a local exact-value table. No runtime CDN requests are needed. Both deployment workflows copy the renderer and the existing recursive vendor copy includes the pinned library. The asset versioner fingerprints both scripts.
 
 `tests/statistics.cjs` verifies real chart datasets, seven filters, population rates, PNG/CSV exports, mobile layout and missing-data handling. Pasted page text contains canvas fallback tables rather than the plotted shapes; open the website or its PNG exports to see the figures.
+
+## Report layout
+
+`academic.css` holds the shared report style: headings, numbered sections, figures and tables, and table rules. It loads after the page stylesheets and before `dark.css`. Mark a figure with `data-figure` and a table with `data-table` and the number is added by CSS. Run `python3 scripts/build_dark_css.py` after editing any stylesheet. The layout follows the [unslop](https://github.com/heydamir/unslop) method by Damir Sokolovsky (CC BY 4.0).

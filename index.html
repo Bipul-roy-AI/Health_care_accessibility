@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#126751">
-  <meta name="description" content="Find hospitals, clinics, diagnostic centres and pharmacies in Bangladesh with an open, free healthcare map.">
+  <meta name="description" content="Search hospitals, clinics, diagnostic centres and pharmacies in Bangladesh using the DGHS facility registry and OpenStreetMap.">
   <title>Find care · ShasthoPath</title><script src="./theme.js"></script><meta name="title-bn" content="চিকিৎসা খুঁজুন · স্বাস্থ্যপথ">
   <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <link rel="preload" href="./vendor/fonts/montserrat/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="./fonts.css"><link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+  <link rel="preload" href="./vendor/fonts/source-sans-3/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="./fonts.css"><link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="./vendor/markercluster/MarkerCluster.css">
   <link rel="stylesheet" href="./vendor/markercluster/MarkerCluster.Default.css">
-  <link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./dark.css">
+  <link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./academic.css"><link rel="stylesheet" href="./dark.css">
   <script defer src="./vendor/leaflet/leaflet.js"></script>
   <script defer src="./vendor/markercluster/leaflet.markercluster.js"></script>
   <script defer src="./map-tools.js"></script>
@@ -26,29 +26,29 @@
   </header>
   <main>
     <section class="intro">
-      <div><p class="eyebrow"><span></span><span data-bn="বাংলাদেশ · স্বাস্থ্য প্রতিষ্ঠান অনুসন্ধান">BANGLADESH · HEALTH FACILITY FINDER</span></p><h1 data-bn="স্বাস্থ্যসেবা খুঁজুন">Find health care</h1><p class="intro-copy" data-bn="DGHS রেজিস্ট্রির হাসপাতাল, ক্লিনিক ও ডায়াগনস্টিক সেন্টার, সড়কপথের দিকনির্দেশসহ।">Hospitals, clinics and diagnostic centres from the DGHS registry, with road routes.</p></div>
-      <div class="intro-note"><span class="note-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M5 5h14v14"/></svg></span><p data-bn="যাওয়ার আগে প্রতিষ্ঠানের সাথে সেবা ও সময় নিশ্চিত করুন।">Confirm services and opening hours with the facility before visiting.</p></div>
+      <div><h1 data-bn="স্বাস্থ্যসেবা খুঁজুন">Find health care</h1><p class="intro-copy" data-bn="DGHS রেজিস্ট্রির হাসপাতাল, ক্লিনিক ও ডায়াগনস্টিক সেন্টার, সড়কপথের দিকনির্দেশসহ।">Search the hospitals, clinics and diagnostic centres listed in the DGHS registry, and obtain a road route to them.</p></div>
+      <div class="intro-note"><p data-bn="যাওয়ার আগে প্রতিষ্ঠানের সাথে সেবা ও সময় নিশ্চিত করুন।">Confirm services and opening hours with the facility before visiting.</p></div>
     </section>
     <section class="journey" aria-labelledby="journey-title">
-      <div class="journey-heading"><div><p class="eyebrow" data-i18n="journeyEyebrow">POINT TO CARE · ROAD ROUTING</p><h2 id="journey-title" data-i18n="journeyTitle">Plan a journey to a facility</h2></div><span class="free-badge" data-i18n="driving">DRIVING ROUTE</span></div>
+      <div class="journey-heading"><div><h2 id="journey-title" data-i18n="journeyTitle">Plan a journey to a facility</h2></div></div>
       <div class="journey-controls">
-        <div class="journey-origin"><label data-i18n="startPoint">1. Starting point</label><button type="button" id="pick-origin" aria-pressed="false" data-i18n="pickOrigin">Choose a point on the map</button><p id="origin-label" data-i18n="originEmpty">No starting point selected. You can also use ⌖ for your location.</p><details><summary data-i18n="enterCoordinates">Or enter latitude / longitude</summary><form id="origin-form"><label for="origin-lat" class="sr-only">Starting latitude</label><input id="origin-lat" type="number" step="any" min="20.5" max="26.7" placeholder="Latitude" required><label for="origin-lon" class="sr-only">Starting longitude</label><input id="origin-lon" type="number" step="any" min="88" max="92.7" placeholder="Longitude" required><button type="submit" data-i18n="setPoint">Set point</button></form></details></div>
+        <div class="journey-origin"><label data-i18n="startPoint">1. Starting point</label><button type="button" id="pick-origin" aria-pressed="false" data-i18n="pickOrigin">Choose a point on the map</button><p id="origin-label" data-i18n="originEmpty">No starting point selected. You can also use the location button.</p><details><summary data-i18n="enterCoordinates">Or enter latitude / longitude</summary><form id="origin-form"><label for="origin-lat" class="sr-only">Starting latitude</label><input id="origin-lat" type="number" step="any" min="20.5" max="26.7" placeholder="Latitude" required><label for="origin-lon" class="sr-only">Starting longitude</label><input id="origin-lon" type="number" step="any" min="88" max="92.7" placeholder="Longitude" required><button type="submit" data-i18n="setPoint">Set point</button></form></details></div>
         <div class="journey-destination"><label for="destination" data-i18n="destinationLabel">2. Medical institution</label><select id="destination"><option value="" data-i18n="chooseDestination">Choose a loaded facility…</option></select><p data-i18n="destinationHelp">Or choose “Route here” on a facility card.</p></div>
         <div class="journey-submit"><button type="button" id="get-route" disabled data-i18n="getRoute">Show road route</button><button type="button" id="clear-route" data-i18n="clearRoute">Clear journey</button></div>
       </div>
       <p id="route-status" role="status"></p>
-      <div id="route-summary" hidden><div class="route-stats"><div><strong id="route-distance"></strong><span data-i18n="roadDistance">Road distance</span></div><div><strong id="route-duration"></strong><span data-i18n="estimatedDrive">Estimated driving time</span></div><div><strong id="route-direct"></strong><span data-i18n="straightDistance">Straight-line distance</span></div></div><p class="route-disclaimer" data-i18n="routeDisclaimer">OSRM driving estimate · No live traffic or wheelchair-access guarantee. The route uses the nearest routable road; check the facility entrance.</p><details id="route-instructions"><summary data-i18n="turns">Turn-by-turn directions</summary><ol id="route-steps"></ol></details></div>
+      <div id="route-summary" hidden><div class="route-stats"><div><strong id="route-distance"></strong><span data-i18n="roadDistance">Road distance</span></div><div><strong id="route-duration"></strong><span data-i18n="estimatedDrive">Estimated driving time</span></div><div><strong id="route-direct"></strong><span data-i18n="straightDistance">Straight-line distance</span></div></div><p class="route-disclaimer" data-i18n="routeDisclaimer">Driving estimate from OSRM. It does not include live traffic or wheelchair access. The route ends at the nearest routable road, so check the facility entrance.</p><details id="route-instructions"><summary data-i18n="turns">Turn-by-turn directions</summary><ol id="route-steps"></ol></details></div>
     </section>
     <section id="explore" class="explorer" aria-label="Healthcare facility explorer">
       <aside class="sidebar">
         <div class="search-controls">
-          <div class="section-title"><h2 data-i18n="findNearby">Find care nearby</h2><span class="free-badge" data-i18n="free">FREE & OPEN</span></div>
-          <label for="data-source" data-i18n="dataSource">Facility data source</label><select id="data-source"><option value="dghs" data-i18n="dghsOption">DGHS registry · nationwide</option><option value="osm" data-i18n="osmOption">OpenStreetMap · nearby</option></select>
+          <div class="section-title"><h2 data-i18n="findNearby">Find care nearby</h2></div>
+          <label for="data-source" data-i18n="dataSource">Facility data source</label><select id="data-source"><option value="dghs" data-i18n="dghsOption">DGHS registry (nationwide)</option><option value="osm" data-i18n="osmOption">OpenStreetMap (nearby)</option></select>
           <p id="directory-info" class="directory-info" aria-live="polite"></p>
           <label id="within-map-label" class="access-filter"><input id="within-map" type="checkbox"><span data-i18n="withinMap">Only institutions inside this map area</span></label>
           <label for="city" data-i18n="chooseArea">Start with an area</label>
-          <div class="area-row"><select id="city"><option value="dhaka">Dhaka / ঢাকা</option><option value="chattogram">Chattogram / চট্টগ্রাম</option><option value="sylhet">Sylhet / সিলেট</option><option value="rajshahi">Rajshahi / রাজশাহী</option><option value="khulna">Khulna / খুলনা</option><option value="barishal">Barishal / বরিশাল</option><option value="rangpur">Rangpur / রংপুর</option><option value="mymensingh">Mymensingh / ময়মনসিংহ</option></select><button type="button" class="location-button" id="locate" aria-label="Use my location" title="Use my location">⌖</button></div>
-          <label class="sr-only" for="search">Search loaded facilities</label><div class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search loaded facilities…" autocomplete="off"></div>
+          <div class="area-row"><select id="city"><option value="dhaka">Dhaka / ঢাকা</option><option value="chattogram">Chattogram / চট্টগ্রাম</option><option value="sylhet">Sylhet / সিলেট</option><option value="rajshahi">Rajshahi / রাজশাহী</option><option value="khulna">Khulna / খুলনা</option><option value="barishal">Barishal / বরিশাল</option><option value="rangpur">Rangpur / রংপুর</option><option value="mymensingh">Mymensingh / ময়মনসিংহ</option></select><button type="button" class="location-button" id="locate" aria-label="Use my location" title="Use my location"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
+          <label class="sr-only" for="search">Search loaded facilities</label><div class="search-box"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search" type="search" placeholder="Search loaded facilities" autocomplete="off"></div>
           <div class="filters" role="group" aria-label="Facility type">
             <button type="button" class="filter selected" data-type="all" aria-pressed="true" data-i18n="all">All facilities</button><button type="button" class="filter" data-type="hospital" aria-pressed="false" data-i18n="hospital">Hospitals</button><button type="button" class="filter" data-type="clinic" aria-pressed="false" data-i18n="clinic">Clinics</button><button type="button" class="filter" data-type="diagnostic" aria-pressed="false" data-i18n="diagnostic">Diagnostics</button><button type="button" class="filter" data-type="pharmacy" aria-pressed="false" data-i18n="pharmacy">Pharmacies</button><button type="button" class="filter" data-type="other" aria-pressed="false" data-i18n="other">Other care</button>
           </div>
@@ -58,12 +58,12 @@
         <p id="status" role="status" class="status">Connecting to OpenStreetMap…</p>
         <div id="results" class="results" aria-label="Healthcare facilities"></div>
         <div id="result-pages" class="result-pages" hidden><button id="previous-page" type="button" data-i18n="previousPage">Previous</button><span id="page-label"></span><button id="next-page" type="button" data-i18n="nextPage">Next</button></div>
-        <div class="sidebar-footer"><span class="live-dot"></span><span data-i18n="sourceLabel">Community mapped · OpenStreetMap</span></div>
+        <div class="sidebar-footer"><span data-i18n="sourceLabel">Source: OpenStreetMap contributors</span></div>
       </aside>
       <div class="map-panel"><div id="map" aria-label="Map of healthcare facilities in Bangladesh"></div><button type="button" id="search-area" class="search-area" data-i18n="searchArea">Search this map area</button><div class="map-details"><button type="button" id="update-details" data-i18n="updateDetails">Update roads & buildings</button><p id="layer-status" role="status" data-i18n="layersHelp">Use the layers button to switch basemaps or enable roads and buildings.</p></div><div class="map-warning" id="map-warning" hidden>Map tiles could not load. Facility search is still available.</div></div>
     </section>
     <div class="medical-note" data-i18n="medicalNote">This is a location directory, not medical advice or an emergency service. For an emergency in Bangladesh, call 999.</div>
   </main>
-  <footer><span>ShasthoPath <span class="footer-bn">স্বাস্থ্যপথ</span></span><span>Registry: DGHS · Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · ODbL</span><a href="https://github.com/Bipul-roy-AI/Health_care_accessibility" target="_blank" rel="noopener noreferrer">Source code ↗</a></footer>
+  <footer><span>ShasthoPath <span class="footer-bn">স্বাস্থ্যপথ</span></span><span>Registry: DGHS. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL)</span><a href="https://github.com/Bipul-roy-AI/Health_care_accessibility" target="_blank" rel="noopener noreferrer">Source code</a></footer>
 </body>
 </html>

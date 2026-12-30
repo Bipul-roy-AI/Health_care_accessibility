@@ -90,7 +90,7 @@ const PAGES = ['index.html', 'overview.html', 'statistics.html', 'analysis.html'
   // Charts take the dark chrome; their downloads keep light fallbacks.
   await dark.goto(base + '/accessibility.html');
   await dark.waitForSelector('#c-rank svg');
-  assert.equal(await dark.$eval('#c-rank svg', (svg) => getComputedStyle(svg).backgroundColor), 'rgb(22, 35, 31)');
+  assert.equal(await dark.$eval('#c-rank svg', (svg) => getComputedStyle(svg).backgroundColor), 'rgb(15, 26, 23)');
   assert.match(await dark.$eval('#c-rank svg', (svg) => svg.getAttribute('style')), /var\(--chart-bg, white\)/);
   await dark.click('#language');
   assert.match(await dark.getAttribute('#theme', 'aria-label'), /হালকা/);

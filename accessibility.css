@@ -2,43 +2,43 @@
 #access-map, #flood-map, #inund-map { height: 620px; border: 1px solid #d9e3db; border-radius: 8px; background: #f7f8f4; }
 #access-map.loading, #flood-map.loading { opacity: 0.55; transition: opacity 0.2s; }
 .access-kpis { grid-template-columns: repeat(5, 1fr); }
-.access-kpis small { display: block; margin-top: 6px; font-size: .74rem; color: #5e756c; }
+.access-kpis small { display: block; margin-top: 6px; font-size: .8125rem; color: #5e756c; }
 .access-check > span { display: flex; align-items: center; gap: 8px; font-weight: 600; min-height: 42px; }
 .access-check input { width: 18px; height: 18px; margin: 0; }
-.access-within { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; margin-top: 6px; }
+.access-within { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; margin-top: 6px; }
 .access-within th, .access-within td { padding: 4px 3px; border-bottom: 1px solid #e3ebe5; text-align: right; }
 .access-within th:first-child { text-align: left; font-weight: 500; color: #5e756c; }
 .access-within tr:first-child th { font-weight: 600; color: #21473f; }
-.access-list { font-size: .9rem; line-height: 1.6; }
-#t-moran button { min-height: 32px; padding: 4px 10px; font-size: 12px; }
-.atlas-footer { max-width: 1440px; margin: 0 auto; padding: 18px 28px 40px; font-size: 12px; color: #5e756c; }
+.access-list { font-size: 1rem; line-height: 1.6; }
+#t-moran button { min-height: 32px; padding: 4px 10px; font-size: 14px; }
+.atlas-footer { max-width: 1440px; margin: 0 auto; padding: 18px 28px 40px; font-size: 14px; color: #5e756c; }
 @media (max-width: 1100px) { .access-kpis { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 900px) { #access-map, #flood-map, #inund-map { height: 460px; } }
 @media (max-width: 800px) { .access-kpis { grid-template-columns: 1fr 1fr; } }
 #atlas-main .analysis-table { position: relative; }
 .atlas-methods a { overflow-wrap: anywhere; }
-.flood-map-btn { min-height: 30px; padding: 3px 10px; font-size: 12px; }
+.flood-map-btn { min-height: 30px; padding: 3px 10px; font-size: 14px; }
 #t-events a { overflow-wrap: anywhere; }
 #c-flood-freq { margin-top: 18px; }
 @media (max-width: 800px) { #floods .analysis-table table, #travel .analysis-table table { min-width: 680px; } #t-events th[scope="row"] { min-width: 170px; } }
 .flood-raster { image-rendering: pixelated; }
-.flood-legend { background: rgba(255,255,255,.95); border: 1px solid #d9e3db; border-radius: 6px; padding: 8px 10px; font-size: 11px; line-height: 1.5; max-width: 240px; color: #21473f; }
+.flood-legend { background: rgba(255,255,255,.95); border: 1px solid #d9e3db; border-radius: 6px; padding: 8px 10px; font-size: 13px; line-height: 1.5; max-width: 240px; color: #21473f; }
 .flood-legend strong { display: block; margin-bottom: 3px; }
 .flood-legend span { display: flex; align-items: center; gap: 6px; }
 .flood-legend i { width: 12px; height: 10px; border-radius: 2px; flex: none; }
 .flood-legend small { display: block; margin-top: 4px; color: #5e756c; }
-@media (max-width: 600px) { .flood-legend { max-width: 170px; font-size: 10px; } }
+@media (max-width: 600px) { .flood-legend { max-width: 170px; font-size: 12px; } }
 #inund-map { margin: 16px 0 28px; }
 .inund-pick { width: min(100%, 520px); }
 .inund-pick select { width: 100%; }
 #flood-inundation, #flood-measures { margin-top: 28px; font-size: 1.15rem; }
-.connect-control { background: rgba(255,255,255,.95); border: 1px solid #d9e3db; border-radius: 6px; padding: 8px 10px; font-size: 12px; color: #21473f; max-width: 230px; }
+.connect-control { background: rgba(255,255,255,.95); border: 1px solid #d9e3db; border-radius: 6px; padding: 8px 10px; font-size: 14px; color: #21473f; max-width: 230px; }
 .connect-control strong { display: block; margin-bottom: 4px; }
-.connect-control label { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 12px; font-weight: 400; line-height: 1.5; margin: 3px 0; cursor: pointer; }
+.connect-control label { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 14px; font-weight: 400; line-height: 1.5; margin: 3px 0; cursor: pointer; }
 .connect-control input { margin: 0; width: auto; min-height: 0; flex: none; }
-.atlas-main .connect-control label { flex-direction: row; justify-content: flex-start; text-align: left; font-weight: 400; font-size: 12px; gap: 2px 6px; }
-.connect-control label small { flex-basis: 100%; margin-left: 20px; color: #7a8c85; font-size: 10.5px; line-height: 1.2; }
+.atlas-main .connect-control label { flex-direction: row; justify-content: flex-start; text-align: left; font-weight: 400; font-size: 14px; gap: 2px 6px; }
+.connect-control label small { flex-basis: 100%; margin-left: 20px; color: #7a8c85; font-size: 12px; line-height: 1.2; }
 .connect-control input:disabled + * { opacity: .6; }
 .connect-legend span i { flex: none; }
 .connect-flooded { color: #b45309; font-weight: 600; margin-top: 4px; }
-@media (max-width: 600px) { .connect-control { font-size: 11px; max-width: 180px; } }
+@media (max-width: 600px) { .connect-control { font-size: 13px; max-width: 180px; } }
