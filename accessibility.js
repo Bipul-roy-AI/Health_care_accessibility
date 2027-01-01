@@ -428,6 +428,40 @@
     $('#a-points').setAttribute('data-count', String(group.getLayers().length));
   }
 
+  // Hospitals and clinics in OpenStreetMap that were not found in DGHS (data/osm/additions.json). Shown apart from the DGHS
+  // points and never used in a DGHS count, rate or distance.
+  async function drawOsm() {
+    const map = state.map.map;
+    if (state.osmLayer) { map.removeLayer(state.osmLayer); state.osmLayer = null; }
+    if (!$('#a-osm').checked || !state.data.osm) return;
+    if (!map.getPane('osm-points')) { map.createPane('osm-points').style.zIndex = 465; }
+    const group = L.layerGroup();
+    for (const [lon, lat, name, id] of state.data.osm.rows) {
+      const box = document.createElement('div'), title = document.createElement('strong'), note = document.createElement('p'), link = document.createElement('a');
+      title.textContent = name;
+      note.textContent = T('From OpenStreetMap. Not found in the DGHS registry and not verified.', 'OpenStreetMap থেকে। DGHS রেজিস্ট্রিতে পাওয়া যায়নি, যাচাইও করা হয়নি।');
+      link.href = 'https://www.openstreetmap.org/' + id; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = T('View in OpenStreetMap', 'OpenStreetMap-এ দেখুন');
+      box.append(title, note, link);
+      L.circleMarker([lat, lon], { pane: 'osm-points', radius: 5, weight: 2, color: '#b45309', fillColor: '#fff', fillOpacity: 1, className: 'osm-point' }).bindPopup(box).addTo(group);
+    }
+    state.osmLayer = group.addTo(map);
+  }
+
+  function osmAdditions() {
+    const o = state.data.osm;
+    $('#a-osm').closest('label').hidden = !o;
+    $('#osm-additions').hidden = !o;
+    if (!o) return;
+    $('#osm-summary').textContent = T(
+      `The Humanitarian OpenStreetMap Team export of 1 December 2026 was compared with the DGHS registry. After duplicates, pharmacies and unnamed places were removed, ${N(o.candidates)} hospitals and clinics had no match. Their names were then reviewed, and ${N(o.included)} were kept. The other ${N(o.candidates - o.included)} were mostly primary-care sites, DGHS facilities under another spelling, medicine shops or places that are not health facilities. If all ${N(o.included)} were working hospitals, about ${N(o.within5.people / 1e6, 1)} million more people (${N(o.within5.gain, 1)} percentage points) would live within 5 km of any hospital. None has been verified on the ground, so they are not used in any other figure, table or count on this page.`,
+      `১ ডিসেম্বর ২০২৬-এর Humanitarian OpenStreetMap Team-এর তথ্য DGHS রেজিস্ট্রির সাথে মেলানো হয়েছে। পুনরাবৃত্তি, ফার্মেসি ও নামহীন স্থান বাদ দেওয়ার পর ${N(o.candidates)}টি হাসপাতাল ও ক্লিনিকের কোনো মিল পাওয়া যায়নি। এরপর নাম দেখে ${N(o.included)}টি রাখা হয়েছে। বাকি ${N(o.candidates - o.included)}টির বেশির ভাগ প্রাথমিক সেবাকেন্দ্র, ভিন্ন বানানে DGHS-এর প্রতিষ্ঠান, ওষুধের দোকান বা স্বাস্থ্য প্রতিষ্ঠান নয় এমন স্থান। ${N(o.included)}টির সবগুলো চালু হাসপাতাল হলে আরও প্রায় ${N(o.within5.people / 1e6, 1)} মিলিয়ন মানুষ (${N(o.within5.gain, 1)} শতাংশ পয়েন্ট) কোনো হাসপাতালের ৫ কিমির মধ্যে থাকতেন। কোনোটিই সরেজমিনে যাচাই করা হয়নি, তাই এই পৃষ্ঠার অন্য কোনো চিত্র, সারণি বা গণনায় এগুলো ব্যবহার করা হয়নি।`);
+    const top = [...o.districts].sort((a, b) => b.gain - a.gain).slice(0, 10);
+    window.HealthCharts.bars($('#c-osm'), top.map((d) => ({ label: place(d.name), value: d.gain, display: N(d.gain, 1),
+      detail: T(`${d.before}% to ${d.after}%, ${d.added} extra hospitals`, `${N(d.before, 1)}% থেকে ${N(d.after, 1)}%, অতিরিক্ত ${N(d.added)}টি`) })),
+      { title: T('Increase in people within 5 km of any hospital', 'কোনো হাসপাতালের ৫ কিমির মধ্যে মানুষের অংশের বৃদ্ধি'), axisLabel: T('Percentage points', 'শতাংশ পয়েন্ট'), digits: 1,
+        source: T('© OpenStreetMap contributors (ODbL), HOT export of 1 December 2026; DGHS registry; BBS Census 2022.', '© OpenStreetMap contributors (ODbL), HOT, ১ ডিসেম্বর ২০২৬; DGHS রেজিস্ট্রি; বিবিএস জনশুমারি ২০২২।') });
+  }
+
   // ---------- Inequality ----------
   const GINI = [
     ['rate_public_hospital', ['Government hospitals per person', 'জনপ্রতি সরকারি হাসপাতাল'], '#077a53'],
@@ -550,6 +584,7 @@
       ['Torres, R., Snoeij, P., Geudtner, D., et al. (2012). GMES Sentinel-1 mission. Remote Sensing of Environment, 120, 9–24 (Copernicus Sentinel-1 data 2019–2025)', 'Torres ও সহকর্মী (২০১২), সেন্টিনেল-১ মিশন; কোপার্নিকাস সেন্টিনেল-১ তথ্য ২০১৯–২০২৫', 'https://doi.org/10.1016/j.rse.2011.05.028'],
       ['Pekel, J.-F., Cottam, A., Gorelick, N., & Belward, A. S. (2016). High-resolution mapping of global surface water and its long-term changes. Nature, 540(7633), 418–422 (permanent-water mask)', 'Pekel ও সহকর্মী (২০১৬), নেচার: স্থায়ী পানির মাস্ক', 'https://doi.org/10.1038/nature20584'],
       ['Flood event dates and areas: ReliefWeb, UN Bangladesh, Dartmouth Flood Observatory and news reports, linked in the flood table', 'বন্যার তারিখ ও এলাকা: রিলিফওয়েব, জাতিসংঘ বাংলাদেশ, ডার্টমাউথ ফ্লাড অবজারভেটরি ও সংবাদ, বন্যার সারণিতে লিংক', null],
+      ['OpenStreetMap contributors. Health facilities of Bangladesh, Humanitarian OpenStreetMap Team export, snapshot 1 December 2026 (ODbL 1.0; extra hospitals only)', 'OpenStreetMap contributors, বাংলাদেশের স্বাস্থ্য প্রতিষ্ঠান, HOT, ১ ডিসেম্বর ২০২৬ (ODbL 1.0; শুধু অতিরিক্ত হাসপাতাল)', 'https://data.humdata.org/organization/hot'],
       ['Basemap © OpenStreetMap contributors; terrain © OpenTopoMap (CC-BY-SA)', 'বেসম্যাপ © OpenStreetMap; ভূপ্রকৃতি © OpenTopoMap (CC-BY-SA)', 'https://www.openstreetmap.org/copyright']
     ];
     $('#m-sources').replaceChildren(...sources.map(([en, bn, url]) => {
@@ -904,7 +939,7 @@
     $(istate.map ? '#flood-inundation' : '#flood-measures').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function staticSections() { kpis(); curves(); travelSection(); floodSection(); inequality(); clusters(); selects(); social(); primary(); quality(); methods(); }
+  function staticSections() { kpis(); curves(); travelSection(); floodSection(); inequality(); clusters(); selects(); social(); primary(); quality(); osmAdditions(); if ($('#a-osm').checked) drawOsm(); methods(); }
 
   // ---------- People versus land ----------
   function curves() {
@@ -978,9 +1013,9 @@
         get('./data/atlas/distance.json'), get('./data/atlas/location-quality.json'), get('./data/atlas/areas-district.json'),
         ...levels.map((k) => get(`./data/access/areas-${k}.json`))]);
       if (!summary.national?.access?.blood_bank?.curve || !summary.moran || !distance.national?.primary_care?.curve) throw new Error(T('the data files are an older version; please reload the page (Ctrl+F5)', 'তথ্যের ফাইল পুরোনো সংস্করণের; পৃষ্ঠাটি আবার লোড করুন (Ctrl+F5)'));
-      const [travel, floods, overlays] = await Promise.all([get('./data/access/travel.json').catch(() => null), get('./data/access/floods.json').catch(() => null),
-        get('./data/floods/overlays.json').catch(() => null)]);
-      state.data = { summary, sourcesUrl: sources.url, distance, quality, areas: {}, index: {}, travel, floods, overlays, travelLv: {}, floodLv: {},
+      const [travel, floods, overlays, osm] = await Promise.all([get('./data/access/travel.json').catch(() => null), get('./data/access/floods.json').catch(() => null),
+        get('./data/floods/overlays.json').catch(() => null), get('./data/osm/additions.json').catch(() => null)]);
+      state.data = { osm, summary, sourcesUrl: sources.url, distance, quality, areas: {}, index: {}, travel, floods, overlays, travelLv: {}, floodLv: {},
                      land: { district: landDistrict.areas }, landIndex: { district: new Map(landDistrict.areas.map((a) => [a.pcode, a])) } };
       levels.forEach((k, i) => { state.data.areas[k] = files[i].areas; state.data.index[k] = new Map(files[i].areas.map((a) => [a.pcode, a])); });
     } catch (error) {
@@ -999,6 +1034,7 @@
     $('#a-flood').addEventListener('change', (e) => { state.flood = e.target.value; paint(); });
     $('#a-metric').addEventListener('change', (e) => { state.measure = e.target.value; if (measure().lisa) { state.lisaKey = measure().lisa; lisaList(); } $('#a-flood-wrap').hidden = !(measure().event && state.data.floods); paint(); });
     $('#a-points').addEventListener('change', drawPoints);
+    $('#a-osm').addEventListener('change', drawOsm);
     state.map.map.on('zoomend', () => { if ($('#a-points').checked) drawPoints(); });
     $('#a-search').addEventListener('change', (e) => {
       const q = e.target.value.trim().toLowerCase(), name = q.split(' · ')[0], list = listFor(state.level);

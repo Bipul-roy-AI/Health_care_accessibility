@@ -53,6 +53,17 @@ const BLANK_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC
     assert.equal(await page.locator('#a-detail .access-within').first().locator('tr').count(), 6);
     assert.equal(await page.locator('#a-detail .access-within').count(), 2);   // distance and travel-time tables
 
+    // OpenStreetMap additions: a separate, unverified layer that changes no DGHS figure.
+    const osm = JSON.parse(fs.readFileSync('data/osm/additions.json', 'utf8'));
+    assert.equal(osm.rows.length, osm.included);
+    await page.check('#a-osm');
+    await page.waitForFunction((n) => document.querySelectorAll('#access-map .osm-point').length === n, osm.included);
+    assert.match(await page.textContent('#osm-summary'), /None has been verified on the ground/);
+    assert.equal(await page.locator('#c-osm .chart-observation').count(), 10);
+    assert.equal(await page.textContent('#k-public5'), nat.public_hospital.within['5'].toFixed(1) + '%');
+    await page.uncheck('#a-osm');
+    assert.equal(await page.locator('#access-map .osm-point').count(), 0);
+
     // Facility overlay follows the measure.
     await page.check('#a-points');
     await page.waitForFunction(() => Number(document.querySelector('#a-points').dataset.count) > 0);

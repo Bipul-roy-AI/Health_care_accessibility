@@ -1,0 +1,294 @@
+osm_id,name,osm_tag,district,lat,lon,metres_to_nearest_dghs_hospital_or_diagnostic,review,reason
+node/9579003424,"Naim Medical Hall, Fakirhat",clinic,Bagerhat,22.775145,89.709828,825,exclude,"pharmacy, medicine shop, dental or homeopathy"
+node/9579003423,"Shikdar clinic,Fakirhat",clinic,Bagerhat,22.774919,89.710065,791,include,
+node/11765674621,Bagerhat Sadar Hospital,hospital,Bagerhat,22.672114,89.765768,1833,exclude,already in DGHS under another name
+node/5781745964,Dakkhin Southkhali Clinic,clinic,Bagerhat,22.23447,89.82265,3263,exclude,"primary care, not a hospital"
+node/5786689684,General hospital,hospital,Bagerhat,22.366988,89.870994,6166,exclude,no specific name
+node/5842464161,Sunail Tola Health & Family Center.,clinic,Bagerhat,22.506937,89.65933,3262,exclude,"primary care, not a hospital"
+node/9575854335,Swastha Kendral,clinic,Bagerhat,22.646694,89.780201,687,exclude,"primary care, not a hospital"
+node/9579004303,Sahad diagnostic and consultant center,clinic,Bagerhat,22.795416,89.872638,767,exclude,diagnostic centre only
+node/9579004305,Shanti Sheba Sadan,clinic,Bagerhat,22.795555,89.87553,614,include,
+node/10169373237,Aziznagar general hospital,hospital,Bandarban,21.903166,92.060643,12502,include,
+node/5340024222,"Red Cross, Red Crescent Hospital",hospital,Bandarban,21.204655,92.170712,1165,include,
+node/5342493667,IFRC Field Hospital,hospital,Bandarban,21.204527,92.171243,1212,include,
+node/6212951821,Community center,clinic,Barguna,21.918413,90.06267,2387,exclude,not a health facility
+node/6102351354,Clinic,clinic,Barguna,22.035578,90.023652,5146,exclude,"primary care, not a hospital"
+node/6112326874,Clinic,clinic,Barguna,22.215231,90.075375,4518,exclude,"primary care, not a hospital"
+node/6112326880,Clinic,clinic,Barguna,22.176917,90.097677,1793,exclude,"primary care, not a hospital"
+node/6123392282,Clinic,clinic,Barguna,22.146285,89.928225,3027,exclude,"primary care, not a hospital"
+node/6112407259,West clinic,clinic,Barguna,22.178572,90.076136,616,exclude,no specific name
+node/13540139701,University Medical Centre,hospital,Barishal,22.658352,90.362496,1910,include,
+node/3388662566,চক্ষু হাসপাতাল,hospital,Barishal,22.673135,90.339939,984,include,
+way/528024778,Barisal Cadet College Medical Center,clinic,Barishal,22.779123,90.307513,1536,include,
+way/529858847,C R P Barisal,hospital,Barishal,22.680083,90.349981,636,include,
+node/5909299469,BRAC Health Service Center,clinic,Bhola,22.723564,90.6385,3831,exclude,"primary care, not a hospital"
+node/5909299474,EPI Tika Kendra Chowkider Bari,clinic,Bhola,22.733267,90.651863,4882,exclude,"primary care, not a hospital"
+node/6106909897,Hasmot Ali Mir Comunitty Clinic,clinic,Bhola,22.439394,90.729433,4174,exclude,"primary care, not a hospital"
+node/6105800592,Clinic in front of Siddik Mia's house,clinic,Bhola,22.595274,90.664981,895,exclude,"primary care, not a hospital"
+node/6105800263,Satelite clinic of Chairman house,clinic,Bhola,22.591621,90.676644,1838,exclude,"primary care, not a hospital"
+node/6105800187,Clinic beside Munsir Hat,clinic,Bhola,22.584588,90.700448,4305,exclude,"primary care, not a hospital"
+node/6105800222,Moddo Joynagar Sordar Hat Health Clinic,clinic,Bhola,22.583573,90.678639,2130,exclude,"primary care, not a hospital"
+node/6100699453,Clinic In front of Apporodi house,clinic,Bhola,22.565131,90.721765,4010,exclude,"primary care, not a hospital"
+node/6106623882,Harun Hat North Batamara Model Clinicn,clinic,Bhola,22.545448,90.734054,4098,exclude,"primary care, not a hospital"
+way/444854449,3 No. West Illisa Comminuty Clinic,hospital,Bhola,22.72448,90.592064,4788,exclude,"primary care, not a hospital"
+node/12946476896,New world Rehabilitating Center,hospital,Bogura,24.78502,89.350992,2366,include,
+node/2510273574,Bogra Diabetic Hospital,hospital,Bogura,24.883668,89.357188,615,include,
+node/9798297930,Safe Plus,hospital,Bogura,24.887433,89.383681,2183,include,
+node/12919188419,Gramin GC Eye Hospital,hospital,Bogura,24.803275,89.381622,849,include,
+node/12917348144,Cant. General hospital bogura,hospital,Bogura,24.755016,89.396844,1469,include,
+node/5146729453,Army Medical College আর্মি মেডিক্যাল কলেজ,clinic,Bogura,24.750819,89.397524,1126,include,
+node/12862487699,Mirzapur uhAndfwc,hospital,Bogura,24.636054,89.434435,1839,exclude,"primary care, not a hospital"
+node/6583188418,ghdgn,hospital,Brahmanbaria,23.959609,91.096147,1338,exclude,not a health facility
+node/7074302188,Ashuganj Upozila Hospital,hospital,Brahmanbaria,24.029621,91.0071,583,exclude,already in DGHS under another name
+node/4682641902,APSCL medical,hospital,Brahmanbaria,24.041054,91.0123,663,include,
+way/680036106,AFCCL HOSPITAL,hospital,Brahmanbaria,24.014063,90.988881,1697,include,
+way/531169393,Sheba clinic and nursing home,hospital,Chapainawabganj,24.862121,88.444657,994,include,
+node/10171827184,Adhunagar Government Hospital,hospital,Chattogram,21.989138,92.086614,2619,exclude,already in DGHS under another name
+node/10169372155,popular diagonstic center,hospital,Chattogram,21.973249,92.065334,5227,exclude,diagnostic centre only
+node/10536355176,"Dr. Dipnagkar Medcal Hall, Kumira, Chattogram",hospital,Chattogram,22.53686,91.699003,1720,exclude,"pharmacy, medicine shop, dental or homeopathy"
+node/10237588743,Shikdar Medical Hall,clinic,Chattogram,22.570484,91.684458,3014,exclude,"pharmacy, medicine shop, dental or homeopathy"
+node/10201212028,Hospital and Diagnostics মিঠাছড়া জেনারেল হাসপাতাল,hospital,Chattogram,22.803805,91.555552,1677,exclude,repeated in OSM
+node/11568960176,"Green Health Hospital And Diagnostic Center, Hathazari, Rangamati-Khagrachhari Rd, Chattogram",hospital,Chattogram,22.47395,91.814785,2235,include,
+node/10970475291,"Nimrat Diagnostic and Pain Centre, Mirsharai, Chittagong",clinic,Chattogram,22.839416,91.550185,1986,exclude,diagnostic centre only
+node/11993741635,Safe Ideal Health Care ltd,hospital,Chattogram,22.365369,91.849585,609,include,
+node/11507855061,"Miyaji Harvanga Clinic, Chattogram - Rangamati-Khagrachari Highway, Chattogram",clinic,Chattogram,22.43507,91.820103,973,include,
+node/7260625103,BSBA,hospital,Chattogram,22.429844,91.747899,639,exclude,not a health facility
+node/11147894495,"BHBA HOSPITAL, Bhatiari Station Road, Bhatiari, Chattogram",hospital,Chattogram,22.429823,91.747946,638,include,
+node/11113336792,"Tulatoly Eye Care, Tulatoli Road, Chattogram",hospital,Chattogram,22.409659,91.754628,1784,include,
+node/6336673602,"Cantonment Board General Hospital, Tiger Rd, Chattogram",hospital,Chattogram,22.408886,91.816506,905,include,
+node/11330701314,"Surjer Hashi Clinic, Unnamed Road, Chattogram",clinic,Chattogram,22.337004,91.801441,800,include,
+node/10963292533,Mostan Nagar Hospital,hospital,Chattogram,22.840651,91.546909,1789,exclude,already in DGHS under another name
+node/10963285677,মস্তাননগর স্বাস্থ্য কমপ্লেক্স,hospital,Chattogram,22.840764,91.546837,1776,exclude,already in DGHS under another name
+node/5826768588,CMH Chittagong,hospital,Chattogram,22.401549,91.807326,1378,exclude,already in DGHS under another name
+node/4684480190,Chittagong cantonment,hospital,Chattogram,22.401536,91.806031,1400,exclude,already in DGHS under another name
+node/11485025008,"Diabetic Hospital Oxygen Branch, Oxygen Mor, Hathazari Rd, Chattogram",hospital,Chattogram,22.394873,91.82026,703,include,
+node/11586111226,"Chottogram Daiabetic General Hospital, Oxyzen, Rangamati-Khagrachari Highway, Chattogram",hospital,Chattogram,22.394816,91.821064,739,exclude,repeated in OSM
+node/11290754051,"CGD Railway Hospital Port, Port Colony Rd, Chattogram",hospital,Chattogram,22.316784,91.791789,791,exclude,already in DGHS under another name
+node/11383102269,"Bangladesh Railway Hospital, Port Colony Rd, Chattogram",hospital,Chattogram,22.313643,91.795513,542,exclude,already in DGHS under another name
+node/11734830904,"BN DY SICK BAY Hospital, Dockyard Rd , Chattogram",hospital,Chattogram,22.286247,91.78995,545,include,
+node/11395436409,"CMH Chittagong Hospital, CEPZ, Chattogram",hospital,Chattogram,22.283391,91.779607,585,exclude,already in DGHS under another name
+node/5719903277,Medical Center,hospital,Chattogram,22.267509,91.800578,1245,exclude,no specific name
+node/11734703670,"Medical Squadron, BAF ZHR, BAF Rd, Chattogram",hospital,Chattogram,22.261859,91.814404,607,include,
+node/5659936057,Turna Medical Hall,hospital,Chattogram,22.242617,91.819266,2309,exclude,"pharmacy, medicine shop, dental or homeopathy"
+node/11800784720,"Chayapath Maternal and Child Health Services Clinic, Hamjarbag Rd, Hathazari, Chattogram",clinic,Chattogram,22.376944,91.831178,727,include,
+way/527709163,Mithachara General Hospital মিঠাছড়া জেনারেল হাসপাতাল,hospital,Chattogram,22.803162,91.558358,1393,include,
+way/1065886383,KAFCO Medical Center,clinic,Chattogram,22.226684,91.843825,2413,include,
+way/252855506,Chittagong Maa-O-Shishu Hospital,hospital,Chattogram,22.322726,91.806231,597,exclude,already in DGHS under another name
+way/252855893,Chittagong Ma O Shishu Haspatal,hospital,Chattogram,22.322689,91.806298,592,exclude,already in DGHS under another name
+way/681609361,CUET Medical Centre,clinic,Chattogram,22.460817,91.97084,6845,include,
+way/530156250,BGC Trust Medical College বিজিসি ট্রাস্ট মেডিকেল কলেজ,hospital,Chattogram,22.246262,92.019561,3092,exclude,already in DGHS under another name
+node/10155892678,Digital Hospital Coxbazar pvt ltd ডিজিটাল হাসপাতাল,hospital,Cox's Bazar,21.870138,92.078514,11343,include,
+node/5340667923,road to MC 2,clinic,Cox's Bazar,21.184408,92.146549,3592,exclude,not a health facility
+node/5443097937,CWW OTP Center,hospital,Cox's Bazar,21.182004,92.153575,3551,exclude,nutrition or temporary emergency site
+node/6861843185,ACF Camp 13 Barmapara OTP,hospital,Cox's Bazar,21.179234,92.141387,4217,exclude,nutrition or temporary emergency site
+node/5340054621,Samaritan’s Purse Diptheria Treatment Center,hospital,Cox's Bazar,21.177114,92.155726,4021,exclude,nutrition or temporary emergency site
+node/5340687521,JRC clnic,clinic,Cox's Bazar,21.176732,92.155552,4066,include,
+node/6846852285,ACF Blanket Supplementary Feeding Program Camp 1E,hospital,Cox's Bazar,21.215826,92.152132,1228,exclude,nutrition or temporary emergency site
+node/6842499685,ACF Camp 4 stabilization center,hospital,Cox's Bazar,21.215115,92.146162,1817,exclude,nutrition or temporary emergency site
+node/6842502686,ACF OTP Center Camp 1W,hospital,Cox's Bazar,21.213347,92.156684,709,exclude,nutrition or temporary emergency site
+node/7285512685,ACF Camp 2W D4 Extention OTP,clinic,Cox's Bazar,21.209905,92.159178,544,exclude,nutrition or temporary emergency site
+node/6842502685,ACF Baby Friendly Space Camp 4,hospital,Cox's Bazar,21.208713,92.145082,1960,exclude,nutrition or temporary emergency site
+node/5703630222,OBAT clinic,clinic,Cox's Bazar,21.20704,92.140809,1939,include,
+node/6842512785,ACF Camp 3 OTP Center,hospital,Cox's Bazar,21.20616,92.147665,1795,exclude,nutrition or temporary emergency site
+node/5637344847,Balukhali MSF hospital,hospital,Cox's Bazar,21.190235,92.162662,2489,include,
+node/7285518385,ACF Camp 4 Ext OTP,clinic,Cox's Bazar,21.203938,92.137818,1827,exclude,nutrition or temporary emergency site
+node/5344029922,IOM Clinic,clinic,Cox's Bazar,21.199524,92.16283,1461,include,
+node/5340279422,MSF Cholera Treatment Centre,hospital,Cox's Bazar,21.198809,92.153806,1837,exclude,nutrition or temporary emergency site
+node/5340279525,Canadian Red Cross Clinic,clinic,Cox's Bazar,21.198165,92.152271,1986,include,
+way/587190566,MSF-F OPD1,clinic,Cox's Bazar,21.182163,92.153758,3528,include,
+way/555978681,MSF-F OPD2,clinic,Cox's Bazar,21.176753,92.138154,4336,include,
+way/586021055,Ma-O-Shishu Hospital,hospital,Cox's Bazar,21.415822,92.035583,1661,include,
+way/587190563,MSF-F IPD - Hospital on the hill,hospital,Cox's Bazar,21.19449,92.149399,2491,include,
+way/559196080,MSF BKL OPD 1,clinic,Cox's Bazar,21.190556,92.161127,2464,include,
+node/10305045054,Nargis-Nasrin-Delowara Future Hospital,hospital,Cumilla,23.45087,91.145361,1049,include,
+way/548308782,Madrasha Building,hospital,Cumilla,23.443223,91.249179,2981,exclude,not a health facility
+node/12328218327,Hi-Tech Surgicare Hospital And Piles Center,hospital,Dhaka,23.968429,90.267175,836,include,
+node/12309263250,Dhaka EPZ Hospital,hospital,Dhaka,23.946839,90.275922,988,include,
+node/4432181693,Hope Bangladesh Matri Seba Dan Kendro(হোপ বাংলাদেশ মাতৃসেবাদান কেন্দ্র),clinic,Dhaka,23.827728,90.358202,501,include,
+node/7049881463,CPC,hospital,Dhaka,23.840309,90.357164,1235,exclude,not a health facility
+node/13270079814,Mayer Hasi General Hospital and Diagnostic Center,hospital,Dhaka,23.869811,90.312085,1531,include,
+node/12311708966,Al Haz Abdul Ahad Daibetes Center,hospital,Dhaka,23.943012,90.27163,654,include,
+node/12299223678,Ashulia Women and Children Hospital Ambulance,hospital,Dhaka,23.936761,90.300206,1162,exclude,not a health facility
+node/12299240837,Cwch Help Desk,hospital,Dhaka,23.936717,90.299908,1132,exclude,not a health facility
+node/12301472256,Asad Hospital LTD,hospital,Dhaka,23.93644,90.272867,556,include,
+node/12301415617,Apon general hospital,hospital,Dhaka,23.936331,90.28011,888,include,
+node/3391624665,Nogor Shasto kendro,hospital,Dhaka,23.730796,90.367304,587,exclude,"primary care, not a hospital"
+node/6053993717,Hasnabad Specialized Hospital and Lab Limited,hospital,Dhaka,23.683595,90.423731,502,include,
+node/12440466828,Ekuria General Hospital,hospital,Dhaka,23.682343,90.417851,1062,include,
+node/11878545353,Shahriar Homio Hall,clinic,Dhaka,23.748425,90.433225,701,exclude,"pharmacy, medicine shop, dental or homeopathy"
+node/11738449995,Soiyod Homio Hall,clinic,Dhaka,23.748368,90.431943,577,exclude,"pharmacy, medicine shop, dental or homeopathy"
+node/11738450706,Mita Homie Clinic,clinic,Dhaka,23.748309,90.431633,545,exclude,"pharmacy, medicine shop, dental or homeopathy"
+node/11738473233,Barakah Homio Clinic,clinic,Dhaka,23.748227,90.433397,710,exclude,"pharmacy, medicine shop, dental or homeopathy"
+node/11738450697,M Pharma,clinic,Dhaka,23.748212,90.432357,609,exclude,"pharmacy, medicine shop, dental or homeopathy"
+node/11738254396,Anima Homio Hall,clinic,Dhaka,23.738736,90.435723,536,exclude,"pharmacy, medicine shop, dental or homeopathy"
+node/12108097213,TOWHID MEDICIN CORNER,hospital,Dhaka,23.913861,90.309981,840,exclude,"pharmacy, medicine shop, dental or homeopathy"
+node/3745279587,Nagar Shastho Kendro,clinic,Dhaka,23.701431,90.428642,530,exclude,"primary care, not a hospital"
+node/8435759426,Tooth Fairy,hospital,Dhaka,23.812894,90.430224,661,exclude,"pharmacy, medicine shop, dental or homeopathy"
+node/12475462626,Goni General Hospital,hospital,Dhaka,23.923625,90.262806,840,include,
+node/12107967099,Maa Moni Medical & Diagnostic Centre,hospital,Dhaka,23.910977,90.300135,858,include,
+node/12196803239,Radda HmSfp centre,clinic,Dhaka,23.811808,90.348581,688,exclude,"primary care, not a hospital"
+node/11888938176,Ruonagar Central Hospital and Diagnoatics Center,hospital,Dhaka,23.817064,90.356106,524,include,
+node/3781657800,Government Outdoor Dispensary (GOD),hospital,Dhaka,23.819108,90.38053,582,exclude,"primary care, not a hospital"
+node/3804558630,Radda Plan Joint Project,clinic,Dhaka,23.820042,90.379206,611,exclude,"primary care, not a hospital"
+node/13958012476,Ma o Shishu Hospital,hospital,Dhaka,23.822694,90.37618,666,include,
+way/523976461,Salam Bangladesh Hospital,hospital,Dhaka,23.729694,90.279694,2478,include,
+way/96797015,BUET Health Complex,clinic,Dhaka,23.727924,90.392422,528,include,
+way/323785711,Md Khayrul Islam,hospital,Dhaka,23.701091,90.423067,507,exclude,not a health facility
+way/526081453,Gonosastho Medical College & Hospital গণস্বাস্থ্য মেডিকেল কলেজ ও হাসপাতাল,hospital,Dhaka,23.918095,90.244666,1093,include,
+node/11993712505,Saint Vincent Hospital Dinajpur,hospital,Dinajpur,25.611989,88.630418,1010,include,
+node/11975219712,Paralysis And Disabled Rehabilitation Hospital,hospital,Dinajpur,25.659546,88.648652,2864,include,
+way/540615652,HSTU Medical Center,hospital,Dinajpur,25.698912,88.654043,6692,include,
+node/13004136636,AYESHA JABBAR CONSULTATION AndDIAGNOSTIC CENTER,hospital,Gaibandha,25.072753,89.374493,749,exclude,diagnostic centre only
+node/13015354399,FMSS MEDICAL COLLEGE And HOSPITAL LTD.,hospital,Gaibandha,25.17214,89.392436,2896,include,
+node/12149472965,Kahinur Multicare Hospital,hospital,Gazipur,24.135991,90.415669,1535,include,
+node/12141885361,Galaxy Hospital (pvt) Ltd. Monipur,hospital,Gazipur,24.009619,90.385751,606,exclude,already in DGHS under another name
+node/13308312569,সিটি ডিজিটাল ডায়াগনস্টিক এন্ড কনসালটেশন সেন্টার,hospital,Gazipur,23.992731,90.321715,637,exclude,diagnostic centre only
+node/12135508516,Fachi Medical Hall,hospital,Gazipur,24.002589,90.382656,754,exclude,"pharmacy, medicine shop, dental or homeopathy"
+node/12347856800,Angle International,hospital,Gazipur,24.006647,90.323122,530,exclude,not a health facility
+node/12438330901,গণস্বাস্থ্য হাসপাতাল,hospital,Gazipur,24.025794,90.324048,1621,include,
+node/12351033331,Paribarika health clinic,hospital,Gazipur,24.02174,90.289005,1482,include,
+node/12165446770,Fatema Device Circumcision Centre,hospital,Gazipur,24.240298,90.40344,1655,include,
+node/12155176158,Maysha pharmecy,hospital,Gazipur,24.234215,90.405767,1121,exclude,"pharmacy, medicine shop, dental or homeopathy"
+node/12318376143,Walton Medical Center,hospital,Gazipur,24.040017,90.237821,821,include,
+node/11917668979,Kanuria kominiti kilinik,hospital,Gopalganj,23.296403,89.991374,4229,exclude,"primary care, not a hospital"
+way/439128057,Sanjida Sergical Clinic,clinic,Gopalganj,23.213765,89.698858,1909,include,
+node/11449665766,লস্করপুর বাগান হাসপাতাল,hospital,Habiganj,24.170801,91.474175,5269,include,
+node/2332856864,Char Rajibpur Upazila Health Complex,hospital,Jamalpur,25.364653,89.765778,4664,exclude,already in DGHS under another name
+node/9590420498,Madhumati Hospital,hospital,Jashore,23.260512,89.023985,813,include,
+node/9590448556,Police Line Hospital,hospital,Jashore,23.171172,89.197009,679,include,
+node/9579031923,Sukpukuria Helth Center,clinic,Jashore,23.253611,88.94357,7696,exclude,"primary care, not a hospital"
+way/473484236,Hospital,hospital,Jhenaidah,23.56943,89.18001,1573,exclude,no specific name
+way/532660007,Jhenaidah Diabetes Hospital ঝিনাইদহ ডায়াবেটিকস হাসপাতাল,hospital,Jhenaidah,23.522041,89.168599,888,exclude,already in DGHS under another name
+node/6029932293,Church's Community Center,clinic,Khulna,22.534107,89.484774,3312,exclude,not a health facility
+node/6112891103,hadda chok clinic,clinic,Khulna,22.460739,89.400194,10155,exclude,"primary care, not a hospital"
+way/335126555,Khulna University Old Medical Center,clinic,Khulna,22.798995,89.530978,1281,exclude,repeated in OSM
+way/534814640,A Gofur Memorial Hospital (Private),hospital,Khulna,22.96967,89.477108,2225,include,
+way/1233348455,"Shaheed Buddhijibi Dr. Alim Chowdhury Medical Centre, Khulna University",clinic,Khulna,22.801727,89.535734,707,include,
+way/354996591,Surjer Hasi Paribarik Health Clinic,clinic,Khulna,22.88889,89.51394,979,include,
+way/545680972,Muktizuddha,clinic,Khulna,22.870814,89.54361,1620,exclude,not a health facility
+way/545680974,Shenhati govment hospital,hospital,Khulna,22.870987,89.543596,1629,exclude,already in DGHS under another name
+way/330217405,Raisa clinic,clinic,Khulna,22.800484,89.540699,544,include,
+node/13066251917,হাবিব মেডিকেল হল এন্ড চিকিৎসালয়,hospital,Kishoreganj,24.116917,90.881237,3256,exclude,"pharmacy, medicine shop, dental or homeopathy"
+node/2332679007,Nikli Upazilla Health Complex,hospital,Kishoreganj,24.325893,90.93363,556,exclude,already in DGHS under another name
+node/13846497403,President Abdul Hamid Medical College and Hospital রাষ্ট্রপতি আবদুল হামিদ মেডিকেল কলেজ ও হাসপাতাল,hospital,Kishoreganj,24.447659,90.855546,1816,exclude,already in DGHS under another name
+node/5642624755,Sikarpur Ftiendship Matriseba Counseling Center,clinic,Kurigram,25.44376,89.72375,4338,exclude,"primary care, not a hospital"
+node/5859184897,Sastho and Paribar Kendro,clinic,Kurigram,25.631943,89.674809,5343,exclude,"primary care, not a hospital"
+node/5643364249,Mohongonj Upozilla Clinic,clinic,Kurigram,25.404176,89.768146,746,exclude,"primary care, not a hospital"
+way/589403071,mother's care counseling center,clinic,Kurigram,25.535366,89.771499,6799,exclude,"primary care, not a hospital"
+way/532464301,Islamic University Medical Centre,hospital,Kushtia,23.723976,89.148324,3620,include,
+node/13056480460,তেওয়ারীগঞ্জ হাসপাতাল,hospital,Lakshmipur,22.875318,90.890732,2737,include,
+node/4964197106,Nobi Nagar General Hospital,hospital,Lakshmipur,22.901162,90.941434,728,include,
+node/11847016303,"Khalashi Kandi Committee Clinic, Khalashi kandi, Shibchar",clinic,Madaripur,23.270063,90.139456,5938,exclude,"primary care, not a hospital"
+node/11843970692,"Elias Ahmed Chowdhury Trauma Center, Hospital, Daulatpur, Shibchar",hospital,Madaripur,23.38856,90.126264,1077,include,
+node/2809039581,Bunagati High School,hospital,Magura,23.311277,89.425445,5956,exclude,not a health facility
+node/12543506888,Mitora General Hospital And Diagnostic Center,hospital,Manikganj,23.816888,90.046822,608,include,
+node/12553658963,CARE AND CURE DIAGNOSTIC CENTER,hospital,Manikganj,23.82669,90.039957,1881,exclude,diagnostic centre only
+node/12561064578,Mohadebpour Health Care,hospital,Manikganj,23.848718,89.882011,800,include,
+node/12533815121,New Step- Prosthetic Arm and Leg Addition Centre,hospital,Manikganj,23.894839,90.03602,3900,exclude,not a health facility
+node/9923632475,রিয়া জেনারেল হাসপাতাল এন্ড ডায়াগনস্টিক সেন্টার,hospital,Manikganj,23.907064,90.05486,1656,include,
+node/13168911513,Upazila Health Complex,hospital,Maulvibazar,24.607434,92.127024,1720,exclude,already in DGHS under another name
+node/11626681206,"Yasmin Delwar Hospital, Sologhor Koborsthan, Bazar Road, Sreenagar",hospital,Munshiganj,23.55341,90.297078,796,include,
+node/4334294133,Diabetes Center,clinic,Munshiganj,23.550374,90.371613,1552,include,
+node/11637091165,"Equria General Hospital, Dhaka - Mawa Hwy, Dhaka",hospital,Munshiganj,23.609707,90.327258,660,include,
+way/653752949,Dakkhin Betka Haji Umar Ali Clinic,clinic,Munshiganj,23.528447,90.450413,2467,include,
+node/12171895982,Supreme New Square Hospital And Diagnostic Center,hospital,Mymensingh,24.419782,90.389469,1314,include,
+node/12165338046,"Mohammadia Hospital, Bhaluka",hospital,Mymensingh,24.402491,90.386172,596,include,
+node/13848377102,Dr. Muqtadir Eye Hospital ডাঃ মুক্তাদির চক্ষু হাসপাতাল,hospital,Mymensingh,24.739075,90.582088,2228,include,
+node/12273223045,Haluaghat Eye Care Center,hospital,Mymensingh,25.109911,90.336383,1391,include,
+node/12208775595,The United Chokkho Hospital,hospital,Mymensingh,24.723603,90.40971,1210,include,
+node/12211569302,Maa-O-Shishu Hospital,hospital,Mymensingh,24.718111,90.40473,1899,include,
+node/10669437592,Nagorgola Hospital,hospital,Naogaon,25.08316,88.785412,3172,include,
+node/10718568294,"Mother & children hospital, Naogaon",hospital,Naogaon,25.014586,88.804718,4662,include,
+node/10718293712,Chakrail Hospital,hospital,Naogaon,24.974241,88.874482,3674,include,
+node/10734332708,"Community Health Care and Immunization Centre, Mohadevpur, Naogaon",hospital,Naogaon,24.906989,88.759316,905,exclude,"primary care, not a hospital"
+node/7435000339,Family Development Center,hospital,Narsingdi,24.22403,90.758606,4311,exclude,"primary care, not a hospital"
+way/747534930,"28m Anandi Bridge, Madhabdi Pourashava, Narsingdi",hospital,Narsingdi,23.854502,90.674316,546,exclude,not a health facility
+node/10817753336,"Amjad Khan Memorial Hospital, Adjacent to Gorasthan Bazar, Natore Sadar Upazila, Natore",hospital,Natore,24.387087,88.919777,3411,include,
+node/10901209855,"Chowgram Hospital, Chowgram, Natore",hospital,Natore,24.543455,89.181828,4823,include,
+node/6570056488,ইতালি হেলথকেয়ার,hospital,Natore,24.526502,89.211491,6625,include,
+node/10901321931,"Rashedul Hospital, Dhaka - Rajshahi Hwy, Natore",hospital,Natore,24.298436,89.096639,1636,include,
+node/10882554545,"Allahara Dana Hospital, Rajshahi - Pabna Hwy, Gormati Bazar, Natore",hospital,Natore,24.204338,89.13343,4230,include,
+way/1489675071,রানী ব্রজসুন্দরী ইউএসসি,hospital,Natore,24.419048,88.995218,595,include,
+way/1173960011,momotaz clinic,clinic,Natore,24.33486,89.244638,2596,include,
+node/6863642392,Hazrat Sumaiya Hospital,hospital,Netrakona,24.714957,90.950096,612,include,
+node/6863654835,Surjer Hasi Clinic,clinic,Netrakona,24.716831,90.95273,836,include,
+node/6574122409,খালিয়াজুরী উপজেলা স্বাস্থ্য কমপ্লেক্স,hospital,Netrakona,24.688605,91.139798,2409,exclude,already in DGHS under another name
+node/13152804596,Sun Hospital And Diagnostic Center,hospital,Nilphamari,26.102162,88.826603,701,include,
+node/13161963109,Laxmichup UH And FWC,hospital,Nilphamari,26.031287,88.830876,4675,exclude,"primary care, not a hospital"
+node/13159576526,Palash Bari Diabetes Clinic,hospital,Nilphamari,25.984225,88.842473,1719,include,
+node/13159610128,Danish Bangladesh Leprosy Mission,hospital,Nilphamari,25.969558,88.846124,2493,exclude,already in DGHS under another name
+node/13159560567,Notkhana Kusto Hospital,hospital,Nilphamari,25.966807,88.842562,2094,exclude,already in DGHS under another name
+node/13159558821,Government Leprosy Hospital,hospital,Nilphamari,25.966474,88.843118,2073,exclude,already in DGHS under another name
+node/8234126759,Nilphamari Diabetes Hospital,hospital,Nilphamari,25.930659,88.859502,1005,exclude,already in DGHS under another name
+node/13142415884,Shaha Plaza Hospital,hospital,Nilphamari,25.928589,88.857011,874,include,
+node/13142387475,"Internal Hospital, Nilphamari Jail",hospital,Nilphamari,25.922762,88.866429,773,include,
+node/13133088743,Bangladesh China Friendship 1000 Bed Hospital,hospital,Nilphamari,25.882397,88.86818,3717,exclude,"closed, old or not yet open"
+node/13133095036,Uttara EPZ Medical Center,hospital,Nilphamari,25.858332,88.864701,6381,include,
+node/13133055943,Sangalshi Govt. Hospital,hospital,Nilphamari,25.846944,88.867936,5783,include,
+node/13110342959,Hamdard Treatment and Sales Centre,hospital,Nilphamari,25.780619,88.914732,951,exclude,not a health facility
+node/13103553100,SAP Medicare center,hospital,Nilphamari,25.780322,88.914408,911,include,
+way/553686641,পুরাতন হাসপাতাল,hospital,Nilphamari,25.931359,88.853642,514,exclude,"closed, old or not yet open"
+node/6658506641,Monu Miya Hospital,hospital,Noakhali,23.024759,91.150568,791,include,
+node/13236424981,Rashed Medical Store,hospital,Panchagarh,26.253112,88.558869,5494,exclude,"pharmacy, medicine shop, dental or homeopathy"
+node/5975842918,SEP Bangladesh Hospital,hospital,Patuakhali,21.979678,90.443428,944,include,
+node/5975842917,Kajir Aola Health Complex,hospital,Patuakhali,21.964664,90.425656,1583,include,
+node/5980803672,ACI Hospital,hospital,Patuakhali,21.884257,90.334353,10516,include,
+node/5978158890,Kata Khali GPS Kam Cyclone Center,clinic,Patuakhali,21.964434,90.374215,6698,exclude,not a health facility
+node/2875776858,মুক্তি ক্লিনিক,clinic,Pirojpur,22.628615,90.059407,958,include,
+way/1040919993,RUET Medical Center,hospital,Rajshahi,24.368574,88.626752,873,include,
+way/499221438,Surjer Hashi Clinic,clinic,Rajshahi,24.398084,88.597526,1682,include,
+way/531605974,College hospital,hospital,Rajshahi,24.313978,88.717516,4240,include,
+way/1189587863,tyu,hospital,Rajshahi,24.377203,88.642524,1921,exclude,not a health facility
+node/11406968558,Surjer Hashi Clinic,clinic,Rangamati,22.545086,92.001538,4430,include,
+node/7389677452,লগ গেইট সরকারি হাসপাতাল,hospital,Rangamati,22.502824,92.209529,2566,include,
+node/13100419644,Taragonj Upazilla Health Complex,hospital,Rangpur,25.810878,89.031411,526,exclude,already in DGHS under another name
+node/13096281036,Family Checkup,hospital,Rangpur,25.811566,89.068843,3366,include,
+node/13096228312,Ekarchali FWC,hospital,Rangpur,25.811606,89.082604,4742,exclude,"primary care, not a hospital"
+way/535555800,Pirganj upajila health complex,hospital,Rangpur,25.417457,89.311067,616,exclude,already in DGHS under another name
+node/9576105477,Taj Diagonetic Center,hospital,Satkhira,22.730209,89.063124,502,exclude,diagnostic centre only
+node/9576105510,Jhorna Clinic,clinic,Satkhira,22.4526,89.035358,683,include,
+node/11773369210,CDC Cest Hospital Satkhira,hospital,Satkhira,22.691159,89.076134,1809,include,
+way/1267659759,Anowara Memorial Digonestic Central,clinic,Satkhira,22.690733,89.05106,733,exclude,diagnostic centre only
+way/1267659803,Farhan Clinic & Digonistic Central,clinic,Satkhira,22.697794,89.062301,665,include,
+node/11898417038,"Dr. Monirul Islam Monir, Hospital, Angariya Road, Angaria",hospital,Shariatpur,23.190982,90.324632,1865,exclude,not a health facility
+node/12809375710,Christian Mission Hospital,hospital,Sherpur,25.2009,90.185006,6602,include,
+node/12809391003,Islamic Mission Hospital,hospital,Sherpur,25.194734,90.196627,5995,include,
+node/12757255971,Mithun Medicare Centre,hospital,Sherpur,25.093129,90.188281,523,include,
+node/12732950406,"Kusumhati, Sherpur Sadar",hospital,Sherpur,24.99147,90.000998,2713,include,
+node/12762205720,Haji Guest House,hospital,Sherpur,25.007115,90.021629,863,exclude,not a health facility
+node/12819248911,Government Hospital,hospital,Sherpur,25.050027,90.088818,2379,exclude,no specific name
+node/12797714664,AK Medicine Centre,hospital,Sherpur,25.12052,90.050475,3616,exclude,"pharmacy, medicine shop, dental or homeopathy"
+node/12830087455,Charhamkuria General Hospital,hospital,Sirajganj,24.354055,89.325152,4187,include,
+node/5222010345,"বারুহাস,কমিউনিটি হাসপাতাল",hospital,Sirajganj,24.469822,89.288082,8810,include,
+node/12833519876,Arif Morium Hospital,hospital,Sirajganj,24.416247,89.540341,1273,include,
+node/3360213293,Adachaki Community Hospital,hospital,Sirajganj,24.31931,89.672127,658,include,
+node/13590840856,এখানে চাঁদা তোলা হয়,hospital,Sirajganj,24.454309,89.690133,636,exclude,not a health facility
+node/12846665997,Esquire Hospital,hospital,Sirajganj,24.395213,89.69302,4029,exclude,repeated in OSM
+way/525078640,Esquire Hospital ইস্কয়ার হাসপাতাল,hospital,Sirajganj,24.395426,89.693156,4044,include,
+node/5781372419,Sastho Poribar Kollan Kendro,clinic,Sunamganj,25.107766,91.2473,4732,exclude,"primary care, not a hospital"
+node/2332856931,Tahirpur Upazila Health Complex,hospital,Sunamganj,25.097917,91.185483,1015,include,
+node/6123345366,Shamarchar commuinity Clinic,clinic,Sunamganj,24.749464,91.245285,7391,exclude,"primary care, not a hospital"
+node/6123345380,Kartikpur Commuinity Clinic,clinic,Sunamganj,24.745923,91.258956,7058,exclude,"primary care, not a hospital"
+node/6123345342,Loularchar Commuinity Clinic,clinic,Sunamganj,24.742559,91.259973,7363,exclude,"primary care, not a hospital"
+way/718330112,Dowbari Clinic,clinic,Sylhet,25.043907,91.985805,5088,exclude,"primary care, not a hospital"
+way/539407026,SUST Medical Center,clinic,Sylhet,24.923079,91.833508,1057,include,
+way/1290583845,কসকনকপুর কমিটি ক্লিনিক,clinic,Sylhet,24.938525,92.456144,3092,exclude,"primary care, not a hospital"
+way/1077007727,মতিন ডাক্তার হাসপাতাল,hospital,Sylhet,24.914142,92.456944,728,include,
+node/12617995852,Old Hospital,hospital,Tangail,24.374776,89.86022,5852,exclude,"closed, old or not yet open"
+node/12617984827,Anwara Hashem Hospital,hospital,Tangail,24.386651,89.921292,1338,include,
+node/12635265482,Ma o Shishu General Hospital and Diabetes Center,hospital,Tangail,24.395784,89.819146,4208,include,
+node/12409290987,Old Hospital,hospital,Tangail,24.396645,89.994733,533,exclude,"closed, old or not yet open"
+node/12623117329,Health Narinda,hospital,Tangail,24.406542,89.911637,1174,include,
+node/12415624242,Top 10 Specialised Hospital,hospital,Tangail,24.486868,89.974064,635,include,
+node/12430506196,Tuberculosis and Leprosy Hospital,hospital,Tangail,24.644444,90.075834,5765,include,
+node/12638172196,upazila Laefsok offes,hospital,Tangail,24.666996,89.956522,1153,exclude,not a health facility
+node/2332686517,Nagarpur Upazilla Health Complex,hospital,Tangail,24.050702,89.873827,810,exclude,already in DGHS under another name
+node/12584928616,Nagarpur Hospital Ground,hospital,Tangail,24.051685,89.873403,724,exclude,not a health facility
+way/781290384,MI Room PKP,hospital,Tangail,24.256864,90.152315,1905,include,
+way/624202516,স্বাস্থ্য কমপ্লেক্স,hospital,Tangail,24.236219,89.890741,2277,exclude,already in DGHS under another name
+way/1464204972,"Upazilla Health Complex, Madhupur, Tangail",hospital,Tangail,24.608874,90.025957,651,exclude,already in DGHS under another name
+way/231233821,Jalchatra Hospital,hospital,Tangail,24.652129,90.074895,5717,include,
+node/13151608706,Late Dr. M. N. AMIN,clinic,Thakurgaon,26.039278,88.419213,951,exclude,not a health facility
+way/538929734,Grameen Eye Hospital Thakurgaon গ্রামীন চক্ষু হাসপাতাল,hospital,Thakurgaon,26.041135,88.49294,1300,exclude,already in DGHS under another name
+way/556332617,Diabetic hospital,hospital,Thakurgaon,25.890197,88.247087,1144,include,
+way/452862651,BGB Hospital Thakurgoan,hospital,Thakurgaon,26.018694,88.466681,782,include,

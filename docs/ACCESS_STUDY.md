@@ -120,6 +120,19 @@ Across the 26 yearly maps, 34.7% of people live in a 1 km cell flooded at least 
 - **Wading assumption.** The scenario ignores boats, raised roads and embankments, so losses are a stress test of where the network is fragile, not a count of people cut off.
 - **Upper bounds.** Yearly losses are upper bounds, because a whole year's floods are applied at once.
 
+## Hospitals in OpenStreetMap that were not found in DGHS
+
+The Humanitarian OpenStreetMap Team (HOT) health facilities export (snapshot 2026-12-01, 8,229 features, ODbL) was screened against the registry.
+
+1. **Cleaning.** Point/area duplicates, features outside Bangladesh, pharmacies and every tag other than hospital or clinic were removed, then unnamed features, veterinary, dental and similar names, and same-name repeats within 300 m. 2,611 features remained.
+2. **Comparison.** A feature was set aside when its name matched a DGHS listing within 2 km or strongly matched one in the same district, when a DGHS hospital or diagnostic centre lay within 500 m, or when its name marked it as primary care. 293 candidates remained.
+3. **Review.** Each candidate was reviewed by name, with registry look-ups for suspected repeats: 148 kept and 145 excluded, with the reason in `data/osm/hospital-candidates.csv`. This was a desk review. Nothing was verified on the ground.
+4. **Effect.** If all 148 were working hospitals, people within 5 km of any hospital would rise by 1.0 percentage points (about 1.8 million people).
+
+The points are a separate layer. No other result on the page uses them. To change a decision, edit the `review` column and run `python3 scripts/build_osm_additions.py`.
+
+**Limits.** OSM coverage depends on where volunteers map, so a district with few extra hospitals is not necessarily well covered by DGHS. Some points may be closed, mislabelled or listed in DGHS under a name that was not recognised.
+
 ## Limitations
 
 - **Straight lines unless stated:** the distance measures are straight lines; travel time and floods are modelled as described above.
