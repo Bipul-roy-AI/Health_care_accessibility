@@ -17,7 +17,7 @@ A free map and directory for finding healthcare institutions across Bangladesh.
   estimated time and directions.
 - Switch between street and free light-style maps, and show open road/building layers.
 - Find national emergency and helpline contacts with tap-to-call links and source references.
-- Read the study as one **research article**: provision, distance, travel time, floods, inequality, clusters, a pilot hospital equity score, social indicators, clinic planning norms and data quality, with 15 figures, 11 tables, equations and references. Every figure downloads as PNG or SVG, and the page prints to PDF.
+- Read the study as one **research article**: provision, distance, travel time, floods, inequality, clusters, a pilot hospital equity score, social indicators, clinic planning norms and data quality, with 10 grouped figures, 11 tables, equations and references. Every figure downloads as PNG or SVG, and the page prints to PDF.
 - Use the interactive maps behind the article in its appendix: areas and floods, the registry map, statistics by division, and the availability maps with CSV downloads.
 - Use every page in English or Bangla, and in light or dark mode.
 
@@ -27,17 +27,17 @@ A free map and directory for finding healthcare institutions across Bangladesh.
 
 ![Opening of the research article](docs/images/article-top.png)
 
-**Distance.** Share of people within a set distance of each type of facility.
+**Distance and travel time.** People near each type of facility, and the average time to reach it.
 
-![Figure 4 of the article: straight-line distance](docs/images/article-distance.png)
+![Figure 4 of the article: access to the nearest facility](docs/images/article-distance.png)
 
-**Floods.** People who would lose 60-minute hospital access in named floods.
+**Floods.** Flood frequency, eight named floods and yearly losses.
 
-![Figure 8 of the article: access lost in floods](docs/images/article-floods.png)
+![Figure 5 of the article: floods, 2000 to 2025](docs/images/article-floods.png)
 
 **Hospital equity score (pilot).** Scarcity and unevenness of hospitals by district, after the Care Resource Equity Score (CaRES).
 
-![Figure 11 of the article: hospital equity score](docs/images/article-equity.png)
+![Figure 8 of the article: hospital equity score](docs/images/article-equity.png)
 
 ## Information and sources
 
@@ -105,9 +105,9 @@ The DGHS/BBS availability baseline (10 administrative-area maps, six care tiers,
 
 ## Distance and location quality
 
-The former Distance page is now part of the [research article](research.html) (`atlas.html` redirects there). The area map in its appendix has a **Basis** switch: *People* (default, BBS Census 2022) or *Land*, which shows the original area-based measures from the 1 km grid (median km and share of land within a distance, facilities per km²). Figure 4f compares the two: for example, 40.7% of people but 24.9% of land lie within 5 km of a government hospital.
+The former Distance page is now part of the [research article](research.html) (`atlas.html` redirects there). The area map in its appendix has a **Basis** switch: *People* (default, BBS Census 2022) or *Land*, which shows the original area-based measures from the 1 km grid (median km and share of land within a distance, facilities per km²). Figure 4j compares the two: for example, 40.7% of people but 24.9% of land lie within 5 km of a government hospital.
 
-The atlas build also audits facility coordinates: a point is used only if it lies within 1 km of its recorded district and is not shared with facilities recorded in other areas. Flagged points (listed in `data/atlas/flagged-locations.csv`) are hidden on every map and excluded from distances, but stay in all counts. The audit is summarised in section 4.11 of the article. See [distance methods](docs/DISTANCE_ATLAS.md) and [access methods](docs/ACCESS_STUDY.md).
+The atlas build also audits facility coordinates: a point is used only if it lies within 1 km of its recorded district and is not shared with facilities recorded in other areas. Flagged points (listed in `data/atlas/flagged-locations.csv`) are hidden on every map and excluded from distances, but stay in all counts. The audit is summarised in section 3.7 of the article. See [distance methods](docs/DISTANCE_ATLAS.md) and [access methods](docs/ACCESS_STUDY.md).
 
 ## Languages
 

@@ -255,9 +255,6 @@ EQ = {
              sub(mi("I"), mi("a")) + eq_ + frac(sub(mi("z"), mi("a")), sub(mi("m"), mn("2"))) + total(mi("b")) + sub(mi("w"), mi("a") + mi("b")) + sub(mi("z"), mi("b")),
     "score": sub(fn("LQ"), mi("d")) + eq_ + frac(sub(mi("h"), mi("d")) + mo("/") + sub(mi("P"), mi("d")), mi("h") + mo("/") + mi("P")) + mo(",") + '<mspace width="1.5em"/>' + sub(mi("S"), mi("d")) + eq_ + fn("z") + mo("(") + sub(mi("G"), mi("d")) + mo(")") + mo("−") + fn("z") + mo("(") + sub(fn("LQ"), mi("d")) + mo(")"),
 }
-FILES = [("data/access/areas-district.json", "District results (JSON)", "জেলার ফলাফল (JSON)"), ("data/access/areas-upazila.json", "Upazila results (JSON)", "উপজেলার ফলাফল (JSON)"), ("data/access/areas-union.json", "Union results (JSON)", "ইউনিয়নের ফলাফল (JSON)"),
-         ("data/access/travel.json", "Travel time (JSON)", "যাতায়াতের সময় (JSON)"), ("data/access/floods.json", "Floods and lost access (JSON)", "বন্যা ও হারানো সুযোগ (JSON)"), ("data/access/equity-score.csv", "Hospital equity score (CSV)", "হাসপাতাল সমতা স্কোর (CSV)"),
-         ("data/atlas/flagged-locations.csv", "Flagged locations (CSV)", "চিহ্নিত অবস্থান (CSV)"), ("data/osm/hospital-candidates.csv", "OpenStreetMap candidates with decisions (CSV, ODbL)", "OpenStreetMap প্রার্থী ও সিদ্ধান্ত (CSV, ODbL)"), ("data/access/census-upazila-crosswalk.csv", "Census to boundary crosswalk (CSV)", "জনশুমারি ও সীমানার মিল (CSV)")]
 
 
 def build():
@@ -331,16 +328,13 @@ def build():
             wide = " text-table" if block[1] == "data" else ""
             out.append(f'<div class="paper-table{wide}" id="tab-{block[1]}" tabindex="0"><table><caption data-bn="{html.escape(f"<strong>সারণি {bn_digits(no)}।</strong> {cb}")}"><strong>Table {no}.</strong> {ce}</caption><thead><tr>' + "".join(tag("th", c, 'scope="col"') for c in head) + f"</tr></thead><tbody>{body}</tbody></table></div>"
                        + (f'<p class="table-file"><a href="./{source}" download data-bn="তথ্য ডাউনলোড">Download data</a></p>' if source else ""))
-        elif kind == "files":
-            out.append('<ul class="files">' + "".join(f'<li><a href="./{p}" download data-bn="{b}">{e}</a></li>' for p, e, b in FILES) + "</ul>")
-    abstract = "".join(f"<p>{tag('strong', h)} {tag('span', body)}</p>" for h, body in text.ABSTRACT)
     unused = set(text.REFS) - used
     if unused:
         raise SystemExit(f"References never cited: {sorted(unused)}")
     refs = "".join(f'<li id="ref-{k}">{r[1].replace(" & ", " &amp; ")} <a href="{html.escape(r[2].format(bbs=SRC["url"]))}" target="_blank" rel="noopener noreferrer">{html.escape(r[2]) if "doi.org" in r[2] else "Link"}</a></li>' for k, r in sorted(text.REFS.items(), key=lambda x: re.sub(r"<[^>]+>", "", x[1][1]).casefold()))
     page = (ROOT / "scripts/research_template.html").read_text(encoding="utf-8")
     cite = f"Roy, B. (2027). <em>{text.TITLE[0]}</em> (Version 1.0) [Working paper]. ShasthoPath. https://bipul-roy-ai.github.io/Health_care_accessibility/research.html"
-    parts = {"TITLE": tag("h1", text.TITLE), "TITLE_TEXT": html.escape(text.TITLE[0]), "AUTHOR": tag("span", text.AUTHOR), "STATUS": tag("p", text.STATUS, 'class="paper-status"'), "ABSTRACT": abstract, "KEYWORDS": tag("span", text.KEYWORDS), "TOC": "".join(toc),
+    parts = {"TITLE": tag("h1", text.TITLE), "TITLE_TEXT": html.escape(text.TITLE[0]), "AUTHOR": tag("span", text.AUTHOR), "STATUS": tag("p", text.STATUS, 'class="paper-status"'), "TOC": "".join(toc),
              "BODY": "\n".join(out), "REFS": refs, "CITE": cite, "APPENDIX": (ROOT / "scripts/research_appendix.html").read_text(encoding="utf-8").strip()}
     return re.sub(r"<!--([A-Z_]+)-->", lambda m: parts[m[1]], page)
 

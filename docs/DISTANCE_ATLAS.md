@@ -1,6 +1,6 @@
 # Distance and location quality
 
-> **Now part of the research article.** The Distance page was merged into the article `research.html` (appendix A1): choose *Basis → Land* on its map for these measures; the national curves are in Figure 4 and the coordinate audit in section 4.11. `atlas.html` redirects. The data files in `data/atlas/` and this method are unchanged.
+> **Now part of the research article.** The Distance page was merged into the article `research.html` (appendix A1): choose *Basis → Land* on its map for these measures; the national curves are in Figure 4 and the coordinate audit in section 3.7. `atlas.html` redirects. The data files in `data/atlas/` and this method are unchanged.
 
 `atlas.html` (the **Distance** page) shows straight-line distance to the nearest DGHS hospital and primary-care facility for every division, district, upazila/thana and union in Bangladesh. `scripts/build_atlas.py` also produces the facility-location audit used by every map on the site.
 

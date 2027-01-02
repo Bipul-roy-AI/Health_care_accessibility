@@ -22,7 +22,7 @@ const PAGES = ['index.html', 'research.html', 'helplines.html'];
   await context.route((url) => TILE_HOSTS.test(url.hostname), (route) => route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
 
   // The former tabs are parts of the research article: old links redirect to the matching section.
-  for (const [from, to] of [['atlas.html', 'map-section'], ['overview.html', 'explore-registry'], ['statistics.html', 'r-system'], ['analysis.html#maps', 'explore-tiers'], ['accessibility.html', 'r-distance'], ['accessibility.html#floods', 'r-floods']]) {
+  for (const [from, to] of [['atlas.html', 'map-section'], ['overview.html', 'explore-registry'], ['statistics.html', 'r-provision'], ['analysis.html#maps', 'explore-tiers'], ['accessibility.html', 'r-access'], ['accessibility.html#travel', 'r-access'], ['accessibility.html#clusters', 'fig-inequality'], ['accessibility.html#floods', 'r-floods']]) {
     const moved = await context.newPage();
     watch(moved);
     await moved.goto(`${base}/${from}`);

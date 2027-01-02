@@ -11,18 +11,15 @@ html[lang="bn"] .paper h1{line-height:1.4;max-width:min(40ch,100%)}
 
 /* Text */
 .paper>p,.paper>ul,.paper>ol,.paper>h2,.paper>h3,.equation,.references{max-width:74ch}
-.paper>p,.paper>ul:not(.files)>li,.paper>ol>li{font-size:17px;line-height:1.68}
+.paper>p,.paper>ul>li,.paper>ol>li{font-size:17px;line-height:1.68}
 .paper>p{margin:0 0 16px}.paper>ul,.paper>ol{margin:0 0 24px;padding-left:24px}.paper>ul>li,.paper>ol>li{margin-bottom:8px}
 .paper>h2,.appendix>h2,.references>h2{font-size:28px;margin:64px 0 16px;padding-top:24px;border-top:1px solid var(--line);max-width:none}
 .paper>h3,.references>h3{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.35;margin:40px 0 12px}
 .num{color:var(--muted);font-weight:400;margin-right:6px}
 .paper>p a[href^="#"],.paper li a[href^="#"],figcaption a{color:var(--green);text-decoration:none}.paper>p a[href^="#"]:hover,.paper li a[href^="#"]:hover{text-decoration:underline}
 .paper sub,.paper sup{line-height:0}
-.abstract{background:var(--light);padding:24px 28px 20px;border-radius:4px;max-width:816px}
-.abstract h2{font-size:22px;margin:0 0 12px}.abstract p{font-size:16px;line-height:1.62;margin:0 0 12px;max-width:88ch}.abstract p>strong{margin-right:4px}.keywords{color:var(--muted)}
 .equation{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:4px 0 20px;padding:8px 0 8px 24px;overflow-x:auto}
 .equation math{font-size:19px;margin:0}.equation>span{color:var(--muted);font-size:16px}
-.files{columns:2;column-gap:32px;list-style:none;padding:0!important}.files li{font-size:16px;line-height:1.5;break-inside:avoid}
 .references ul{list-style:none;padding:0;margin:0}.references li{font-size:15px;line-height:1.55;padding-left:24px;text-indent:-24px;margin-bottom:10px;overflow-wrap:anywhere;scroll-margin-top:16px}
 .cite-this{font-size:15px;line-height:1.55;overflow-wrap:anywhere}
 .paper :target{animation:found 2.4s ease-out}@keyframes found{from{background:rgba(18,103,81,.16)}to{background:transparent}}
@@ -34,11 +31,13 @@ html[lang="bn"] .paper h1{line-height:1.4;max-width:min(40ch,100%)}
 .toc .h3 a{padding-left:24px}.toc a:hover{color:var(--green)}.toc a[aria-current]{color:var(--ink);font-weight:600;border-left-color:var(--green)}
 .toc-toggle{display:none}
 
+#questions{margin-top:24px}
+
 /* Figures */
-.plate{margin:36px 0 40px;padding:20px 0 0;border-top:1px solid var(--ink);scroll-margin-top:16px}
+.plate{margin:36px 0 40px;scroll-margin-top:16px}
 .plate-body{position:relative;min-height:300px;touch-action:pan-y pinch-zoom}.plate[data-ready] .plate-body{min-height:0}
 .plate-body svg{display:block;max-width:100%;height:auto}
-.plate figcaption{font-size:15px;line-height:1.55;margin-top:20px;max-width:96ch}.plate figcaption small{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.plate figcaption{font-size:15px;line-height:1.55;margin-top:14px;max-width:96ch}.plate figcaption small{display:block;font-size:14px;color:var(--muted);margin-top:4px}
 .plate-tools{display:flex;gap:16px;margin-top:4px}.plate-tools button{font-size:14px}
 .plate-tip{position:fixed;z-index:3000;max-width:280px;background:var(--ink);color:var(--paper);padding:8px 10px;border-radius:4px;font:13px/1.4 var(--sans);pointer-events:none}
 .plate-tip[hidden]{display:none}
@@ -74,13 +73,13 @@ html[lang="bn"] .tool-body [data-figure]:not([data-caption])::before{content:non
 .toc-toggle::after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 .toc ol{display:none;margin-top:8px}.toc.open ol{display:block}.toc a{padding-top:8px;padding-bottom:8px;font-size:15px}.paper-head{padding-top:32px}.paper{max-width:none}}
 @media(max-width:700px){
-.paper-layout{padding:0 16px}.paper>p,.paper>ul:not(.files)>li,.paper>ol>li,.appendix>p{font-size:16.5px}.paper>h2,.appendix>h2,.references>h2{font-size:25px;margin-top:48px}.abstract{margin:0 -16px;border-radius:0;padding:20px 16px 12px}
-.files{columns:1}.paper-table table{min-width:620px}#tab-gini table,#tab-tiers table{min-width:520px}.equation{padding-left:0}.equation math{font-size:16px}.plate{margin:28px 0 32px}}
+.paper-layout{padding:0 16px}.paper>p,.paper>ul>li,.paper>ol>li,.appendix>p{font-size:16.5px}.paper>h2,.appendix>h2,.references>h2{font-size:25px;margin-top:48px}
+.paper-table table{min-width:620px}#tab-gini table,#tab-tiers table{min-width:520px}.equation{padding-left:0}.equation math{font-size:16px}.plate{margin:28px 0 32px}}
 @media(prefers-reduced-motion:reduce){.paper :target{animation:none}.tool>summary::after{transition:none}}
 @media print{
 @page{size:A4;margin:16mm 14mm}
 .header,.toc,.paper-actions,.plate-tools,.table-file,.appendix,.skip,footer{display:none!important}
 .paper-layout{display:block;padding:0;max-width:none}.paper{max-width:none;padding:0}.paper>p,.paper>ul,.paper>ol,.references,.equation{max-width:none}.paper-head{padding-top:0}
-.paper>p,.paper>ul:not(.files)>li,.paper>ul>li,.paper>ol>li{font-size:10.5pt;line-height:1.5}.paper h1{font-size:22pt}.paper>h2,.references>h2{font-size:16pt;margin-top:24pt;break-after:avoid}.paper>h3{font-size:12.5pt;break-after:avoid}
-.plate,.equation,.paper-table tr{break-inside:avoid}.plate figcaption,.paper-table table,.paper-table caption{font-size:9pt}.paper-table{overflow:visible}.paper-table th,.paper-table td{padding:3pt 0 3pt 8pt}.references li,.abstract p{font-size:9.5pt}
+.paper>p,.paper>ul>li,.paper>ul>li,.paper>ol>li{font-size:10.5pt;line-height:1.5}.paper h1{font-size:22pt}.paper>h2,.references>h2{font-size:16pt;margin-top:24pt;break-after:avoid}.paper>h3{font-size:12.5pt;break-after:avoid}
+.plate,.equation,.paper-table{break-inside:avoid}.plate figcaption,.paper-table table,.paper-table caption{font-size:9pt}.paper-table{overflow:visible}.paper-table th,.paper-table td{padding:3pt 0 3pt 8pt}.references li{font-size:9.5pt}
 .plate figcaption small{font-size:8.5pt}.paper a{color:inherit;text-decoration:none}.plate-body svg{max-height:205mm;margin:0 auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

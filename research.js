@@ -1,7 +1,7 @@
 /* Research article (research.html): draws the multi-panel figures, opens the interactive appendix and prints.
    Values and map shapes: data/research/figures.json, built by scripts/build_research_figures.py.
-   Each figure is one SVG. Panels are laid out on a 12-column grid, or two columns on a phone, and drawn again when the
-   language, theme or width changes. */
+   Each figure is one SVG of framed boxes. A box holds lettered panels on a 12-column grid, or two columns on a phone, and
+   shorter charts are stretched to the height of their row. Figures are drawn again when the language, theme or width changes. */
 'use strict';
 (() => {
   const $ = (s, root = document) => root.querySelector(s), $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -13,8 +13,8 @@
   let D = null, dark = false;
 
   // ---------- Colours ----------
-  const INK = { light: { ink: '#1b211f', muted: '#56615c', grid: '#e3e7e4', axis: '#8b9690', paper: '#ffffff', none: '#eceee9', border: '#33413c', gap: '#ffffff', grey: '#a9b3ae' },
-    dark: { ink: '#e3ece8', muted: '#a3b7af', grid: '#2c3f39', axis: '#6f857c', paper: '#0f1a17', none: '#33413c', border: '#0b1310', gap: '#0f1a17', grey: '#71847c' } };
+  const INK = { light: { ink: '#1b211f', muted: '#56615c', grid: '#e3e7e4', axis: '#8b9690', paper: '#ffffff', none: '#eceee9', border: '#33413c', gap: '#ffffff', grey: '#a9b3ae', frame: '#5d6a64', hair: '#cdd5d0' },
+    dark: { ink: '#e3ece8', muted: '#a3b7af', grid: '#2c3f39', axis: '#6f857c', paper: '#0f1a17', none: '#33413c', border: '#0b1310', gap: '#0f1a17', grey: '#71847c', frame: '#7d9188', hair: '#31453e' } };
   const HUE = { public: ['#077a53', '#4fc08f'], any: ['#2563eb', '#7fa9ff'], primary: ['#7a4bdc', '#b79dfb'], blood: ['#c2611e', '#eda469'], ngo: ['#c99a1c', '#e2bd55'],
     uneven: ['#a04a04', '#d9772b'], even: ['#e29a3b', '#f3c583'], concentrated: ['#8d7fc0', '#bdb3ea'], equitable: ['#542788', '#8457cf'] };
   const ink = (k) => INK[dark ? 'dark' : 'light'][k], hue = (k) => (HUE[k] ? HUE[k][dark ? 1 : 0] : k);
@@ -67,6 +67,17 @@
     p.breaks.forEach((b, i) => { s += text((i + 1) * bw - 0.5, y + 28, N(b, b % 1 ? (b * 10 % 1 ? 2 : 1) : 0) + (p.unit === PCT ? '%' : ''), { size: 11.5, fill: ink('muted'), anchor: 'middle' }); });
     return { svg: s, h: 34 };
   }
+  // Class list in the empty corner north-east of Rangpur, highest class on top. Small maps keep the legend below.
+  function cornerKey(p, w, h) {
+    if (!p.breaks && !p.keys) return null;
+    const items = p.keys ? p.keys.map(([l, c, t]) => [T(l), c || ink('none'), t]) : (() => {
+      const c = ramp(p.ramp, p.breaks.length + 1), u = p.unit === PCT ? '%' : '', f = (b) => N(b, b % 1 ? (b * 10 % 1 ? 2 : 1) : 0), to = p.breaks[0] < 0 ? T([' to ', ' থেকে ']) : '–';
+      return c.map((colour, i) => [i === 0 ? `< ${f(p.breaks[0])}${u}` : i === c.length - 1 ? `≥ ${f(p.breaks[i - 1])}${u}` : `${f(p.breaks[i - 1])}${to}${f(p.breaks[i])}${u}`, colour]).reverse();
+    })();
+    const x = w * 0.47, rh = Math.min(16, h * 0.225 / items.length), size = Math.min(12, rh - 1.5);
+    if (size < 10 || Math.max(...items.map((i) => width(i[0], size))) > w - x - 18) return null;
+    return items.map(([label, colour, kind], i) => (kind ? `<circle cx="${(x + 6).toFixed(1)}" cy="${(i * rh + rh / 2).toFixed(1)}" r="4" fill="${colour}"/>` : rect(x, i * rh, 13, rh - 0.5, colour)) + text(x + 18, i * rh + rh / 2 + size * 0.34, label, { size, fill: ink('muted') })).join('');
+  }
   const KIND = {
     map(p, w) {
       const size = Math.min(w, p.max || 1e9), dx = 0, k = size / D.width, h = mapH(size), L = D[p.level], groups = new Map();
@@ -84,22 +95,24 @@
       s += '</g>';
       if (p.names) D.division.label.forEach(([x, y], i) => { s += text(x * k, y * k + 4, place(D.division.name[i]), { size: 12, weight: 600, anchor: 'middle', halo: true }); });
       if (p.scale) {
-        const bar = D.km100 * k, y = h - 6;
+        const bar = D.km100 * k, y = h - 6, x = bar + 22;
         s += rule(4, y, 4 + bar, y, ink('ink'), ' stroke-width="2"') + text(4 + bar / 2, y - 6, T(['100 km', '১০০ কিমি']), { size: 11, anchor: 'middle' });
-        s += `<path d="M${w - 12} 30l6 -18l6 18l-6 -4z" fill="${ink('ink')}" transform="translate(-4 0)"/>` + text(w - 10, 9, T(['N', 'উ']), { size: 11, weight: 600, anchor: 'middle' });
+        s += `<path d="M${x} ${y}l6 -18l6 18l-6 -4z" fill="${ink('ink')}"/>` + text(x + 6, y - 21, T(['N', 'উ']), { size: 11, weight: 600, anchor: 'middle' });
       }
-      const key = bottomKey(p, w, h);
+      const corner = cornerKey(p, size, h); if (corner) s += corner;
+      const key = corner ? { svg: '', h: 0 } : bottomKey(p, w, h);
       return { svg: s + key.svg, h: h + key.h, hit: { kind: 'map', level: p.level, k, w: size, h, tip: (i) => `${areaName(p.level, i)}${values ? '\n' + T(p.title) + ': ' + show(p, values[i]) : ''}` } };
     },
     image(p, w) {
       const k = w / D.width, h = mapH(w), [x, y, iw, ih] = D.images[p.layer];
       const s = `<g transform="scale(${k.toFixed(5)})"><path d="${D.division.d.join('')}" fill="${ink('none')}" stroke="none"/><image href="./data/floods/overlays/${p.layer}.png" x="${x}" y="${y}" width="${iw}" height="${ih}" preserveAspectRatio="none"/>${borders('division', ink('axis'), 0.6)}</g>`;
-      const sub = p.sub ? text(0, h + 14, T(p.sub), { size: 12, fill: ink('muted') }) : '', key = bottomKey(p, w, h + (p.sub ? 18 : 0));
-      return { svg: s + sub + key.svg, h: h + (p.sub ? 20 : 0) + key.h };
+      const subs = (p.sub || []).map((l, i) => text(0, h + 14 + i * 15, T(l), { size: 11.5, fill: ink('muted') })).join(''), below = p.sub ? p.sub.length * 15 + 4 : 0;
+      const corner = cornerKey(p, w, h), key = corner ? { svg: corner, h: 0 } : bottomKey(p, w, h + below);
+      return { svg: s + subs + key.svg, h: h + below + key.h };
     },
     key(p, w) { const k = bottomKey(p, w, 0); return { svg: k.svg, h: k.h }; },
     lines(p, w) {
-      const k = keys(p.series.map((q) => [T(q.label), hue(q.color), q.dash ? 'dash' : 'line']), 0, 12, w), left = 40, top = k.bottom + 10, h = (p.h || 250), bottom = top + h, right = w - 10;
+      const k = keys(p.series.map((q) => [T(q.label), hue(q.color), q.dash ? 'dash' : 'line']), 0, 12, w), left = 40, top = k.bottom + 10, h = (p.h || 250) + (p.extra || 0), bottom = top + h, right = w - 10;
       const X = (v) => left + (right - left) * v / p.xmax, Y = (v) => bottom - h * v / p.ymax;
       let s = k.svg;
       for (const v of ticks(p.ymax, 5)) s += rule(left, Y(v), right, Y(v), ink('grid')) + text(left - 6, Y(v) + 4, N(v), { size: 11.5, anchor: 'end', fill: ink('muted') });
@@ -113,7 +126,7 @@
     },
     bars(p, w) {
       const size = 12.5, labelW = Math.min(w * 0.46, Math.max(...p.rows.map((r) => width(T(r.label), size))) + 10), valueW = Math.max(...p.rows.flatMap((r) => r.values.map((v) => width(v.show, size)))) + 8;
-      const per = p.rows[0].values.length, bh = per > 1 ? 11 : 15, step = per * bh + (per > 1 ? 9 : 8), max = p.max || Math.max(...p.rows.flatMap((r) => r.values.map((v) => v.v)));
+      const per = p.rows[0].values.length, more = Math.min((p.extra || 0) / p.rows.length, 16), bh = (per > 1 ? 11 : 15) + more * 0.5 / per, step = per * bh + (per > 1 ? 9 : 8) + more * 0.5, max = p.max || Math.max(...p.rows.flatMap((r) => r.values.map((v) => v.v)));
       const k = p.keys ? keys(p.keys.map(([l, c]) => [T(l), hue(c)]), 0, 12, w) : { svg: '', bottom: 0 }, top = k.bottom + 6, span = w - labelW - valueW; let s = k.svg, y = top;
       if (p.ref) { const x = labelW + span * p.ref.v / max; s += rule(x, top - 2, x, top + step * p.rows.length, ink('ink'), ' stroke-dasharray="3 3"') + text(x, top + step * p.rows.length + 13, T(p.ref.label), { size: 11.5, anchor: 'middle', fill: ink('muted') }); }
       for (const r of p.rows) {
@@ -126,7 +139,7 @@
       return { svg: s, h: y + (p.ref ? 16 : 0) };
     },
     stack(p, w) {
-      const k = keys(p.parts.map(([l, c]) => [T(l), hue(c) === 'grey' ? ink('grey') : hue(c)]), 0, 12, w); let s = k.svg, y = k.bottom + 8;
+      const k = keys(p.parts.map(([l, c]) => [T(l), hue(c) === 'grey' ? ink('grey') : hue(c)]), 0, 12, w); const more = Math.min((p.extra || 0) / p.rows.length, 16); let s = k.svg, y = k.bottom + 8;
       for (const r of p.rows) {
         const total = r.v.reduce((a, b) => a + b, 0); let x = 0;
         s += text(0, y + 10, T(r.label), { size: 12.5 }) + text(w, y + 10, r.note ? T(r.note) : N(total), { size: 12.5, anchor: 'end', fill: ink('muted') }); y += 16;
@@ -136,12 +149,12 @@
           if (bw > width(share, 11.5) + 10) s += text(x + bw / 2, y + 13, share, { size: 11.5, anchor: 'middle', fill: dark ? '#0b1512' : p.parts[i][2] || '#fff', weight: 600 });
           x += bw;
         });
-        y += 30;
+        y += 30 + more;
       }
-      return { svg: s, h: y - 6 };
+      return { svg: s, h: y - 6 - more };
     },
     columns(p, w) {
-      const k = keys(p.keys.map(([l, c]) => [T(l), hue(c)]), 0, 12, w), left = 44, top = k.bottom + 10, h = p.h || 210, bottom = top + h, max = ticks(Math.max(...p.rows.map((r) => r.v)), 4), ymax = Math.max(max[max.length - 1], Math.max(...p.rows.map((r) => r.v)));
+      const k = keys(p.keys.map(([l, c]) => [T(l), hue(c)]), 0, 12, w), left = 44, top = k.bottom + 10, h = (p.h || 210) + (p.extra || 0), bottom = top + h, max = ticks(Math.max(...p.rows.map((r) => r.v)), 4), ymax = Math.max(max[max.length - 1], Math.max(...p.rows.map((r) => r.v)));
       const right = w - 12, step = (right - left) / p.rows.length; let s = k.svg;
       for (const v of max) s += rule(left, bottom - h * v / ymax, w, bottom - h * v / ymax, ink('grid')) + text(left - 6, bottom - h * v / ymax + 4, N(v), { size: 11.5, anchor: 'end', fill: ink('muted') });
       p.rows.forEach((r, i) => { const bh = h * r.v / ymax; s += rect(left + i * step + step * 0.14, bottom - bh, step * 0.72, bh, hue(r.c), r.tip); if (i % (step < 18 ? 5 : p.every || 1) === 0) s += text(left + (i + 0.5) * step, bottom + 16, T(r.label), { size: 11.5, anchor: 'middle', fill: ink('muted') }); });
@@ -149,7 +162,7 @@
       return { svg: s, h: bottom + 22 };
     },
     scatter(p, w) {
-      const k = p.keys ? keys(p.keys.map(([l, c]) => [T(l), hue(c), 'dot']), 0, 12, w) : { svg: '', bottom: 0 }, left = 46, top = k.bottom + 8, h = p.h || 270, bottom = top + h, right = w - 8, x0 = p.xmin || 0;
+      const k = p.keys ? keys(p.keys.map(([l, c]) => [T(l), hue(c), 'dot']), 0, 12, w) : { svg: '', bottom: 0 }, left = 46, top = k.bottom + 8, h = (p.h || 270) + (p.extra || 0), bottom = top + h, right = w - 8, x0 = p.xmin || 0;
       const X = (v) => left + (right - left) * (v - x0) / (p.xmax - x0), Y = (v) => bottom - h * v / p.ymax; let s = k.svg;
       for (const v of ticks(p.ymax, 5)) s += rule(left, Y(v), right, Y(v), ink('grid')) + text(left - 6, Y(v) + 4, N(v, p.yd || 0), { size: 11.5, anchor: 'end', fill: ink('muted') });
       for (const v of p.xticks) s += rule(X(v), bottom, X(v), bottom + 4, ink('axis')) + text(X(v), bottom + 17, N(v, p.xd || 0), { size: 11.5, anchor: 'middle', fill: ink('muted') });
@@ -163,13 +176,20 @@
       return { svg: s, h: bottom + 42 };
     },
     heat(p, w) {
-      const left = Math.min(w * 0.36, 210), cw = (w - left) / p.cols.length, rh = 46, heads = p.cols.map((c) => wrap(T(c), 11.5, cw - 6)), head = Math.max(...heads.map((l) => l.length)) * 13 + 8; let s = '';
-      heads.forEach((l, i) => l.forEach((line, j) => { s += text(left + (i + 0.5) * cw, head - 8 - (l.length - 1 - j) * 13, line, { size: 11.5, anchor: 'middle' }); }));
+      const bar = w > 460 ? 52 : 0, left = Math.min(w * 0.33, 210), cw = (w - left - bar) / p.cols.length, rh = Math.min(110, 46 + (p.extra || 0) / p.rows.length), heads = p.cols.map((c) => wrap(T(c), 11.5, cw - 6)), turn = p.cols.some((c) => T(c).split(' ').some((word) => width(word, 11.5) > cw - 3)), head = turn ? Math.max(...p.cols.map((c) => width(T(c), 11.5))) + 12 : Math.max(...heads.map((l) => l.length)) * 13 + 8; let s = '';
+      if (turn) p.cols.forEach((c, i) => { s += text(left + (i + 0.5) * cw + 3, head - 8, T(c), { size: 11.5, rotate: -90 }); });
+      else heads.forEach((l, i) => l.forEach((line, j) => { s += text(left + (i + 0.5) * cw, head - 8 - (l.length - 1 - j) * 13, line, { size: 11.5, anchor: 'middle' }); }));
       const c = ['#b2182b', '#ef8a62', '#fddbc7', '#f1f2f1', '#d1e5f0', '#67a9cf', '#2166ac'], at2 = (v) => c[[-0.5, -0.3, -0.1, 0.1, 0.3, 0.5].filter((b) => v >= b).length];
       p.rows.forEach((r, j) => {
         wrap(T(r.label), 12, left - 12).forEach((line, i, all) => { s += text(left - 10, head + j * rh + rh / 2 + 4 + (i - (all.length - 1) / 2) * 13, line, { size: 12, anchor: 'end' }); });
         r.v.forEach((v, i) => { const deep = Math.abs(v) >= 0.5; s += rect(left + i * cw, head + j * rh, cw - 2, rh - 2, at2(v), `${T(r.label)}\n${T(p.cols[i])}: ρ = ${N(v, 2)}`) + text(left + (i + 0.5) * cw, head + j * rh + rh / 2 + 4, N(v, 2), { size: 13, weight: 600, anchor: 'middle', fill: deep ? '#fff' : '#1b211f' }); });
       });
+      if (bar) { // colour bar, strongest positive on top
+        const total = rh * p.rows.length - 2, bh = total / c.length, x = w - bar + 14;
+        [...c].reverse().forEach((colour, i) => { s += rect(x, head + i * bh, 13, bh, colour); });
+        [0.5, 0.3, 0.1, -0.1, -0.3, -0.5].forEach((v, i) => { s += text(x + 17, head + (i + 1) * bh + 4, N(v, 1), { size: 11, fill: ink('muted') }); });
+        s += text(x + 6, head - 8, 'ρ', { size: 12, anchor: 'middle' });
+      }
       return { svg: s, h: head + rh * p.rows.length };
     }
   };
@@ -179,10 +199,11 @@
 
   // ---------- The figures ----------
   const share = (title, key) => ({ kind: 'map', w: 3, wm: 6, level: 'upazila', key, title, unit: PCT, ramp: 'green', breaks: [20, 40, 60, 80] });
-  const PLATES = {
+  // Panels by topic; PLATES puts them into boxes: { w, wm, head, panels }.
+  const PARTS = {
     study: () => [
-      { kind: 'map', w: 4, wm: 6, level: 'district', lines: 'district', names: true, scale: true, title: ['Divisions and districts', 'বিভাগ ও জেলা'] },
-      { kind: 'map', w: 4, wm: 6, level: 'upazila', key: 'density', d: 0, ramp: 'blue', breaks: [500, 1000, 2000, 5000, 10000], title: ['People per km², 2022', 'প্রতি বর্গকিমিতে মানুষ, ২০২২'] },
+      { kind: 'map', w: 4, wm: 12, max: 420, level: 'district', lines: 'district', names: true, scale: true, title: ['Divisions and districts', 'বিভাগ ও জেলা'] },
+      { kind: 'map', w: 4, wm: 12, max: 420, level: 'upazila', key: 'density', d: 0, ramp: 'blue', breaks: [500, 1000, 2000, 5000, 10000], title: ['People per km², 2022', 'প্রতি বর্গকিমিতে মানুষ, ২০২২'] },
       { kind: 'map', w: 4, wm: 12, max: 420, level: 'district', lines: 'district', title: ['Facilities with a usable location', 'ব্যবহারযোগ্য অবস্থানসহ প্রতিষ্ঠান'],
         points: [['primary', '#b9a3ea', 1], ['hospital', 'any', 1.5], ['public', 'blood', 2.6]],
         keys: [[['Government hospital', 'সরকারি হাসপাতাল'], hue('blood'), 'dot'], [['Other hospital', 'অন্যান্য হাসপাতাল'], hue('any'), 'dot'], [['Primary care', 'প্রাথমিক সেবা'], '#b9a3ea', 'dot']] }
@@ -225,14 +246,14 @@
     },
     hazard: () => {
       const y = D.floods.years, C = (v) => (v < 2019 ? 'any' : 'public');
-      return [{ kind: 'image', w: 5, layer: 'frequency', title: ['Years in which each place flooded, 2000–2025', 'প্রতিটি স্থান যত বছর প্লাবিত, ২০০০–২০২৫'], keys: D.image_legend.frequency.map((k) => [[k.en, window.SiteI18n.digits(k.bn)], k.color]) },
+      return [{ kind: 'image', w: 5, layer: 'frequency', title: ['Years in which each place flooded, 2000–2025', 'প্রতিটি স্থান যত বছর প্লাবিত, ২০০০–২০২৫'], keys: D.image_legend.frequency.map((k) => [[k.en, window.SiteI18n.digits(k.bn)], k.color]).reverse() },
         { kind: 'group', w: 7, panels: [
           { kind: 'columns', title: ['Land flooded each year (thousand km²)', 'প্রতি বছর প্লাবিত ভূমি (হাজার বর্গকিমি)'], h: 200, every: 5, y: ['Thousand km²', 'হাজার বর্গকিমি'], keys: [[['MODIS, 2000–2018', 'MODIS, ২০০০–২০১৮'], 'any'], [['Sentinel-1, 2019–2025', 'সেন্টিনেল-১, ২০১৯–২০২৫'], 'public']],
             rows: y.map((r) => ({ label: window.SiteI18n.digits(r[0]), v: r[1] / 1000, c: C(r[0]), tip: `${window.SiteI18n.digits(r[0])}\n${N(r[1])} ${T(['km²', 'বর্গকিমি'])}\n${N(r[2] / 1e6, 1)} ${T(['million people in flooded cells', 'মিলিয়ন মানুষ প্লাবিত ঘরে'])}` })) },
           { kind: 'columns', title: ['People who would lose 60-minute hospital access', '৬০ মিনিটে হাসপাতালের সুযোগ হারাতেন যত মানুষ'], h: 200, every: 5, y: ['Million people', 'মিলিয়ন মানুষ'], keys: [[['MODIS, 2000–2018', 'MODIS, ২০০০–২০১৮'], 'any'], [['Sentinel-1, 2019–2025', 'সেন্টিনেল-১, ২০১৯–২০২৫'], 'public']],
             rows: y.map((r) => ({ label: window.SiteI18n.digits(r[0]), v: r[3] / 1e6, c: C(r[0]), tip: `${window.SiteI18n.digits(r[0])}\n${N(r[3] / 1e6, 1)} ${T(['million people', 'মিলিয়ন মানুষ'])}` })) }] }];
     },
-    events: () => [...D.floods.events.map((e) => ({ kind: 'image', w: 3, wm: 6, layer: e.id, title: WHEN[e.id], sub: [`${N(e.km2)} km²; ${N(e.people / 1e6, 1)} million people`, `${N(e.km2)} বর্গকিমি; ${N(e.people / 1e6, 1)} মিলিয়ন`] })),
+    events: () => [...D.floods.events.map((e) => ({ kind: 'image', w: 3, wm: 6, layer: e.id, title: WHEN[e.id], sub: [[`${N(e.km2)} km²`, `${N(e.km2)} বর্গকিমি`], [`${N(e.people / 1e6, 1)} million people`, `${N(e.people / 1e6, 1)} মিলিয়ন মানুষ`]] })),
       { kind: 'key', w: 12, bare: true, keys: D.image_legend.event.map((k) => [[k.en, k.bn], k.color]) }],
     lost: () => {
       const m = (e) => ({ kind: 'map', w: 3, wm: 6, level: 'upazila', key: 'lost_' + e, title: WHEN[e], unit: PCT, ramp: 'amber', breaks: [1, 5, 10, 25, 50] });
@@ -266,8 +287,8 @@
       const dots = (x, y, c, d) => ({ color: c, r: 2.6, rows: U.name.map((_, i) => ({ x: U[x][i], y: U[y][i], tip: `${areaName('upazila', i)}\n${N(U[x][i], 1)}% · ${N(U[y][i], d)}` })).filter((r) => Number.isFinite(r.x)) });
       const rho = (y, x) => `ρ = ${N(D.correlations[y][x], 2)}`;
       return [{ kind: 'heat', w: 12, title: ["Spearman's ρ across 544 upazilas", 'স্পিয়ারম্যান ρ, ৫৪৪ উপজেলা'], cols: C.map((c) => c[1]), rows: R.map(([k, label]) => ({ label, v: C.map(([x]) => D.correlations[k][x]) })) },
-        { kind: 'scatter', w: 6, title: ['Internet use and hospital proximity', 'ইন্টারনেট ব্যবহার ও হাসপাতালের নৈকট্য'], xmax: 85, ymax: 100, xticks: [0, 20, 40, 60, 80], x: ['People aged 5+ using the internet (%)', '৫+ বছর বয়সী ইন্টারনেট ব্যবহারকারী (%)'], y: ['People within 5 km of any hospital (%)', 'হাসপাতালের ৫ কিমির মধ্যে মানুষ (%)'], note: rho('within5_any_hospital', 'internet5'), ...dots('internet5', 'any5', 'any', 1) },
-        { kind: 'scatter', w: 6, title: ['Internet use and primary care per person', 'ইন্টারনেট ব্যবহার ও জনপ্রতি প্রাথমিক সেবা'], xmax: 85, ymax: 60, xticks: [0, 20, 40, 60, 80], x: ['People aged 5+ using the internet (%)', '৫+ বছর বয়সী ইন্টারনেট ব্যবহারকারী (%)'], y: ['Primary care per 100,000 people', 'প্রতি লাখ মানুষে প্রাথমিক সেবা'], note: rho('rate_primary_care', 'internet5'), ...dots('internet5', 'rate_primary', 'primary', 1) }];
+        { kind: 'scatter', w: 6, title: ['Internet use and hospital proximity', 'ইন্টারনেট ব্যবহার ও হাসপাতালের নৈকট্য'], xmax: 85, ymax: 100, xticks: [0, 20, 40, 60, 80], x: ['People aged 5+ using the internet (%)', '৫+ বছর বয়সী ইন্টারনেট ব্যবহারকারী (%)'], y: ['Within 5 km of a hospital (%)', 'হাসপাতালের ৫ কিমির মধ্যে (%)'], note: rho('within5_any_hospital', 'internet5'), ...dots('internet5', 'any5', 'any', 1) },
+        { kind: 'scatter', w: 6, title: ['Internet use and primary care per person', 'ইন্টারনেট ব্যবহার ও জনপ্রতি প্রাথমিক সেবা'], xmax: 85, ymax: 60, xticks: [0, 20, 40, 60, 80], x: ['People aged 5+ using the internet (%)', '৫+ বছর বয়সী ইন্টারনেট ব্যবহারকারী (%)'], y: ['Primary care per 100,000', 'প্রতি লাখে প্রাথমিক সেবা'], note: rho('rate_primary_care', 'internet5'), ...dots('internet5', 'rate_primary', 'primary', 1) }];
     },
     primary: () => {
       const V = D.division, U = D.upazila;
@@ -287,39 +308,94 @@
     osm: () => [{ kind: 'map', w: 5, wm: 12, max: 440, level: 'district', key: 'osm_gain', title: ['Gain in people within 5 km (percentage points)', '৫ কিমির মধ্যে মানুষের বৃদ্ধি (শতাংশ পয়েন্ট)'], ramp: 'green', breaks: [0.5, 1, 2, 4], ringPoints: 'osm', extra: 1 },
       { kind: 'bars', w: 7, title: ['Ten largest gains (percentage points)', 'সবচেয়ে বড় দশ বৃদ্ধি (শতাংশ পয়েন্ট)'], rows: D.district.name.map((n, i) => [n, D.district.osm_gain[i]]).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([n, v]) => ({ label: place(n), values: [{ v, c: 'public', show: N(v, 1) }] })) }]
   };
+  const box = (w, head, panels) => ({ w, head, panels });
+  const as = (w, p, o = {}) => ({ ...p, w, ...o }), scaled = ([first, ...rest]) => [{ ...first, scale: true }, ...rest];
+  const PLATES = {
+    study: () => [box(12, null, PARTS.study())],
+    provision: () => {
+      const [beds, posts, owner, types] = PARTS.system(), p = PARTS.provision();
+      return [box(12, ['Provision per person, by district', 'জনপ্রতি প্রতিষ্ঠান, জেলা অনুযায়ী'], scaled(p.slice(0, 4))),
+        box(5, ['National system', 'জাতীয় ব্যবস্থা'], [{ kind: 'group', w: 12, panels: [beds, posts, owner] }]),
+        box(7, ['Divisions and listing types', 'বিভাগ ও তালিকার ধরন'], [as(6, p[4]), as(6, p[5]), as(12, types)])];
+    },
+    primary: () => { const [m, g] = PARTS.primary(); return [box(12, null, [as(5, m, { scale: true }), as(7, g)])]; },
+    access: () => {
+      const d = PARTS.distance(), t = PARTS.travel();
+      return [box(12, ['Straight-line distance: people within reach (%)', 'সরলরৈখিক দূরত্ব: নাগালের মধ্যে মানুষ (%)'], scaled(d.slice(0, 4))), box(12, ['Travel time: average minutes', 'যাতায়াতের সময়: গড় মিনিট'], t.slice(0, 4)),
+        box(12, ['Cumulative share of people', 'মানুষের ক্রমযোজিত অংশ'], [as(4, d[4]), as(4, d[5]), as(4, t[4])])];
+    },
+    floods: () => {
+      const [freq, years] = PARTS.hazard(), e = PARTS.events();
+      return [box(5, ['26 years of floods', '২৬ বছরের বন্যা'], [as(12, freq, { scale: true })]), box(7, ['Eight named floods', 'আটটি নামকৃত বন্যা'], e),
+        box(12, ['Each year', 'প্রতি বছর'], years.panels.map((p) => as(6, p)))];
+    },
+    lost: () => { const p = PARTS.lost(); return [box(12, ['People losing 60-minute hospital access (%)', '৬০ মিনিটে হাসপাতালের সুযোগ হারানো মানুষ (%)'], scaled(p.slice(0, 4))), box(12, null, [as(4, p[4]), as(8, p[5])])]; },
+    inequality: () => [box(12, ['Inequality between areas', 'এলাকার মধ্যে অসমতা'], PARTS.inequality()), box(12, ['Local clusters, 544 upazilas', 'স্থানীয় গুচ্ছ, ৫৪৪ উপজেলা'], scaled(PARTS.clusters()))],
+    equity: () => { const p = PARTS.equity(); return [box(12, null, scaled(p.slice(0, 3))), box(12, null, p.slice(3))]; },
+    social: () => { const [heat, a, b] = PARTS.social(); return [box(7, null, [as(12, heat)]), box(5, null, [{ kind: 'group', w: 12, panels: [as(12, a, { h: 170 }), as(12, b, { h: 170 })] }])]; },
+    checks: () => {
+      const [q, g] = PARTS.quality(), [m, gain] = PARTS.osm();
+      return [box(12, ['Locations in the DGHS registry', 'DGHS রেজিস্ট্রির অবস্থান'], [as(4, q, { scale: true }), as(8, g)]), box(12, ['Hospitals found only in OpenStreetMap', 'শুধু OpenStreetMap-এ পাওয়া হাসপাতাল'], [as(4, m), as(8, gain)])];
+    }
+  };
   const four = (c, land) => [['public_hospital', ['Government hospital', 'সরকারি হাসপাতাল'], 'public'], ['any_hospital', ['Any hospital', 'যেকোনো হাসপাতাল'], 'any'], ['primary_care', ['Primary care', 'প্রাথমিক সেবা'], 'primary'], ['blood_bank', ['Blood bank', 'ব্লাড ব্যাংক'], 'blood']]
     .filter(([k]) => c[k]).map(([k, label, color]) => ({ label: land ? [label[0] + ', land', label[1] + ', ভূমি'] : label, color, dash: land, points: c[k] }));
   const WHEN = { f2019_07: ['Jul–Aug 2019', 'জুলাই–আগস্ট ২০১৯'], f2020_07: ['Jun–Aug 2020', 'জুন–আগস্ট ২০২০'], f2022_05: ['May 2022', 'মে ২০২২'], f2022_06: ['Jun 2022', 'জুন ২০২২'], f2024_06: ['Jun 2024', 'জুন ২০২৪'], f2024_08: ['Aug 2024', 'আগস্ট ২০২৪'], f2024_10: ['Oct 2024', 'অক্টোবর ২০২৪'], f2025_06: ['May–Jun 2025', 'মে–জুন ২০২৫'] };
 
   // ---------- Layout ----------
-  function compose(name, W) {
-    const narrow = W < 660, gap = narrow ? 18 : 28, col = (W - gap * 11) / 12, hits = []; let letter = 0, body = '', y = 0;
-    const draw = (p, w, x, top) => {
-      if (p.kind === 'group') { let h = 0; for (const q of p.panels) { if (h) h += 30; h += draw(q, w, x, top + h) + 14; } return h; }
-      let head = 0, s = '';
-      if (!p.bare) {
-        const mark = window.SiteI18n.language === 'bn' ? 'কখগঘঙচছজঝঞ'[letter++] : 'abcdefghij'[letter++], lines = wrap(T(p.title), 13.5, w - 18, 600);
-        s += text(0, 13, mark, { size: 15, weight: 700 }); lines.forEach((l, i) => { s += text(18, 13 + i * 17, l, { size: 13.5, weight: 600 }); });
-        head = (p.lines2 || lines.length) * 17 + 8;
+  const TALL = new Set(['lines', 'bars', 'stack', 'columns', 'scatter', 'heat']);
+  const titleLines = (p, w) => (p.bare || p.kind === 'group' ? 1 : wrap(T(p.title), 13.5, w - 18, 600).length);
+  function cell(p, w, extra, most) { // one lettered panel, or a stack of them
+    if (p.kind === 'group') {
+      const can = p.panels.filter((q) => TALL.has(q.kind)).length || 1, hits = []; let svg = '', h = 0;
+      for (const q of p.panels) {
+        if (h) h += 24; const out = cell(q, w, TALL.has(q.kind) ? extra / can : 0, titleLines(q, w));
+        svg += `<g transform="translate(0 ${h.toFixed(1)})">${out.svg}</g>`; out.hits.forEach((t) => hits.push({ ...t, y: t.y + h })); h += out.h;
       }
-      const out = KIND[p.kind](p, w);
-      body += `<g transform="translate(${x.toFixed(1)} ${top.toFixed(1)})">${s}<g transform="translate(0 ${head})">${out.svg}</g></g>`;
-      if (out.hit) hits.push({ ...out.hit, x, y: top + head });
-      return head + out.h;
-    };
-    const panels = PLATES[name](); let row = [], used = 0;
-    const flush = () => {
-      if (!row.length) return;
-      const most = Math.max(...row.map(([p, , w]) => (p.bare || p.kind === 'group' ? 1 : wrap(T(p.title), 13.5, w - 18, 600).length)));
-      let h = 0; for (const [p, x, w] of row) { if (p.kind !== 'group') p.lines2 = most; h = Math.max(h, draw(p, w, x, y)); }
-      y += h + (narrow ? 26 : 32); row = []; used = 0;
-    };
-    for (const p of panels) {
-      const span = narrow ? p.wm || 12 : p.w; if (used + span > 12) flush();
-      row.push([p, used * (col + gap), span * col + (span - 1) * gap]); used += span;
+      return { svg, h, hits };
     }
-    flush();
-    const H = Math.ceil(y - 20);
+    let head = 0, svg = '';
+    if (!p.bare) {
+      svg = text(0, 13, p.mark, { size: 15, weight: 700 }) + wrap(T(p.title), 13.5, w - 18, 600).map((l, i) => text(18, 13 + i * 17, l, { size: 13.5, weight: 600 })).join('');
+      head = most * 17 + 8;
+    }
+    const out = KIND[p.kind]({ ...p, extra: TALL.has(p.kind) ? extra : 0 }, w);
+    return { svg: `${svg}<g transform="translate(0 ${head})">${out.svg}</g>`, h: head + out.h, hits: out.hit ? [{ ...out.hit, x: 0, y: head }] : [] };
+  }
+  const pack = (items, span) => { const rows = []; let used = 13; for (const p of items) { const n = span(p); if (used + n > 12) { rows.push([]); used = 0; } rows[rows.length - 1].push([p, used, n]); used += n; } return rows; };
+  function compose(name, W) {
+    const narrow = W < 660, pad = narrow ? 9 : 14, strip = 27, boxes = PLATES[name](), hits = [], marks = window.SiteI18n.language === 'bn' ? 'কখগঘঙচছজঝঞটঠ' : 'abcdefghijkl';
+    let letter = 0, body = '', y = 0.5;
+    const sign = (p) => { if (p.kind === 'group') p.panels.forEach(sign); else if (!p.bare) p.mark = marks[letter++]; };
+    boxes.forEach((b) => b.panels.forEach(sign));
+    const plan = (b, w) => { // natural height of every row in a box
+      const rows = pack(b.panels, (p) => (narrow ? p.wm || 12 : p.w || 12)).map((row) => {
+        const cells = row.map(([p, at0, n]) => ({ p, x: at0 / 12 * w, w: n / 12 * w - pad * 2 })), most = Math.max(...cells.map((c) => titleLines(c.p, c.w)));
+        cells.forEach((c) => { c.h = cell(c.p, c.w, 0, most).h; });
+        return { cells, most, h: Math.max(...cells.map((c) => c.h)) };
+      });
+      return { b, w, rows, h: rows.reduce((t, r) => t + r.h + pad * 2, b.head ? strip : 0) };
+    };
+    for (const line of pack(boxes, (b) => (narrow ? 12 : b.w))) {
+      const set = line.map(([b, at0, n]) => ({ ...plan(b, n / 12 * (W - 1)), x: at0 / 12 * (W - 1) + 0.5 })), H = Math.max(...set.map((t) => t.h));
+      for (const t of set) {
+        let top = y; const grow = t.rows.filter((r) => r.cells.some((c) => TALL.has(c.p.kind) || c.p.kind === 'group')), add = grow.length ? (H - t.h) / grow.length : 0;
+        if (t.b.head) { body += rect(t.x, top, t.w, strip, ink(dark ? 'grid' : 'none')) + text(t.x + t.w / 2, top + 18, T(t.b.head), { size: 13.5, weight: 700, anchor: 'middle' }); top += strip; body += rule(t.x, top, t.x + t.w, top, ink('frame')); }
+        t.rows.forEach((r, i) => {
+          const h = r.h + (grow.includes(r) ? add : 0);
+          if (i) body += rule(t.x, top, t.x + t.w, top, ink('hair'));
+          r.cells.forEach((c, j) => {
+            const x = t.x + c.x + pad, out = cell(c.p, c.w, h - c.h, r.most);
+            if (j) body += rule(t.x + c.x, top, t.x + c.x, top + h + pad * 2, ink('hair'));
+            body += `<g transform="translate(${x.toFixed(1)} ${(top + pad).toFixed(1)})">${out.svg}</g>`; out.hits.forEach((q) => hits.push({ ...q, x, y: q.y + top + pad }));
+          });
+          top += h + pad * 2;
+        });
+        body += `<rect x="${t.x.toFixed(1)}" y="${y.toFixed(1)}" width="${t.w.toFixed(1)}" height="${H.toFixed(1)}" fill="none" stroke="${ink('frame')}"/>`;
+      }
+      y += H;
+    }
+    const H = Math.ceil(y + 1);
     return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family='${FONT}' role="img">${body}</svg>`, hits, H };
   }
 
