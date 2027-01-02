@@ -5,8 +5,6 @@ Markup: {key} a number computed from the data files; [[fig:x]] [[tab:x]] [[eq:x]
 """
 TITLE = ("Geographic access to health care in Bangladesh: provision, distance, travel time, floods and equity from division to union",
          "বাংলাদেশে স্বাস্থ্যসেবায় ভৌগোলিক প্রবেশগম্যতা: বিভাগ থেকে ইউনিয়ন পর্যন্ত প্রতিষ্ঠান, দূরত্ব, যাতায়াতের সময়, বন্যা ও সমতা")
-AUTHOR = ("Bipul Roy", "বিপুল রায়")
-STATUS = ("Working paper, version 1.0, 2 January 2027. Not peer reviewed.", "ওয়ার্কিং পেপার, সংস্করণ ১.০, ২ জানুয়ারি ২০২৭। পিয়ার রিভিউ হয়নি।")
 BODY = [
  ("h2", "questions", ("Research questions", "গবেষণার প্রশ্ন")),
  ("p", ("This study measures geographic access to health care across Bangladesh, from division to union. It asks six questions, and the results answer them in the same order.",

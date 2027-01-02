@@ -334,7 +334,7 @@ def build():
     refs = "".join(f'<li id="ref-{k}">{r[1].replace(" & ", " &amp; ")} <a href="{html.escape(r[2].format(bbs=SRC["url"]))}" target="_blank" rel="noopener noreferrer">{html.escape(r[2]) if "doi.org" in r[2] else "Link"}</a></li>' for k, r in sorted(text.REFS.items(), key=lambda x: re.sub(r"<[^>]+>", "", x[1][1]).casefold()))
     page = (ROOT / "scripts/research_template.html").read_text(encoding="utf-8")
     cite = f"Roy, B. (2027). <em>{text.TITLE[0]}</em> (Version 1.0) [Working paper]. ShasthoPath. https://bipul-roy-ai.github.io/Health_care_accessibility/research.html"
-    parts = {"TITLE": tag("h1", text.TITLE), "TITLE_TEXT": html.escape(text.TITLE[0]), "AUTHOR": tag("span", text.AUTHOR), "STATUS": tag("p", text.STATUS, 'class="paper-status"'), "TOC": "".join(toc),
+    parts = {"TITLE": tag("h1", text.TITLE), "TITLE_TEXT": html.escape(text.TITLE[0]), "TOC": "".join(toc),
              "BODY": "\n".join(out), "REFS": refs, "CITE": cite, "APPENDIX": (ROOT / "scripts/research_appendix.html").read_text(encoding="utf-8").strip()}
     return re.sub(r"<!--([A-Z_]+)-->", lambda m: parts[m[1]], page)
 

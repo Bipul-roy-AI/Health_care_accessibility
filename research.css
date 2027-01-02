@@ -6,8 +6,7 @@
 .paper-head{padding:56px 0 24px}
 .paper h1{font-size:clamp(28px,3.1vw,40px);line-height:1.2;max-width:26ch;max-width:min(32ch,100%);margin:0 0 20px;font-weight:500}
 html[lang="bn"] .paper h1{line-height:1.4;max-width:min(40ch,100%)}
-.paper-author{font-size:18px;margin:0 0 4px}.paper-status{font-size:15px;color:var(--muted);margin:0 0 16px}.paper-actions{margin:0}
-.paper-actions button,.plate-tools button{background:none;border:0;padding:4px 0;color:var(--green);font:15px/20px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
+.plate-tools button{background:none;border:0;padding:4px 0;color:var(--green);font:15px/20px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
 
 /* Text */
 .paper>p,.paper>ul,.paper>ol,.paper>h2,.paper>h3,.equation,.references{max-width:74ch}
@@ -78,7 +77,7 @@ html[lang="bn"] .tool-body [data-figure]:not([data-caption])::before{content:non
 @media(prefers-reduced-motion:reduce){.paper :target{animation:none}.tool>summary::after{transition:none}}
 @media print{
 @page{size:A4;margin:16mm 14mm}
-.header,.toc,.paper-actions,.plate-tools,.table-file,.appendix,.skip,footer{display:none!important}
+.header,.toc,.plate-tools,.table-file,.appendix,.skip,footer{display:none!important}
 .paper-layout{display:block;padding:0;max-width:none}.paper{max-width:none;padding:0}.paper>p,.paper>ul,.paper>ol,.references,.equation{max-width:none}.paper-head{padding-top:0}
 .paper>p,.paper>ul>li,.paper>ul>li,.paper>ol>li{font-size:10.5pt;line-height:1.5}.paper h1{font-size:22pt}.paper>h2,.references>h2{font-size:16pt;margin-top:24pt;break-after:avoid}.paper>h3{font-size:12.5pt;break-after:avoid}
 .plate,.equation,.paper-table{break-inside:avoid}.plate figcaption,.paper-table table,.paper-table caption{font-size:9pt}.paper-table{overflow:visible}.paper-table th,.paper-table td{padding:3pt 0 3pt 8pt}.references li{font-size:9.5pt}

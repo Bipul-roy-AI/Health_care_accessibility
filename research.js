@@ -468,7 +468,6 @@
     $$('details.tool').forEach((t) => t.addEventListener('toggle', () => { if (t.open) start(t); }));
     document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) reveal(a.getAttribute('href')); const m = e.target.closest('.toc-toggle'); if (m) m.parentElement.classList.toggle('open'); else if (e.target.closest('.toc a')) $('.toc').classList.remove('open'); });
     addEventListener('hashchange', () => reveal(location.hash)); reveal(location.hash); contents();
-    $('#print-article')?.addEventListener('click', () => print());
     try { const r = await fetch('./data/research/figures.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); D = await r.json(); }
     catch (_) { figs.forEach((f) => { $('.plate-body', f).textContent = T(['The figure data could not be loaded. Reload the page.', 'চিত্রের তথ্য লোড হয়নি। পৃষ্ঠাটি আবার লোড করুন।']); }); return; }
     if (document.fonts) await Promise.race([Promise.all([document.fonts.load('400 13px "Source Sans 3"'), document.fonts.load('600 13px "Source Sans 3"')]), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
