@@ -42,3 +42,12 @@
 .connect-legend span i { flex: none; }
 .connect-flooded { color: #b45309; font-weight: 600; margin-top: 4px; }
 @media (max-width: 600px) { .connect-control { font-size: 13px; max-width: 180px; } }
+
+/* Legends and layer lists moved below the map on phones */
+.map-panels { display: none; }
+@media (max-width: 600px) {
+  .map-panels { display: flex; flex-wrap: wrap; gap: 16px 24px; margin: 12px 0 20px; }
+  .map-panels > .leaflet-control { float: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none; max-width: none; flex: 1 1 140px; }
+  .map-panels > .map-layer-control { flex-basis: 100%; }
+  #access-map, #flood-map, #inund-map { height: 420px; margin-bottom: 0; }
+}

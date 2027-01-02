@@ -19,6 +19,12 @@ def version(match):
     return f"{match[1]}{match[2]}?v={digest}{match[3]}"
 
 
-for name in ("index.html", "overview.html", "helplines.html", "statistics.html", "accessibility.html", "analysis.html", "atlas.html"):
+def scripts(match):
+    """The scripts that research.js loads when an appendix tool is opened."""
+    return match[1] + " ".join(pattern.sub(version, f'src="{path}"')[5:-1] for path in match[2].split()) + '"'
+
+
+for name in ("index.html", "research.html", "overview.html", "helplines.html", "statistics.html", "accessibility.html", "analysis.html", "atlas.html"):
     path = root / name
-    path.write_text(pattern.sub(version, path.read_text(encoding="utf-8")), encoding="utf-8")
+    page = re.sub(r'(data-scripts=")([^"]+)"', scripts, path.read_text(encoding="utf-8"))
+    path.write_text(pattern.sub(version, page), encoding="utf-8")

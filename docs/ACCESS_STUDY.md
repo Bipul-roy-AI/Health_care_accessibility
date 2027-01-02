@@ -1,6 +1,6 @@
 # Access study: methods
 
-Page: `accessibility.html`. Data: `data/access/`. Build: `scripts/build_atlas.py --census` → `scripts/build_access.py`, with matching in `scripts/population.py`.
+Page: [`research.html`](../research.html). Data: `data/access/`. Build: `scripts/build_atlas.py --census` → `scripts/build_access.py`, with matching in `scripts/population.py`.
 
 ## Question
 
@@ -102,7 +102,7 @@ Flooding differs by place and year, so the study uses floods observed from satel
     python3 scripts/build_flood_overlays.py --years bd_floods_years.tif --events bd_floods_events.tif
 
 **Facilities, roads and railways on the flood maps.** Both flood maps can show DGHS hospitals and UHCs, primary care, OSM main roads and railways, so the loss of connectivity is visible.
-- **Facilities:** a facility counts as flooded when its own pixel is: flooded beyond normal monsoon water for a named flood, flooded at any time for a year, or flooded in 5 or more of the 26 years on the frequency map. Data: `data/floods/facilities.json`; names for the popup: `data/access/points-names.json`.
+- **Facilities:** a facility counts as flooded when its own pixel is: flooded beyond normal monsoon water for a named flood, flooded at any time for a year, or flooded in 5 or more of the 26 years on the frequency map. These flags use the map layers (200 m for named floods), so the counts differ by up to six hospitals from the table above, which uses the 100 m event maps. Data: `data/floods/facilities.json`; names for the popup: `data/access/points-names.json`.
 - **Roads and railways** come from the Geofabrik Bangladesh extract of OpenStreetMap (ODbL). The main roads (motorway, trunk, primary, secondary and their links) total 22,824 km, and the railways (rail and narrow gauge) 4,293 km. Tertiary roads are left out to keep the layer light.
 - **Flooded stretches:** each line is sampled every 100 m for a named flood and every 250 m for a year. A run of flooded samples becomes a stretch under water, and OSM bridges are never counted as under water.
 - **Examples:** in June–August 2020, 1,511 km of main road and 361 km of railway were under water; in August 2024, 336 km and 92 km.
@@ -120,6 +120,19 @@ Across the 26 yearly maps, 34.7% of people live in a 1 km cell flooded at least 
 - **Wading assumption.** The scenario ignores boats, raised roads and embankments, so losses are a stress test of where the network is fragile, not a count of people cut off.
 - **Upper bounds.** Yearly losses are upper bounds, because a whole year's floods are applied at once.
 
+## Hospital equity score (pilot)
+
+The score follows the Care Resource Equity Score ([CaRES](https://github.com/YoonjungAhn/Care-Resource-Equity-Score-CaRES), Ahn and Bommarito), developed for care workers in United States counties. It is built by `scripts/build_equity_score.py`.
+
+1. **Scarcity.** The location quotient (LQ) is a district's hospitals per person divided by the national rate.
+2. **Unevenness.** The population-weighted Gini coefficient of hospitals per person between the upazilas of the district.
+3. **Score.** z(Gini) − z(LQ) over the 64 districts. A high score means scarce and uneven.
+4. **Types.** Districts are split at LQ = 1 and at the median Gini. The original uses a fixed Gini of 0.5, which only three districts exceed here.
+5. **Chance.** Each district's hospitals are placed at random in proportion to population 999 times, and the observed Gini is compared with these draws.
+6. **Checks.** Moran's I and LISA on districts that share a border; the score recomputed from unions in place of upazilas; the same score for government hospitals and for primary care.
+
+Limits: the Gini depends on the size of the areas compared. Most upazilas have exactly one government hospital, so the score is not informative for them, and the registry lists few urban primary-care centres, so it is not used for primary care.
+
 ## Hospitals in OpenStreetMap that were not found in DGHS
 
 The Humanitarian OpenStreetMap Team (HOT) health facilities export (snapshot 2026-12-01, 8,229 features, ODbL) was screened against the registry.
@@ -129,7 +142,7 @@ The Humanitarian OpenStreetMap Team (HOT) health facilities export (snapshot 202
 3. **Review.** Each candidate was reviewed by name, with registry look-ups for suspected repeats: 148 kept and 145 excluded, with the reason in `data/osm/hospital-candidates.csv`. This was a desk review. Nothing was verified on the ground.
 4. **Effect.** If all 148 were working hospitals, people within 5 km of any hospital would rise by 1.0 percentage points (about 1.8 million people).
 
-The points are a separate layer. No other result on the page uses them. To change a decision, edit the `review` column and run `python3 scripts/build_osm_additions.py`.
+The points are a separate layer. No other result uses them. To change a decision, edit the `review` column and run `python3 scripts/build_osm_additions.py`.
 
 **Limits.** OSM coverage depends on where volunteers map, so a district with few extra hospitals is not necessarily well covered by DGHS. Some points may be closed, mislabelled or listed in DGHS under a name that was not recognised.
 

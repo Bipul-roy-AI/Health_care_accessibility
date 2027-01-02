@@ -56,7 +56,6 @@
     const tbody = document.createDocumentFragment();
     [...counts].sort((a, b) => b[1].total - a[1].total).forEach(([name, count]) => { const tr = document.createElement('tr'); tr.classList.toggle('selected', name === selectedDivision); const td = document.createElement('td'); const button = text('button', divisionName(name)); button.type = 'button'; button.addEventListener('click', () => selectDivision(name)); td.append(button); tr.append(td, text('td', number(count.total)), text('td', number(count.mapped))); tbody.append(tr); });
     $('#division-table-body').replaceChildren(tbody);
-    window.HealthCharts.bars('#overview-count-chart', [...counts].sort((a,b)=>b[1].total-a[1].total).map(([name,count])=>({label:divisionName(name),value:count.total,selected:name===selectedDivision})), {title:'DGHS institution listings by division',axisLabel:'Directory records of the selected type'});
     $('.overview-map-panel').dataset.caption = language === 'bn' ? 'DGHS-তালিকাভুক্ত স্বাস্থ্য প্রতিষ্ঠানের বণ্টন' : mode === 'points' ? 'Locations of DGHS-listed health institutions' : 'DGHS-listed health institutions by division';
     $('#legend-title').textContent = t(mode === 'points' ? 'pointLegend' : 'totalsMode');
     const legend = document.createDocumentFragment();
@@ -70,13 +69,15 @@
   $('#overview-type').addEventListener('change', () => { selectedType = $('#overview-type').value; render(); });
   document.querySelectorAll('[name="overview-mode"]').forEach((radio) => radio.addEventListener('change', () => { mode = radio.value; render(); }));
   $('#overview-reset').addEventListener('click', () => { selectedType = 'all'; $('#overview-type').value = 'all'; selectDivision('all'); });
-  $('#language').addEventListener('click', () => { language = language === 'en' ? 'bn' : 'en'; document.documentElement.lang = language; document.querySelectorAll('[data-i18n]').forEach((e) => { e.textContent = t(e.dataset.i18n); }); $('#language').textContent = language === 'en' ? 'বাংলা' : 'English'; populateDivisions(); details.translate(); render(); });
+  // Follows the page language, also when this tool is opened after the reader has switched to Bangla.
+  function speak() { language = window.SiteI18n.language; document.querySelectorAll('[data-i18n]').forEach((e) => { e.textContent = t(e.dataset.i18n); }); if (ready) { populateDivisions(); details.translate(); render(); } }
+  document.addEventListener('site-language', speak); speak();
   $('#overview-status').textContent = t('layersLoading');
   Promise.all([registry.load(), fetch('./data/boundaries/bangladesh-divisions.geojson', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('Boundary file unavailable'); return r.json(); })]).then(([records, geometry]) => {
     if (geometry.type !== 'FeatureCollection' || geometry.features?.length !== 8 || new Set(geometry.features.map((f) => canonical(f.properties?.shapeName))).size !== 8 || geometry.features.some((f) => canonical(f.properties?.shapeName) === 'unspecified')) throw new Error('Invalid division boundaries');
     institutions = records; geojson = geometry;
     L.geoJSON(registry.country.geometry, { style: { color: '#173f35', weight: 2, fill: false, className: 'boundary-division' }, interactive: false }).addTo(map);
     boundaries = L.geoJSON(geojson, { onEachFeature: (feature, layer) => layer.on('click', () => selectDivision(canonical(feature.properties.shapeName))) }).addTo(map);
-    populateDivisions(); ready = true; $('#overview-status').textContent = ''; render();
+    ready = true; populateDivisions(); if (language === 'bn') details.translate(); $('#overview-status').textContent = ''; render();
   }).catch(() => { $('#overview-status').textContent = t('overviewFailed'); $('#overview-status').classList.add('error'); });
 })();

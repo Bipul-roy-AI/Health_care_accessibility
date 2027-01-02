@@ -19,35 +19,13 @@
   function bars(target, rows, options = {}) {
     const heading = $(target).closest('article')?.querySelector('h3')?.textContent || T('Statistical comparison', 'পরিসংখ্যানগত তুলনা');
     const scope = $('#stats-division').value === 'all' ? T('Bangladesh', 'বাংলাদেশ') : place($('#stats-division').value);
-    const title = target === '#bed-chart' ? heading : `${heading}: ${glabel($('#stats-group').value)}, ${target === '#division-chart' ? T('all divisions', 'সব বিভাগ') : scope}`;
-    const axisLabel = target === '#bed-chart' ? T('Reported hospital beds', 'প্রতিবেদিত হাসপাতাল শয্যা') : target === '#balance-chart' ? T('Share (%)', 'অংশ (%)') : target === '#division-chart' && options.digits ? T('Listings per 100,000 BBS 2022 residents', 'প্রতি ১,০০,০০০ জনে তালিকা (BBS ২০২২)') : T('Active DGHS listings', 'সক্রিয় DGHS তালিকা');
-    const source = target === '#bed-chart' ? T('DGHS 2025 indicators; BBS Yearbook 2025, table 13.01.', 'DGHS ২০২৫ সূচক; BBS বর্ষগ্রন্থ ২০২৫, সারণি ১৩.০১।') : T(`DGHS active report: ${date(summary.reportExportedAt)}. Population where used: BBS Census 2022.`, `DGHS প্রতিবেদন: ${date(summary.reportExportedAt)}। জনসংখ্যা: BBS জনশুমারি ২০২২।`);
-    window.StatisticsCharts.plot(target, rows, { title, axisLabel, kind: ['#bed-chart','#ownership-chart'].includes(target) ? 'doughnut' : target === '#division-chart' ? 'columns' : 'bars', totalLabel: target === '#bed-chart' ? T('reported beds', 'প্রতিবেদিত শয্যা') : T('active listings', 'সক্রিয় তালিকা'), source, ...options });
+    const title = `${heading}: ${glabel($('#stats-group').value)}, ${target === '#division-chart' ? T('all divisions', 'সব বিভাগ') : scope}`;
+    const axisLabel = target === '#balance-chart' ? T('Share (%)', 'অংশ (%)') : target === '#division-chart' && options.digits ? T('Listings per 100,000 BBS 2022 residents', 'প্রতি ১,০০,০০০ জনে তালিকা (BBS ২০২২)') : T('Active DGHS listings', 'সক্রিয় DGHS তালিকা');
+    const source = T(`DGHS active report: ${date(summary.reportExportedAt)}. Population where used: BBS Census 2022.`, `DGHS প্রতিবেদন: ${date(summary.reportExportedAt)}। জনসংখ্যা: BBS জনশুমারি ২০২২।`);
+    window.StatisticsCharts.plot(target, rows, { title, axisLabel, kind: target === '#ownership-chart' ? 'doughnut' : target === '#division-chart' ? 'columns' : 'bars', totalLabel: T('active listings', 'সক্রিয় তালিকা'), source, ...options });
   }
-  function official() {
-    const h = sources.health;
-    kpis('#official-kpis', [
-      [T('Government hospitals', 'সরকারি হাসপাতাল'), number(h.governmentHospitalsUnderDGHS), T('Under DGHS, 2025', 'DGHS-এর অধীনে · ২০২৫ সালের প্রকাশিত সূচক')],
-      [T('Private hospitals and clinics', 'বেসরকারি হাসপাতাল ও ক্লিনিক'), number(h.privateRegisteredHospitalsClinics), T('Registered, 2025', 'নিবন্ধিত · ২০২৫ সালের প্রকাশিত সূচক')],
-      [T('Private diagnostic centres', 'বেসরকারি ডায়াগনস্টিক সেন্টার'), number(h.privateRegisteredDiagnosticCentres), T('Registered, 2025', 'নিবন্ধিত · ২০২৫ সালের প্রকাশিত সূচক')],
-      [T('Functional hospital beds', 'কার্যকর হাসপাতাল শয্যা'), number(h.functionalBedsUnderDGHS), T('Under DGHS, 2025', 'DGHS-এর অধীনে · ২০২৫ সালের প্রকাশিত সূচক')]
-    ]);
-    bars('#bed-chart', [{ label: T('DGHS public hospitals', 'DGHS সরকারি হাসপাতাল'), value: h.functionalBedsUnderDGHS }, { label: T('Registered private hospitals', 'নিবন্ধিত বেসরকারি হাসপাতাল'), value: h.privateRegisteredHospitalBeds, muted: true }]);
-    const total = h.functionalBedsUnderDGHS + h.privateRegisteredHospitalBeds;
-    $('#bed-note').textContent = T(`The two published counts sum to ${number(total)} beds, of which ${number(ratio(h.privateRegisteredHospitalBeds, total, 100), 1)}% are in private hospitals. They do not indicate current bed availability.`, `মোট: ${number(total)}টি প্রতিবেদিত শয্যা। বেসরকারি খাতের অংশ: ${number(ratio(h.privateRegisteredHospitalBeds, total, 100), 1)}%। দুটি প্রকাশিত সংখ্যা থেকে হিসাব; তাৎক্ষণিক শয্যার প্রাপ্যতা নয়।`);
-    $('#staff-chart').replaceChildren(...[[T('Doctors (MBBS + dental)', 'চিকিৎসক (এমবিবিএস + ডেন্টাল)'), h.doctorsUnderDGHS], [T('Medical technologists', 'মেডিকেল টেকনোলজিস্ট'), h.medicalTechnologistsUnderDGHS]].map(([label, values]) => {
-      const card = node('div', '', 'staff-row'); const pct = ratio(values.existing, values.sanctioned, 100);
-      card.append(node('h4', label)); const line = node('div', '', 'staff-values'); line.append(node('span', T(`${number(values.existing)} existing / ${number(values.sanctioned)} sanctioned`, `${number(values.existing)} কর্মরত / ${number(values.sanctioned)} অনুমোদিত`)), node('strong', `${number(pct, 1)}%`));
-      const track = node('div', '', 'bar-track'); track.setAttribute('aria-hidden', 'true'); const fill = node('div', '', 'bar-fill'); fill.style.width = `${pct}%`; track.append(fill);
-      card.append(line, track, node('small', T(`Gap: ${number(values.sanctioned - values.existing)} posts (${number(100 - pct, 1)}% of sanctioned posts).`, `ঘাটতি: ${number(values.sanctioned - values.existing)}টি পদ (অনুমোদিত পদের ${number(100 - pct, 1)}%)।`))); return card;
-    }));
-    const staffFigure = node('div'); $('#staff-chart').append(staffFigure);
-    window.StatisticsCharts.staffing(staffFigure, h);
-    for (const [id, page] of [['#health-source', 530], ['#population-source', 84], ['#official-pdf', 1]]) { if (!$(id)) continue; $(id).href = `${sources.url}#page=${page}`; $(id).target = '_blank'; $(id).rel = 'noopener noreferrer'; }
-    $('#research-cards').replaceChildren(...sources.research.map((paper) => {
-      const article = node('article', '', 'research-card'); article.append(node('span', `${paper.year} · ${paper.journal}`, 'small-label'), node('h3', paper.title), node('p', paper.finding), node('p', `${T('Study scope', 'গবেষণার পরিধি')}: ${paper.scope}`), node('p', paper.limit, 'research-limit'));
-      const link = node('a', `${T('Full text', 'গবেষণাটি পড়ুন')} (DOI ${paper.doi})`); link.href = paper.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; article.append(link); return article;
-    }));
+  function links() {
+    const link = $('#population-source'); link.href = `${sources.url}#page=84`; link.target = '_blank'; link.rel = 'noopener noreferrer';
   }
   function render() {
     if (!summary) return;
@@ -130,11 +108,7 @@
         ...Object.keys(sources.population.divisions).map((d) => Object.assign(node('option', place(d)), { value: d })));
       $('#stats-group').value = group; $('#stats-division').value = division;
       $('#registry-date').textContent = T(`Registry report: ${date(summary.reportExportedAt)}`, `প্রতিবেদনের তারিখ: ${date(summary.reportExportedAt)}`);
-      $('#statistics-status').textContent = T(`${number(summary.activeTotal)} active DGHS registry records. BBS Yearbook published June 2026. Research checked ${date(sources.checkedAt)}.`, `${number(summary.activeTotal)}টি সক্রিয় DGHS রেকর্ড · BBS বর্ষগ্রন্থ প্রকাশ জুন ২০২৬ · গবেষণা যাচাই ${date(sources.checkedAt)}`);
-      if ($('#status-note')) $('#status-note').textContent = T(`${number(summary.registryTotal)} registry records: ${number(summary.activeTotal)} active, ${number(summary.inactiveTotal)} inactive, ${number(summary.unknownStatusTotal)} unknown. Only active records are charted.`, `${number(summary.registryTotal)}টি রেকর্ড: ${number(summary.activeTotal)}টি সক্রিয়, ${number(summary.inactiveTotal)}টি নিষ্ক্রিয়, ${number(summary.unknownStatusTotal)}টি অজানা। শুধু সক্রিয় রেকর্ড চার্টে।`);
-      if ($('#date-note')) $('#date-note').textContent = T(`Registry report exported ${date(summary.reportExportedAt)}; dataset updated ${date(summary.datasetUpdatedAt)}; record retrieval ${date(summary.recordUpdateRange.first)} to ${date(summary.recordUpdateRange.last)}.`, `রেজিস্ট্রি প্রতিবেদন ${date(summary.reportExportedAt)}; তথ্য হালনাগাদ ${date(summary.datasetUpdatedAt)}; রেকর্ড সংগ্রহ ${date(summary.recordUpdateRange.first)} থেকে ${date(summary.recordUpdateRange.last)}।`);
-      if ($('#ownership-rules')) $('#ownership-rules').textContent = `${T('Accepted public ownership values', 'গৃহীত সরকারি মালিকানার মান')}: ${summary.governmentOwnershipValues.join('; ')}.`;
-      if ($('#hospital-types')) $('#hospital-types').replaceChildren(...summary.hospitalTypes.map((kind) => node('li', kind)));
+      $('#statistics-status').textContent = T(`${number(summary.activeTotal)} active DGHS registry records. Registry updated ${date(summary.datasetUpdatedAt)}.`, `${number(summary.activeTotal)}টি সক্রিয় DGHS রেকর্ড · রেজিস্ট্রি হালনাগাদ ${date(summary.datasetUpdatedAt)}`);
       document.querySelector('.quick-totals')?.remove();
       const quick = node('div', '', 'quick-totals'); quick.setAttribute('aria-label', T('National totals', 'জাতীয় মোট'));
       for (const key of ['publicHospitals','privateClinics','bloodBanks','communityClinics']) { const button = node('button', `${number(summary.groups[key].national.count)} ${glabel(key).toLowerCase()}`); button.type = 'button'; button.addEventListener('click', () => { $('#stats-group').value = key; $('#stats-division').value = 'all'; render(); }); quick.append(button); }
@@ -142,10 +116,10 @@
     };
     labels();
     document.querySelectorAll('.stats-controls select, .stats-controls button').forEach((e) => { e.disabled = false; });
-    document.addEventListener('site-language', () => { labels(); official(); render(); });
+    document.addEventListener('site-language', () => { labels(); render(); });
     document.addEventListener('site-theme', () => render());
     // Canvas charts draw with whatever font is ready; redraw once the web font has loaded.
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => render());
-    official(); render();
-  }).catch(() => { $('#statistics-status').textContent = T('Statistics could not be loaded. Reload the page or use the source downloads below.', 'পরিসংখ্যান লোড হয়নি। পৃষ্ঠাটি রিফ্রেশ করুন বা নিচের উৎস ডাউনলোড করুন।'); $('#statistics-status').classList.add('error'); });
+    links(); render();
+  }).catch(() => { $('#statistics-status').textContent = T('Statistics could not be loaded. Reload the page.', 'পরিসংখ্যান লোড হয়নি। পৃষ্ঠাটি আবার লোড করুন।'); $('#statistics-status').classList.add('error'); });
 })();

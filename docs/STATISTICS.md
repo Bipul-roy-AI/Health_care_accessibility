@@ -1,6 +1,6 @@
 # Healthcare statistics: sources and reproducibility
 
-Open [Statistics](https://bipul-roy-ai.github.io/Health_care_accessibility/statistics.html) from the website navigation. Choose a facility group and division; switch the division chart between counts and rates. Download CSV for all eight divisions in the selected group. Tables and chart labels remain readable without relying on colour.
+Open [Statistics](https://bipul-roy-ai.github.io/Health_care_accessibility/research.html#explore-statistics) in the research article's appendix. Choose a facility group and division; switch the division chart between counts and rates. Download CSV for all eight divisions in the selected group. Tables and chart labels remain readable without relying on colour.
 
 ## Approved sources
 

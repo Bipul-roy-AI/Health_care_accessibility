@@ -1,4 +1,5 @@
-/* Access study: population-based access (BBS Census 2022 x DGHS registry), division to union.
+/* Research article, appendix A1: population-based access (BBS Census 2022 x DGHS registry), division to union.
+   research.js loads this file when the tool is opened.
    Data: data/access/*.json, built by scripts/build_atlas.py --census (scripts/build_access.py). */
 'use strict';
 (() => {
@@ -178,7 +179,7 @@
     : `${T(e.when, EVENT_BN[e.id]?.[0] || e.when)} · ${T(e.note, EVENT_BN[e.id]?.[1] || e.note)}`);
   const basisOf = (m) => m.basis || 'people';
 
-  const state = { level: 'district', measure: 'within5_public', basis: 'people', data: null, map: null, points: null, pointsLayer: null, lisaKey: 'within5_any_hospital', flood: 'f2020_07' };
+  const state = { level: 'district', measure: 'within5_public', basis: 'people', data: null, map: null, points: null, pointsLayer: null, flood: 'f2020_07' };
   const areasOf = (level) => state.data.areas[level] || [];
   const byPcode = (level) => state.data.index[level] || new Map();
   const landOf = (level) => state.data.land[level] || [];
@@ -211,19 +212,6 @@
     'উৎস: বিবিএস জনশুমারি ২০২২ (বিভাগভিত্তিক PEC সমন্বয়); DGHS প্রতিষ্ঠান রেজিস্ট্রি; geoBoundaries। সরলরৈখিক দূরত্ব।');
 
   function option(value, label) { const o = document.createElement('option'); o.value = value; o.textContent = label; return o; }
-  function rows(target, data) {
-    const body = $(target);
-    body.replaceChildren(...data.map((cells) => {
-      const tr = document.createElement('tr');
-      cells.forEach((cell, i) => {
-        const td = document.createElement(i === 0 ? 'th' : 'td');
-        if (i === 0) td.scope = 'row';
-        if (cell instanceof Node) td.append(cell); else td.textContent = cell;
-        tr.append(td);
-      });
-      return tr;
-    }));
-  }
   function csv(name, header, data) {
     const safe = (v) => { const s = String(v ?? ''); return /[",\n]|^[=+@-]/.test(s) ? '"' + s.replace(/^([=+@-])/, "'$1").replaceAll('"', '""') + '"' : s; };
     const text = [header, ...data].map((r) => r.map(safe).join(',')).join('\n');
@@ -447,21 +435,6 @@
     state.osmLayer = group.addTo(map);
   }
 
-  function osmAdditions() {
-    const o = state.data.osm;
-    $('#a-osm').closest('label').hidden = !o;
-    $('#osm-additions').hidden = !o;
-    if (!o) return;
-    $('#osm-summary').textContent = T(
-      `The Humanitarian OpenStreetMap Team export of 1 December 2026 was compared with the DGHS registry. After duplicates, pharmacies and unnamed places were removed, ${N(o.candidates)} hospitals and clinics had no match. Their names were then reviewed, and ${N(o.included)} were kept. The other ${N(o.candidates - o.included)} were mostly primary-care sites, DGHS facilities under another spelling, medicine shops or places that are not health facilities. If all ${N(o.included)} were working hospitals, about ${N(o.within5.people / 1e6, 1)} million more people (${N(o.within5.gain, 1)} percentage points) would live within 5 km of any hospital. None has been verified on the ground, so they are not used in any other figure, table or count on this page.`,
-      `১ ডিসেম্বর ২০২৬-এর Humanitarian OpenStreetMap Team-এর তথ্য DGHS রেজিস্ট্রির সাথে মেলানো হয়েছে। পুনরাবৃত্তি, ফার্মেসি ও নামহীন স্থান বাদ দেওয়ার পর ${N(o.candidates)}টি হাসপাতাল ও ক্লিনিকের কোনো মিল পাওয়া যায়নি। এরপর নাম দেখে ${N(o.included)}টি রাখা হয়েছে। বাকি ${N(o.candidates - o.included)}টির বেশির ভাগ প্রাথমিক সেবাকেন্দ্র, ভিন্ন বানানে DGHS-এর প্রতিষ্ঠান, ওষুধের দোকান বা স্বাস্থ্য প্রতিষ্ঠান নয় এমন স্থান। ${N(o.included)}টির সবগুলো চালু হাসপাতাল হলে আরও প্রায় ${N(o.within5.people / 1e6, 1)} মিলিয়ন মানুষ (${N(o.within5.gain, 1)} শতাংশ পয়েন্ট) কোনো হাসপাতালের ৫ কিমির মধ্যে থাকতেন। কোনোটিই সরেজমিনে যাচাই করা হয়নি, তাই এই পৃষ্ঠার অন্য কোনো চিত্র, সারণি বা গণনায় এগুলো ব্যবহার করা হয়নি।`);
-    const top = [...o.districts].sort((a, b) => b.gain - a.gain).slice(0, 10);
-    window.HealthCharts.bars($('#c-osm'), top.map((d) => ({ label: place(d.name), value: d.gain, display: N(d.gain, 1),
-      detail: T(`${d.before}% to ${d.after}%, ${d.added} extra hospitals`, `${N(d.before, 1)}% থেকে ${N(d.after, 1)}%, অতিরিক্ত ${N(d.added)}টি`) })),
-      { title: T('Increase in people within 5 km of any hospital', 'কোনো হাসপাতালের ৫ কিমির মধ্যে মানুষের অংশের বৃদ্ধি'), axisLabel: T('Percentage points', 'শতাংশ পয়েন্ট'), digits: 1,
-        source: T('© OpenStreetMap contributors (ODbL), HOT export of 1 December 2026; DGHS registry; BBS Census 2022.', '© OpenStreetMap contributors (ODbL), HOT, ১ ডিসেম্বর ২০২৬; DGHS রেজিস্ট্রি; বিবিএস জনশুমারি ২০২২।') });
-  }
-
   // ---------- Inequality ----------
   const GINI = [
     ['rate_public_hospital', ['Government hospitals per person', 'জনপ্রতি সরকারি হাসপাতাল'], '#077a53'],
@@ -476,32 +449,7 @@
       ...GINI.filter(([, , c]) => c).map(([k, name, color]) => ({ label: `${T(...name)} · ${N(s[level][k].gini, 2)}`, color, points: s[level][k].lorenz }))];
     window.HealthCharts.lines($('#c-lorenz'), lines, { title: T(`Lorenz curves by ${LEVELS[level].en.toLowerCase()}`, `লরেঞ্জ বক্ররেখা · ${LEVELS[level].bn}`),
       xmax: 100, ymax: 100, axisLabel: T('Cumulative share of people (%), worst-served areas first', 'মানুষের ক্রমযোজিত অংশ (%), সবচেয়ে কম সেবাপ্রাপ্ত এলাকা আগে'),
-      yLabel: T('Cumulative share of facilities (%)', 'প্রতিষ্ঠানের ক্রমযোজিত অংশ (%)'), xUnit: '%', digits: 1, endLabels: false, source: SOURCE() });
-    rows('#t-gini', GINI.map(([k, name]) => [T(...name), N(s.district[k].gini, 3), s.district[k].q5_q1 ? N(s.district[k].q5_q1, 1) + '×' : '—',
-      N(s.upazila[k].gini, 3), s.upazila[k].q5_q1 ? N(s.upazila[k].q5_q1, 1) + '×' : '—']));
-  }
-
-  // ---------- Clusters ----------
-  function clusters() {
-    const moran = state.data.summary.moran;
-    rows('#t-moran', Object.entries(moran).map(([key, v]) => {
-      const button = document.createElement('button'); button.type = 'button'; button.textContent = T('Show on map', 'মানচিত্রে দেখুন');
-      button.addEventListener('click', async () => {
-        state.lisaKey = key; state.measure = 'lisa:' + key;
-        if (state.level !== 'upazila') await showLevel('upazila'); else { fillSelects(); paint(); }
-        lisaList();
-        $('#map-section').scrollIntoView({ behavior: 'smooth' });
-      });
-      return [T(ACCESS_Y[key].en, ACCESS_Y[key].bn), N(v.I, 3), v.p <= 0.001 ? '≤ ' + N(0.001, 3) : N(v.p, 3), N(v.counts.HH || 0), N(v.counts.LL || 0), N(v.counts.HL || 0), N(v.counts.LH || 0), button];
-    }));
-    lisaList();
-  }
-  function lisaList() {
-    const key = state.lisaKey, low = areasOf('upazila').filter((a) => a.lisa?.[key] === 'LL');
-    const byDistrict = new Map();
-    low.forEach((a) => { const d = place(a.parent_name); byDistrict.set(d, [...(byDistrict.get(d) || []), place(a.name)]); });
-    const text = [...byDistrict.entries()].sort((a, b) => b[1].length - a[1].length).map(([d, names]) => `${d}: ${names.join(', ')}`).join(' · ');
-    $('#lisa-low').textContent = T(`Low–low clusters (${ACCESS_Y[key].en.replace(' (%)', '').toLowerCase()}), ${low.length} upazilas: `, `নিম্ন-নিম্ন গুচ্ছ (${ACCESS_Y[key].bn.replace(' (%)', '')}), ${N(low.length)}টি উপজেলা: `) + (text || '—');
+      yLabel: T('Cumulative share of facilities (%)', 'প্রতিষ্ঠানের ক্রমযোজিত অংশ (%)'), xUnit: '%', digits: 1, endLabels: false, legendWidth: 260, source: SOURCE() });
   }
 
   // ---------- Social conditions ----------
@@ -514,84 +462,6 @@
     const c = state.data.summary.correlations[y][x];
     $('#s-rho').textContent = T(`Spearman ρ = ${N(c.rho, 2)} (n = ${N(c.n)}). This is an area-level correlation. It does not establish causation and does not describe individuals.`,
       `স্পিয়ারম্যান ρ = ${N(c.rho, 2)} (n = ${N(c.n)})। এলাকার মধ্যে সম্পর্ক, কারণ প্রমাণ নয়, এবং ব্যক্তির সম্পর্কে নয়।`);
-    const head = document.createElement('tr');
-    [T('Access measure', 'প্রবেশগম্যতার পরিমাপ'), ...Object.values(SOCIO).map((v) => T(...v))].forEach((t, i) => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = t; head.append(th); });
-    $('#t-corr-head').replaceChildren(head);
-    const corr = state.data.summary.correlations;
-    rows('#t-corr', Object.keys(ACCESS_Y).map((k) => [T(ACCESS_Y[k].en, ACCESS_Y[k].bn), ...Object.keys(SOCIO).map((s) => N(corr[k][s].rho, 2))]));
-  }
-
-  // ---------- Primary care ----------
-  function primary() {
-    const div = areasOf('division'), nat = state.data.summary.national;
-    window.HealthCharts.bars($('#c-cc'), [...div].sort((a, b) => b.union_people_per_cc - a.union_people_per_cc).map((d) => ({ label: place(d.name), value: d.union_people_per_cc, display: N(d.union_people_per_cc) })),
-      { title: T('Union residents per community clinic (norm about 6,000)', 'প্রতি কমিউনিটি ক্লিনিকে ইউনিয়নবাসী (মান প্রায় ৬,০০০)'), axisLabel: T('People per clinic', 'প্রতি ক্লিনিকে মানুষ'), source: SOURCE() });
-    const ups = areasOf('upazila').filter((a) => a.union_people_per_cc);
-    window.HealthCharts.xy($('#c-cc-scatter'), ups.map((a) => ({ label: areaLabel(a, 'upazila'), x: a.union_people_per_cc, y: a.within.primary_care['2'] })),
-      { title: T('Union residents per clinic and share within 2 km of primary care', 'উপজেলা: প্রতি ক্লিনিকে মানুষ × প্রাথমিক সেবা থেকে ২ কিমির মধ্যে'), xLabel: T('Union residents per community clinic', 'প্রতি কমিউনিটি ক্লিনিকে ইউনিয়নবাসী'),
-        yLabel: T('People within 2 km of primary care (%)', 'প্রাথমিক সেবা থেকে ২ কিমির মধ্যে মানুষ (%)'), ymax: 100, xmax: 30000, xDigits: 0,
-        refX: { value: 6000, label: T('norm 6,000', 'মান ৬,০০০') }, source: SOURCE() });
-    rows('#t-tiers', [...div.map((d) => [place(d.name), N(sumUnions(d)), N(d.counts.union_facility), N(d.counts.uhc), N(d.counts.community_clinic), N(d.union_population), N(d.union_people_per_cc)]),
-      [T('Bangladesh', 'বাংলাদেশ'), N(nat.unions_census), N(nat.union_facilities), N(div.reduce((s, d) => s + d.counts.uhc, 0)), N(nat.community_clinics), N(nat.union_population), N(nat.union_people_per_cc)]]);
-    const over = ups.filter((a) => a.union_people_per_cc > 9000);
-    const fewer = areasOf('upazila').filter((a) => a.unions_census > 0 && a.counts.union_facility < a.unions_census);
-    $('#cc-note').textContent = T(
-      `${over.length} of ${ups.length} upazilas with unions have more than 9,000 union residents per community clinic (1.5 × the norm). ${fewer.length} upazilas list fewer union-level centres than they have unions. Caution: most union health and family welfare centres are run by the Directorate General of Family Planning (DGFP), so the DGHS registry may not list all of them; "fewer centres than unions" can mean missing listings, not missing centres.`,
-      `ইউনিয়নযুক্ত ${N(ups.length)}টি উপজেলার মধ্যে ${N(over.length)}টিতে প্রতি কমিউনিটি ক্লিনিকে ৯,০০০-এর বেশি ইউনিয়নবাসী (মানের ১.৫ গুণ)। ${N(fewer.length)}টি উপজেলায় ইউনিয়নের চেয়ে কম ইউনিয়ন-স্তরের কেন্দ্র তালিকাভুক্ত। সতর্কতা: বেশিরভাগ ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র পরিবার পরিকল্পনা অধিদপ্তর (DGFP) পরিচালনা করে, তাই DGHS রেজিস্ট্রিতে সবগুলো নাও থাকতে পারে; "ইউনিয়নের চেয়ে কম কেন্দ্র" মানে তালিকার ঘাটতিও হতে পারে।`);
-  }
-  function sumUnions(division) {
-    const districts = new Set(areasOf('district').filter((d) => d.parent === division.pcode).map((d) => d.pcode));
-    return areasOf('upazila').filter((u) => districts.has(u.parent)).reduce((s, u) => s + u.unions_census, 0);
-  }
-
-  // ---------- KPIs, methods ----------
-  function kpis() {
-    const n = state.data.summary.national, a = n.access, people = (v) => T(`${N(v / 1e6, 1)} million people`, `${N(v / 1e6, 1)} মিলিয়ন মানুষ`);
-    $('#k-public5').textContent = pct(a.public_hospital.within['5']); $('#k-public5-n').textContent = people(a.public_hospital.people_within['5']);
-    $('#k-any5').textContent = pct(a.any_hospital.within['5']); $('#k-any5-n').textContent = people(a.any_hospital.people_within['5']);
-    $('#k-primary2').textContent = pct(a.primary_care.within['2']); $('#k-primary2-n').textContent = people(a.primary_care.people_within['2']);
-    $('#k-blood20').textContent = pct(a.blood_bank.within['20']); $('#k-blood20-n').textContent = T(`${N(a.blood_bank.points)} mapped blood banks`, `${N(a.blood_bank.points)}টি মানচিত্রে থাকা ব্লাড ব্যাংক`);
-    $('#k-cc').textContent = N(n.union_people_per_cc); $('#k-cc-n').textContent = T(`${N(n.community_clinics)} clinics listed`, `${N(n.community_clinics)}টি ক্লিনিক তালিকাভুক্ত`);
-  }
-  function methods() {
-    const s = state.data.summary, m = s.matching, f = s.adjustment.division_factors;
-    const items = [
-      [`Population: ${s.population_source}. ${s.population_basis}; each area is scaled by its division's post-enumeration-check factor (${N(Math.min(...Object.values(f)), 3)}–${N(Math.max(...Object.values(f)), 3)}), so division totals match the BBS adjusted figures used on the Statistics page (national ${N(s.national.population)}).`,
-       `জনসংখ্যা: বিবিএস জনশুমারি ও গৃহগণনা ২০২২, কমিউনিটি সিরিজ। গণনাকৃত সংখ্যা; প্রতিটি এলাকা তার বিভাগের PEC গুণক (${N(Math.min(...Object.values(f)), 3)}–${N(Math.max(...Object.values(f)), 3)}) দিয়ে সমন্বিত, তাই বিভাগের মোট পরিসংখ্যান পৃষ্ঠার সমন্বিত সংখ্যার সাথে মেলে (জাতীয় ${N(s.national.population)})।`],
-      [`Census areas follow 2022 units; the map uses 2015 boundaries. ${N(m.census_upazilas.exact)} upazilas/thanas matched exactly, ${N(m.census_upazilas.spelling)} by spelling, and ${N((m.census_upazilas.parent || 0) + (m.census_upazilas.rename || 0) + (m.census_upazilas.approximate || 0))} newer or renamed units were assigned to the 2015 unit they came from (${N(m.census_upazilas.approximate || 0)} metropolitan thanas approximately). District and upazila totals are exact.`,
-       `জনশুমারির এলাকা ২০২২ সালের; মানচিত্রের সীমানা ২০১৫ সালের। ${N(m.census_upazilas.exact)}টি উপজেলা/থানা হুবহু, ${N(m.census_upazilas.spelling)}টি বানান মিলিয়ে, এবং ${N((m.census_upazilas.parent || 0) + (m.census_upazilas.rename || 0) + (m.census_upazilas.approximate || 0))}টি নতুন বা নাম-বদলানো এককের জনসংখ্যা যে ২০১৫ এককের অংশ ছিল সেখানে যোগ করা হয়েছে (${N(m.census_upazilas.approximate || 0)}টি মহানগর থানা আনুমানিক)। জেলা ও উপজেলার মোট নির্ভুল।`],
-      [`Unions: ${N(m.union_population_share.census)}% of people are in unions matched to the census by name, ${N(m.union_population_share['census+'])}% in matched unions that also absorb small unmatched units, ${N(m.union_population_share.paurashava)}% in paurashavas, and ${N(m.union_population_share.estimated)}% (mostly city-corporation wards) estimated from the upazila total by area.`,
-       `ইউনিয়ন: ${N(m.union_population_share.census)}% মানুষ নামে মেলানো ইউনিয়নে, ${N(m.union_population_share['census+'])}% মেলানো ইউনিয়নে যেখানে ছোট অমিলিত অংশ যোগ হয়েছে, ${N(m.union_population_share.paurashava)}% পৌরসভায়, এবং ${N(m.union_population_share.estimated)}% (মূলত সিটি কর্পোরেশনের ওয়ার্ড) উপজেলার মোট থেকে আয়তন অনুযায়ী অনুমিত।`],
-      ['Distances: the population of each union is spread evenly over the 1 km grid cells in that union, and each cell is measured to the nearest usable DGHS coordinate in a straight line. Points outside their recorded district or sharing a coordinate across areas are excluded (see the section on location data quality). Because excluded or missing coordinates remove some real facilities, the shares within a distance are lower bounds. Real travel by road, river or ferry is longer and slower.',
-       'দূরত্ব: প্রতিটি ইউনিয়নের জনসংখ্যা ইউনিয়নের ১ কিমি গ্রিড ঘরগুলোতে সমানভাবে ছড়ানো, এবং প্রতিটি ঘর থেকে নিকটতম ব্যবহারযোগ্য DGHS স্থানাঙ্কের সরলরৈখিক দূরত্ব মাপা হয়েছে। নিজের জেলার বাইরে থাকা বা একাধিক এলাকায় একই স্থানাঙ্কের বিন্দু বাদ (অবস্থানের তথ্যের মান অংশ দেখুন)। বাদ পড়া বা অনুপস্থিত স্থানাঙ্কের কারণে কিছু প্রকৃত প্রতিষ্ঠান বাদ যায়, তাই নির্দিষ্ট দূরত্বের মধ্যে মানুষের অংশ ন্যূনতম হিসাব। সড়ক, নদী বা ফেরিতে প্রকৃত যাত্রা দীর্ঘতর ও ধীর।'],
-      [`Facility counts per person use every active DGHS listing recorded in the area (coordinates not needed); ${N(m.dghs_unmatched_listings)} listings have an upazila label that matches no upazila in its district. Union counts use mapped points only.`,
-       `জনপ্রতি প্রতিষ্ঠানের হিসাবে এলাকায় নথিভুক্ত প্রতিটি সক্রিয় DGHS তালিকা ব্যবহৃত (স্থানাঙ্ক লাগে না); ${N(m.dghs_unmatched_listings)}টি তালিকার উপজেলার নাম তার জেলার কোনো উপজেলার সাথে মেলে না। ইউনিয়নের সংখ্যা শুধু মানচিত্রের বিন্দু থেকে।`],
-      ['Travel time: least-time routes (scikit-image minimum-cost path, 8 neighbours) from every usable facility over the Malaria Atlas Project 2019 friction surface at 1 km, masked to Bangladesh so no route crosses India or Myanmar. People on a cell without a friction value are moved to the nearest valid cell within 2 km. Wide rivers and estuary sea have no friction value and are crossed at 10 km/h by boat, with no waiting time.',
-       'যাতায়াতের সময়: প্রতিটি ব্যবহারযোগ্য প্রতিষ্ঠান থেকে ম্যালেরিয়া অ্যাটলাস প্রজেক্টের ২০১৯ সালের ১ কিমি ঘর্ষণ পৃষ্ঠে সবচেয়ে কম সময়ের পথ (scikit-image, ৮ প্রতিবেশী), বাংলাদেশের সীমানায় সীমিত, তাই কোনো পথ ভারত বা মিয়ানমার দিয়ে যায় না। ঘর্ষণের মান নেই এমন ঘরের মানুষকে ২ কিমির মধ্যে নিকটতম বৈধ ঘরে সরানো হয়েছে। চওড়া নদী ও মোহনার সমুদ্রে মান নেই; সেগুলো নৌকায় ঘণ্টায় ১০ কিমি গতিতে, অপেক্ষা ছাড়া, পার হওয়া ধরা হয়েছে।'],
-      ['Floods: 2000–2018 from the Global Flood Database (MODIS, events that the database mapped over Bangladesh); 2019–2025 from Sentinel-1 VH radar, change detection against a January–March reference (ratio above 1.25 and backscatter below −18 dB), with permanent water (JRC Global Surface Water, 10+ months a year) and slopes above 5° removed and small patches dropped. For the named floods, pixels flooded in at least 4 of the other 6 Sentinel-1 years are treated as normal monsoon water and removed (leave-one-out, so that a flood does not mask itself). All layers were clipped to the geoBoundaries outline of Bangladesh in Google Earth Engine. A 1 km cell counts as flooded when at least half of it is flooded.',
-       'বন্যা: ২০০০–২০১৮ গ্লোবাল ফ্লাড ডেটাবেস থেকে (MODIS, ডেটাবেসে বাংলাদেশের মানচিত্রিত ঘটনা); ২০১৯–২০২৫ সেন্টিনেল-১ VH রাডার থেকে, জানুয়ারি–মার্চের সাথে পরিবর্তন শনাক্তকরণ (অনুপাত ১.২৫-এর বেশি এবং ব্যাকস্ক্যাটার −১৮ dB-এর কম), স্থায়ী পানি (JRC গ্লোবাল সারফেস ওয়াটার, বছরে ১০+ মাস) ও ৫°-এর বেশি ঢাল বাদ, ছোট টুকরো বাদ। নামকৃত বন্যায়, অন্য ৬টি সেন্টিনেল-১ বছরের অন্তত ৪টিতে প্লাবিত পিক্সেল স্বাভাবিক বর্ষার পানি হিসেবে বাদ (নিজের বছর বাদ দিয়ে গণনা, তাই কোনো বন্যা নিজেকে লুকায় না)। সব স্তর গুগল আর্থ ইঞ্জিনে geoBoundaries-এর বাংলাদেশ সীমানায় কাটা। কোনো ১ কিমি ঘরের অন্তত অর্ধেক প্লাবিত হলে ঘরটি প্লাবিত ধরা হয়েছে।']
-    ];
-    $('#m-list').replaceChildren(...items.map(([en, bn]) => { const li = document.createElement('li'); li.textContent = T(en, bn); return li; }));
-    const sources = [
-      ['Bangladesh Bureau of Statistics (2023–2025). Population and Housing Census 2022, Community Series. Tables extracted from the UNICEF Bangladesh census dashboard', 'বিবিএস, জনশুমারি ও গৃহগণনা ২০২২, কমিউনিটি সিরিজ; ইউনিসেফ বাংলাদেশ ড্যাশবোর্ড থেকে সংগৃহীত', 'https://github.com/unicefbd/bangladesh-population-housing-census-2022'],
-      ['Bangladesh Bureau of Statistics (2023). Population and Housing Census 2022: post-enumeration-check adjusted population (division totals)', 'বিবিএস (২০২৩), জনশুমারি ২০২২: PEC-সমন্বিত জনসংখ্যা (বিভাগ)', state.data.sourcesUrl],
-      ['Directorate General of Health Services. Facility registry (snapshot used across this site)', 'স্বাস্থ্য অধিদপ্তর, প্রতিষ্ঠান রেজিস্ট্রি (এই সাইটের স্ন্যাপশট)', 'https://facilityregistry.dghs.gov.bd/'],
-      ['geoBoundaries gbOpen BGD ADM2–ADM4 (BBS/OCHA; CC BY 3.0 IGO)', 'geoBoundaries gbOpen BGD ADM2–ADM4 (BBS/OCHA; CC BY 3.0 IGO)', 'https://www.geoboundaries.org/'],
-      ['World Health Organization (2021). Bangladesh: community health workers at the heart of a stronger health system (one community clinic per 6,000 people)', 'বিশ্ব স্বাস্থ্য সংস্থা (২০২১), প্রতি ৬,০০০ জনে একটি কমিউনিটি ক্লিনিক', 'https://extranet.who.int/uhcpartnership/story/bangladesh-community-health-workers-heart-stronger-health-system-and-fight-against-covid-19'],
-      ['Islam, K. (2017). Community clinic: combining care and empowering community. International Journal of Integrated Care, 17(5), A311', 'ইসলাম, খ. (২০১৭), ইন্টারন্যাশনাল জার্নাল অফ ইন্টিগ্রেটেড কেয়ার', 'https://doi.org/10.5334/ijic.3693'],
-      ['Weiss, D. J., Nelson, A., Vargas-Ruiz, C. A., et al. (2020). Global maps of travel time to healthcare facilities. Nature Medicine, 26(12), 1835–1838 (friction surfaces, CC BY 4.0)', 'Weiss ও সহকর্মী (২০২০), নেচার মেডিসিন: ঘর্ষণ পৃষ্ঠ, CC BY 4.0', 'https://doi.org/10.1038/s41591-020-1059-1'],
-      ['Tellman, B., Sullivan, J. A., Kuhn, C., et al. (2021). Satellite imaging reveals increased proportion of population exposed to floods. Nature, 596(7870), 80–86 (Global Flood Database)', 'Tellman ও সহকর্মী (২০২১), নেচার: গ্লোবাল ফ্লাড ডেটাবেস', 'https://doi.org/10.1038/s41586-021-03695-w'],
-      ['Torres, R., Snoeij, P., Geudtner, D., et al. (2012). GMES Sentinel-1 mission. Remote Sensing of Environment, 120, 9–24 (Copernicus Sentinel-1 data 2019–2025)', 'Torres ও সহকর্মী (২০১২), সেন্টিনেল-১ মিশন; কোপার্নিকাস সেন্টিনেল-১ তথ্য ২০১৯–২০২৫', 'https://doi.org/10.1016/j.rse.2011.05.028'],
-      ['Pekel, J.-F., Cottam, A., Gorelick, N., & Belward, A. S. (2016). High-resolution mapping of global surface water and its long-term changes. Nature, 540(7633), 418–422 (permanent-water mask)', 'Pekel ও সহকর্মী (২০১৬), নেচার: স্থায়ী পানির মাস্ক', 'https://doi.org/10.1038/nature20584'],
-      ['Flood event dates and areas: ReliefWeb, UN Bangladesh, Dartmouth Flood Observatory and news reports, linked in the flood table', 'বন্যার তারিখ ও এলাকা: রিলিফওয়েব, জাতিসংঘ বাংলাদেশ, ডার্টমাউথ ফ্লাড অবজারভেটরি ও সংবাদ, বন্যার সারণিতে লিংক', null],
-      ['OpenStreetMap contributors. Health facilities of Bangladesh, Humanitarian OpenStreetMap Team export, snapshot 1 December 2026 (ODbL 1.0; extra hospitals only)', 'OpenStreetMap contributors, বাংলাদেশের স্বাস্থ্য প্রতিষ্ঠান, HOT, ১ ডিসেম্বর ২০২৬ (ODbL 1.0; শুধু অতিরিক্ত হাসপাতাল)', 'https://data.humdata.org/organization/hot'],
-      ['Basemap © OpenStreetMap contributors; terrain © OpenTopoMap (CC-BY-SA)', 'বেসম্যাপ © OpenStreetMap; ভূপ্রকৃতি © OpenTopoMap (CC-BY-SA)', 'https://www.openstreetmap.org/copyright']
-    ];
-    $('#m-sources').replaceChildren(...sources.map(([en, bn, url]) => {
-      const li = document.createElement('li'); li.append(document.createTextNode(T(en, bn) + '. '));
-      if (url) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = url.replace(/^https?:\/\//, '').slice(0, 70); li.append(a); }
-      return li;
-    }));
   }
 
   function exportLevel(level) {
@@ -628,58 +498,8 @@
     $('#s-y').replaceChildren(...Object.entries(ACCESS_Y).map(([k, v]) => option(k, T(v.en, v.bn)))); $('#s-y').value = y;
   }
   // ---------- Travel time ----------
-  function travelSection() {
-    const t = state.data.travel;
-    if (!t) { $('#travel').hidden = true; return; }
-    const order = [['any_hospital', '#2563eb'], ['public_hospital', '#077a53'], ['blood_bank', '#c2611e'], ['primary_care', '#8b5cf6']];
-    const label = (k) => `${cls(k)} · ${T(...MODE[t.national[k].mode])}`;
-    window.HealthCharts.lines($('#c-travel'), order.map(([k, color]) => ({ label: label(k), color, points: [[0, 0], ...t.national[k].curve.filter((p) => p[0] <= 120)] })), {
-      title: T('Share of people within each travel time of the nearest facility', 'নিকটতম প্রতিষ্ঠান থেকে নির্দিষ্ট যাতায়াতের সময়ের মধ্যে মানুষের অংশ'),
-      axisLabel: T('Travel time (minutes)', 'যাতায়াতের সময় (মিনিট)'), yLabel: T('% of people', 'মানুষের %'), xmax: 120, ymax: 100, xTicks: 4,
-      xUnit: T('min', 'মিনিট'), digits: 1, endLabels: false, legendWidth: 260, source: TRAVEL_SOURCE() });
-    rows('#t-travel', ['any_hospital', 'public_hospital', 'uhc', 'blood_bank', 'primary_care'].map((k) => {
-      const n = t.national[k];
-      return [cls(k), T(...MODE[n.mode]), N(n.median_min, 1), pct(n.within['30']), pct(n.within['60']), pct(n.within['120']), N(n.unreachable_people)];
-    }));
-    const w = t.water || {};
-    $('#travel-note').textContent = T(
-      `Water: the friction surface has no value on the widest river reaches and on the sea, which would cut off Sandwip, Hatiya and the Meghna chars. Those cells, and estuary sea within 10 km of land, are crossed at about ${N(w.kmh || 10)} km/h with no waiting for a boat or ferry, so island times are optimistic. The surface describes roads in 2019: later roads and bridges, including the Padma Bridge (2022), are not in it. "No route" counts people on cells with no connection to any facility of that kind. At 1 km resolution one cell takes about 12 minutes to walk across, so walking times under about 15 minutes are coarse.`,
-      `পানি: সবচেয়ে চওড়া নদী ও সমুদ্রে ঘর্ষণ পৃষ্ঠের কোনো মান নেই, ফলে সন্দ্বীপ, হাতিয়া ও মেঘনার চর বিচ্ছিন্ন হয়ে যেত। ওই ঘরগুলো এবং স্থল থেকে ১০ কিমির মধ্যের মোহনার সমুদ্র ঘণ্টায় প্রায় ${N(w.kmh || 10)} কিমি গতিতে পার হওয়া ধরা হয়েছে, নৌকা বা ফেরির অপেক্ষা ছাড়া; তাই দ্বীপের সময় আশাবাদী। পৃষ্ঠটি ২০১৯ সালের সড়ক অনুযায়ী: পরের সড়ক ও সেতু, পদ্মা সেতুসহ (২০২২), এতে নেই। "পৌঁছানো যায় না" মানে যাদের ঘর থেকে ওই ধরনের কোনো প্রতিষ্ঠানে পথ নেই। ১ কিমি রেজোলিউশনে একটি ঘর হেঁটে পার হতে প্রায় ১২ মিনিট লাগে, তাই ১৫ মিনিটের কম হাঁটার সময় মোটা দাগের।`);
-  }
 
   // ---------- Floods ----------
-  function floodSection() {
-    const f = state.data.floods;
-    if (!f) { $('#floods').hidden = true; return; }
-    const legend = Object.values(ERA).map(([color, en, bn]) => ({ color, label: T(en, bn) }));
-    const yr = (e) => String(e.year);
-    window.HealthCharts.columns($('#c-flood-years'), f.years.map((e) => ({ label: yr(e), value: e.flooded_km2, color: ERA[e.sensor][0], display: N(e.flooded_km2) + T(' km²', ' বর্গকিমি'),
-      detail: T(`${N(e.people_in_flooded_cells / 1e6, 1)} million people in flooded cells`, `প্লাবিত ঘরে ${N(e.people_in_flooded_cells / 1e6, 1)} মিলিয়ন মানুষ`) })), {
-      title: T('Flooded land by year, 2000–2025 (1 km cells at least half flooded)', 'বছর অনুযায়ী প্লাবিত ভূমি, ২০০০–২০২৫ (অন্তত অর্ধেক প্লাবিত ১ কিমি ঘর)'),
-      yLabel: T('km²', 'বর্গকিমি'), axisLabel: T('Year', 'বছর'), legend, labelEvery: 5, source: FLOOD_SOURCE() });
-    window.HealthCharts.columns($('#c-flood-lost'), f.years.map((e) => ({ label: yr(e), value: e.people_losing_access.any_hospital / 1e6, color: ERA[e.sensor][0],
-      display: T(`${N(e.people_losing_access.any_hospital / 1e6, 2)} million`, `${N(e.people_losing_access.any_hospital / 1e6, 2)} মিলিয়ন`),
-      detail: T(`${N(e.facilities_flooded.any_hospital)} hospitals flooded`, `${N(e.facilities_flooded.any_hospital)}টি হাসপাতাল প্লাবিত`) })), {
-      title: T('People who lose a hospital within 60 minutes, by year (upper bound)', 'বছর অনুযায়ী ৬০ মিনিটের মধ্যে হাসপাতাল হারানো মানুষ (ঊর্ধ্বসীমা)'),
-      yLabel: T('Million people', 'মিলিয়ন মানুষ'), axisLabel: T('Year', 'বছর'), legend, labelEvery: 5, digits: 1, source: FLOOD_SOURCE() });
-    rows('#t-events', f.events.map((e) => {
-      const cell = document.createElement('span');
-      const link = document.createElement('a'); link.href = e.source; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = floodLabel(e);
-      cell.append(link);
-      const go = document.createElement('button'); go.type = 'button'; go.className = 'flood-map-btn'; go.textContent = T('Show', 'দেখুন');
-      go.setAttribute('aria-label', T(`Show ${e.when} on the map`, `${EVENT_BN[e.id]?.[0] || e.when} মানচিত্রে দেখুন`));
-      go.addEventListener('click', () => showFlood(e.id));
-      const lost = (k) => `${N(e.people_losing_access[k] / 1e6, 1)} ${T('M', 'মি.')}`;
-      const area = document.createElement('span'); area.textContent = N(e.flooded_km2);
-      if (e.surface_water_km2) area.title = T(`${N(e.surface_water_km2)} km² of surface water before removing normal monsoon water`, `স্বাভাবিক বর্ষার পানি বাদের আগে ${N(e.surface_water_km2)} বর্গকিমি পানি`);
-      return [cell, area, `${N(e.people_in_flooded_cells / 1e6, 1)} ${T('M', 'মি.')}`, N(e.facilities_flooded.any_hospital), N(e.facilities_flooded.primary_care), lost('any_hospital'), lost('primary_care'), go];
-    }));
-    const fq = f.frequency;
-    if (fq) window.HealthCharts.columns($('#c-flood-freq'), fq.histogram.map((v, i) => ({ label: String(i), value: v, color: '#2f74b5', display: pct(v) })), {
-      title: T(`Share of people by number of years in which their 1 km cell flooded, 2000–2025 (${N(fq.people_flooded_ge['1'], 1)}% at least once, ${N(fq.people_flooded_ge['5'], 1)}% in 5+ years)`,
-               `মানুষের বাসস্থান কতবার প্লাবিত: প্লাবিত বছরের সংখ্যা অনুযায়ী মানুষের অংশ, ২০০০–২০২৫ (${N(fq.people_flooded_ge['1'], 1)}% অন্তত একবার, ${N(fq.people_flooded_ge['5'], 1)}% ৫ বা বেশি বছর)`),
-      yLabel: T('% of people', 'মানুষের %'), axisLabel: T(`Years flooded (of ${fq.years_mapped})`, `প্লাবিত বছর (${N(fq.years_mapped)}টির মধ্যে)`), labelEvery: 2, digits: 0, source: FLOOD_SOURCE() });
-  }
   // ---------- Flood map (its own map in the Floods section) ----------
   const fstate = { level: 'district', measure: 'f_lost_hosp', flood: 'f2020_07', map: null };
 
@@ -841,6 +661,15 @@
     $('#i-note').textContent = note;
     istate.conn?.redraw();
   }
+  // On a phone the legends and layer lists would cover the map, so they move below it.
+  function panelsBelow(id) {
+    const box = document.getElementById(id), narrow = window.matchMedia('(max-width: 600px)');
+    const panels = [...box.querySelectorAll('.choropleth-legend, .flood-legend, .connect-control, .map-layer-control')].map((node) => ({ node, home: node.parentNode }));
+    if (!panels.length) return;
+    const row = document.createElement('div'); row.className = 'map-panels'; box.after(row);
+    const place = () => panels.forEach(({ node, home }) => (narrow.matches ? row : home).append(node));
+    narrow.addEventListener('change', place); if (narrow.matches) place();
+  }
   function initInundMap() {
     const ov = state.data.overlays;
     if (!ov || !state.data.floods) { $('#flood-inundation').hidden = true; $('#inund-map').hidden = true; $('#i-layer').closest('.atlas-filters').hidden = true; return; }
@@ -931,49 +760,6 @@
     });
     return floodLevel(fstate.level);
   }
-  function showFlood(id) {
-    fstate.flood = id;
-    if (!floodMeasure().event) fstate.measure = 'f_lost_hosp';
-    floodSelects(); floodPaint(); floodDetail(null);
-    if (istate.map && state.data.overlays.layers[id]) { istate.layer = id; $('#i-layer').value = id; drawInundation(); }
-    $(istate.map ? '#flood-inundation' : '#flood-measures').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  function staticSections() { kpis(); curves(); travelSection(); floodSection(); inequality(); clusters(); selects(); social(); primary(); quality(); osmAdditions(); if ($('#a-osm').checked) drawOsm(); methods(); }
-
-  // ---------- People versus land ----------
-  function curves() {
-    const people = state.data.summary.national.access, ground = state.data.distance.national;
-    const order = [['public_hospital', '#077a53'], ['any_hospital', '#2563eb'], ['primary_care', '#8b5cf6']];
-    // Legend: people row first, land row second (three per row), so each colour lines up with its pair.
-    const lines = [...order.map(([k, color]) => ({ label: `${cls(k)} · ${T('people', 'মানুষ')}`, color, points: people[k].curve })),
-      ...order.map(([k, color]) => ({ label: `${cls(k)} · ${T('land', 'ভূমি')}`, color, dash: '6 4', points: ground[k].curve }))];
-    window.HealthCharts.lines($('#c-curve'), lines, { title: T('Share within a straight-line distance of the nearest facility: people (solid) and land (dashed)', 'নিকটতম প্রতিষ্ঠান থেকে নির্দিষ্ট দূরত্বের মধ্যে অংশ: মানুষ (কঠিন) ও ভূমি (ড্যাশ)'),
-      axisLabel: T('Straight-line distance (km)', 'সরলরৈখিক দূরত্ব (কিমি)'), yLabel: T('% of people or land', 'মানুষ বা ভূমির %'), xmax: 40, ymax: 100,
-      xUnit: T('km', 'কিমি'), digits: 1, endLabels: false, legendWidth: 380, source: SOURCE() });
-    const both = (k, t) => `${pct(people[k].within[t])} / ${pct(ground[k].within_km[t])}`;
-    rows('#t-national', order.map(([k]) => [cls(k), N(people[k].points), N(people[k].median_km, 1), N(ground[k].median_km, 1), both(k, '2'), both(k, '5'), both(k, '10'), both(k, '20')]));
-  }
-
-  // ---------- Location quality ----------
-  function quality() {
-    const q = state.data.quality, r = q.flag_reasons;
-    $('#q-summary').textContent = T(
-      `Of ${N(q.published)} published DGHS coordinates, ${N(q.flagged)} (${pct(q.flagged / q.published * 100)}) are flagged and left out of every map and distance: ${N(r['outside recorded district'] || 0)} lie more than 1 km outside the district recorded for the facility, and ${N(r['coordinate shared with facilities in other areas'] || 0)} share one coordinate with facilities recorded in other districts or upazilas (some have both problems). Flagged facilities still count in all listing totals and per-person rates.`,
-      `${N(q.published)}টি প্রকাশিত DGHS স্থানাঙ্কের মধ্যে ${N(q.flagged)}টি (${pct(q.flagged / q.published * 100)}) চিহ্নিত এবং সব মানচিত্র ও দূরত্ব থেকে বাদ: ${N(r['outside recorded district'] || 0)}টি প্রতিষ্ঠানের নথিভুক্ত জেলার ১ কিমির বেশি বাইরে, এবং ${N(r['coordinate shared with facilities in other areas'] || 0)}টি অন্য জেলা বা উপজেলার প্রতিষ্ঠানের সাথে একই স্থানাঙ্ক ভাগ করে (কিছুতে দুটো সমস্যাই আছে)। চিহ্নিত প্রতিষ্ঠান তালিকার মোট ও জনপ্রতি হারে গণনায় থাকে।`);
-    const flagged = landOf('district').filter((d) => d.registry?.published >= 20)
-      .map((d) => ({ d, share: d.registry.flagged / d.registry.published * 100 })).sort((a, b) => b.share - a.share).slice(0, 20);
-    window.HealthCharts.bars($('#c-flagged'), flagged.map(({ d, share }) => ({ label: place(d.name), value: share, display: pct(share),
-      detail: T(`${d.registry.flagged} of ${d.registry.published}`, `${N(d.registry.published)}টির মধ্যে ${N(d.registry.flagged)}টি`) })),
-      { title: T('Flagged share of published locations', 'প্রকাশিত অবস্থানের চিহ্নিত অংশ'), axisLabel: T('% flagged', '% চিহ্নিত'), maximum: 100, digits: 1,
-        source: T('Districts with at least 20 published locations, by recorded district.', 'অন্তত ২০টি প্রকাশিত অবস্থানসহ জেলা, নথিভুক্ত জেলা অনুযায়ী।') });
-    const status = q.coordinate_status;
-    window.HealthCharts.bars($('#c-status'), [
-      [T('Usable', 'ব্যবহারযোগ্য'), q.usable], [T('Flagged (misplaced or shared)', 'চিহ্নিত (ভুল স্থানে বা ভাগ করা)'), q.flagged],
-      [T('No coordinates', 'স্থানাঙ্ক নেই'), status.missing || 0], [T('Outside Bangladesh', 'বাংলাদেশের বাইরে'), status.outside || 0], [T('Invalid', 'অবৈধ'), status.invalid || 0]
-    ].map(([label, value]) => ({ label, value })), { title: T('Active records by location status', 'অবস্থানের অবস্থা অনুযায়ী সক্রিয় রেকর্ড'), axisLabel: T('Records', 'রেকর্ড'),
-      source: T('DGHS registry snapshot; location audit.', 'DGHS রেজিস্ট্রি স্ন্যাপশট; অবস্থান যাচাই।') });
-  }
 
   function exportTravel(level) {
     ensureTravel(level).then(() => {
@@ -1006,16 +792,17 @@
     });
   }
 
+  function staticSections() { inequality(); selects(); social(); $('#a-osm').closest('label').hidden = !state.data.osm; if ($('#a-osm').checked) drawOsm(); }
+
   async function init() {
     try {
       const levels = ['division', 'district', 'upazila'];
-      const [summary, sources, distance, quality, landDistrict, ...files] = await Promise.all([get('./data/access/summary.json'), get('./data/statistics/sources.json'),
-        get('./data/atlas/distance.json'), get('./data/atlas/location-quality.json'), get('./data/atlas/areas-district.json'),
+      const [summary, landDistrict, ...files] = await Promise.all([get('./data/access/summary.json'), get('./data/atlas/areas-district.json'),
         ...levels.map((k) => get(`./data/access/areas-${k}.json`))]);
-      if (!summary.national?.access?.blood_bank?.curve || !summary.moran || !distance.national?.primary_care?.curve) throw new Error(T('the data files are an older version; please reload the page (Ctrl+F5)', 'তথ্যের ফাইল পুরোনো সংস্করণের; পৃষ্ঠাটি আবার লোড করুন (Ctrl+F5)'));
+      if (!summary.inequality || !summary.correlations) throw new Error(T('the data files are an older version; please reload the page (Ctrl+F5)', 'তথ্যের ফাইল পুরোনো সংস্করণের; পৃষ্ঠাটি আবার লোড করুন (Ctrl+F5)'));
       const [travel, floods, overlays, osm] = await Promise.all([get('./data/access/travel.json').catch(() => null), get('./data/access/floods.json').catch(() => null),
         get('./data/floods/overlays.json').catch(() => null), get('./data/osm/additions.json').catch(() => null)]);
-      state.data = { osm, summary, sourcesUrl: sources.url, distance, quality, areas: {}, index: {}, travel, floods, overlays, travelLv: {}, floodLv: {},
+      state.data = { osm, summary, areas: {}, index: {}, travel, floods, overlays, travelLv: {}, floodLv: {},
                      land: { district: landDistrict.areas }, landIndex: { district: new Map(landDistrict.areas.map((a) => [a.pcode, a])) } };
       levels.forEach((k, i) => { state.data.areas[k] = files[i].areas; state.data.index[k] = new Map(files[i].areas.map((a) => [a.pcode, a])); });
     } catch (error) {
@@ -1032,7 +819,7 @@
     $('#a-level').addEventListener('change', (e) => showLevel(e.target.value));
     $('#a-basis').addEventListener('change', (e) => { state.basis = e.target.value; showLevel(state.level); });
     $('#a-flood').addEventListener('change', (e) => { state.flood = e.target.value; paint(); });
-    $('#a-metric').addEventListener('change', (e) => { state.measure = e.target.value; if (measure().lisa) { state.lisaKey = measure().lisa; lisaList(); } $('#a-flood-wrap').hidden = !(measure().event && state.data.floods); paint(); });
+    $('#a-metric').addEventListener('change', (e) => { state.measure = e.target.value; $('#a-flood-wrap').hidden = !(measure().event && state.data.floods); paint(); });
     $('#a-points').addEventListener('change', drawPoints);
     $('#a-osm').addEventListener('change', drawOsm);
     state.map.map.on('zoomend', () => { if ($('#a-points').checked) drawPoints(); });
@@ -1045,9 +832,10 @@
     $('#g-level').addEventListener('change', inequality);
     $('#s-x').addEventListener('change', social); $('#s-y').addEventListener('change', social);
     staticSections();
+    panelsBelow('access-map');
     await showLevel(state.level);
-    initInundMap();
-    await initFloodMap();
+    initInundMap(); panelsBelow('inund-map');
+    await initFloodMap(); panelsBelow('flood-map');
     document.addEventListener('site-language', () => { fillSelects(); paint(); staticSections(); detail(null); if (fstate.map) { floodSelects(); floodPaint(); floodDetail(null); } if (istate.map) { inundSelect(); drawInundation(); } istate.conn?.labels(); fstate.conn?.labels(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

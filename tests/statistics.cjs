@@ -8,16 +8,13 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:8000/';
  try {
   const page=await browser.newPage({viewport:{width:1440,height:1000}}), errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(new URL('statistics.html',base).href);
+  await page.goto(new URL('research.html#explore-statistics',base).href);
   await page.waitForFunction(()=>!document.querySelector('#stats-group').disabled);
-  assert.equal(await page.locator('#official-kpis strong').first().innerText(),'652');
   assert.equal(await page.locator('#statistics-division-body tr').count(),8);
-  assert.equal(await page.locator('.statistics-plot canvas').count(),7);
-  assert.equal(await page.evaluate(()=>Chart.getChart(document.querySelector('#bed-chart canvas')).config.type),'doughnut');
-  assert.deepEqual(await page.evaluate(()=>Chart.getChart(document.querySelector('#bed-chart canvas')).data.datasets[0].data),[71962,126353]);
+  assert.equal(await page.locator('.statistics-plot canvas').count(),5);
+  assert.equal(await page.evaluate(()=>Chart.getChart(document.querySelector('#ownership-chart canvas')).config.type),'doughnut');
   assert.equal(await page.evaluate(()=>Chart.getChart(document.querySelector('#division-chart canvas')).data.labels.length),8);
-  assert.deepEqual(await page.evaluate(()=>Chart.getChart(document.querySelector('#staff-chart canvas')).data.datasets.map(d=>d.data)),[[29150,6608],[37662,9420]]);
-  const pngPending=page.waitForEvent('download');await page.locator('#bed-chart .chart-download').click();
+  const pngPending=page.waitForEvent('download');await page.locator('#ownership-chart .chart-download').click();
   const png=await pngPending;assert.match(png.suggestedFilename(),/\.png$/);
   assert.deepEqual([...fs.readFileSync(await png.path()).subarray(0,8)],[137,80,78,71,13,10,26,10]);
   for(const key of Object.keys(summary.groups)){
@@ -37,7 +34,6 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:8000/';
   assert.equal(csv.trim().split('\r\n').length,9);assert.match(csv,/population_2022_adjusted/);assert.match(csv,/Blood-bank listings/);
   await page.locator('#stats-reset').click();
   assert.equal(await page.locator('#stats-group').inputValue(),'hospitals');
-  assert.equal(await page.locator('#research-cards article').count(),2);
   await page.screenshot({path:'/tmp/statistics-desktop.png',fullPage:true});
   for(const width of [390,320]){
    await page.setViewportSize({width,height:844});
@@ -49,6 +45,6 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:8000/';
   await page.reload(); await page.locator('#statistics-status.error').waitFor();
   assert.equal(await page.locator('#stats-group').isDisabled(),true);
   assert.equal(await page.locator('#registry-kpis strong').count(),0);
-  console.log('PASS: statistics sources, seven filters, eight divisions, rates, CSV, research, responsive layout and missing-data handling.');
+  console.log('PASS: statistics sources, seven filters, eight divisions, rates, CSV, responsive layout and missing-data handling.');
  } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

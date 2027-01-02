@@ -15,34 +15,11 @@ const { chromium } = require('playwright');
     });
     const base = process.env.BASE_URL || 'http://127.0.0.1:8000';
     const baseline = JSON.parse(fs.readFileSync('data/accessibility/baseline/manifest.json', 'utf8'));
-    for (const name of ['index.html', 'overview.html', 'statistics.html', 'helplines.html', 'accessibility.html']) {
-      const response = await page.request.get(`${base}/${name}`);
-      assert.equal(response.status(), 200);
-      assert.match(await response.text(), /href="\.\/analysis\.html"[^>]*>Availability<\/a>/, name);
-    }
-    await page.goto(base + '/analysis.html');
+    await page.goto(base + '/research.html#explore-tiers');
     await page.waitForFunction(() => !document.querySelector('#baseline-figure').hidden);
-    assert.equal(await page.title(), 'Availability · ShasthoPath');
-    assert.equal(await page.locator('nav[aria-label="Main navigation"] [aria-current="page"]').textContent(), 'Availability');
-    assert.equal(await page.locator('#analysis-active').textContent(), '20,206');
-    // Key findings are written from the data tables.
-    await page.waitForFunction(() => document.querySelectorAll('#key-findings-list li').length === 6);
-    const findings = await page.locator('#key-findings-list li').allTextContents();
-    assert.match(findings[0], /20,206 active facilities/);
-    assert.match(findings[1], /19\.9% of union-level facilities/);
-    assert.match(findings[2], /5\.8 per 100,000 residents in Dhaka to 12\.6 in Barisal/);
-    assert.equal(await page.getAttribute('#key-findings-list li:last-child a', 'href'), './accessibility.html');
-    assert.equal(await page.locator('.analysis-context, #interpretation').count(), 0);
-    assert.equal(await page.locator('#analysis-areas').textContent(), '616');
-    assert.equal(await page.locator('#analysis-maps').textContent(), '10');
-    assert.equal(await page.locator('#analysis-national tr').count(), 6);
-    // The planned-analysis list now lives only on the Access study page.
-    assert.equal(await page.locator('#study-modules').count(), 0);
     await page.waitForFunction(() => document.querySelectorAll('#area-ranking-chart .chart-observation').length === 8);
     assert.equal(await page.locator('#baseline-level option[value="union"]').isDisabled(), true);
-    const countBars = await page.locator('#national-count-chart .chart-observation').evaluateAll((nodes) => nodes.map((n) => Number(n.dataset.value)));
-    assert.deepEqual(countBars, baseline.national.map((r) => r.active));
-    const svgPending = page.waitForEvent('download'); await page.locator('#national-count-chart .chart-download').click();
+    const svgPending = page.waitForEvent('download'); await page.locator('#area-ranking-chart .chart-download').click();
     const svgFile = await svgPending;
     const svgText=fs.readFileSync(await svgFile.path(), 'utf8');
     assert.match(svgText, /<svg.*role="img"/);
@@ -59,8 +36,6 @@ const { chromium } = require('playwright');
     // Quoted names and embedded newlines must not corrupt the exported area table parser.
     const parsed = await page.evaluate(() => window.HealthCharts.csv('\ufeffname,value\r\n"A, B",2\r\n"C""D\nE",3\r\n'));
     assert.deepEqual(parsed, [{name:'A, B',value:'2'},{name:'C"D\nE',value:'3'}]);
-    assert.match(await page.locator('#analysis-national tr').nth(1).textContent(), /19\.9%/);
-    for (const row of baseline.national) assert((await page.locator('#analysis-national').textContent()).includes(row.active.toLocaleString('en-BD')));
     await page.selectOption('#baseline-metric', 'active_listings_per_100000_bbs_residents');
     await page.waitForFunction(() => !document.querySelector('#baseline-figure').hidden);
     assert.match(await page.locator('#baseline-image').getAttribute('src'), /division_active_listings_per_100000/);
@@ -80,8 +55,6 @@ const { chromium } = require('playwright');
     for (const width of [390, 768]) {
       await page.setViewportSize({ width, height: 844 });
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `Overflow at ${width}px`);
-      assert(await page.locator('nav[aria-label="Main navigation"] a[href="./analysis.html"]').isVisible());
-      assert(await page.locator('.analysis-jump a[href="#maps"]').isVisible());
     }
     assert.deepEqual(external, []);
     assert(!requests.includes('/data/dghs/index.json'), 'Analysis should use the saved results, not the live registry index');
@@ -98,7 +71,6 @@ const { chromium } = require('playwright');
     await page.waitForFunction(() => document.querySelector('#analysis-status').classList.contains('error'));
     assert(await page.locator('#baseline-figure').isHidden());
     assert(await page.locator('#baseline-level').isDisabled());
-    assert.equal(await page.locator('#analysis-active').textContent(), '—');
-    console.log('PASS: Analysis navigation, source-backed figures, key findings from the data, maps/CSV, division-only rates, mobile/tablet layout, failed data/image handling and no external requests');
+    console.log('PASS: appendix A4: source-backed figures, maps/CSV, division-only rates, mobile/tablet layout, failed data/image handling and no external requests');
   } finally { await browser.close(); }
 })().catch((error) => { console.error(error); process.exitCode = 1; });

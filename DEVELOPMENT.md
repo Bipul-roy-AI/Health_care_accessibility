@@ -104,9 +104,34 @@ a nearby district centre. The browser independently checks all plotted DGHS poin
 and withholds routes to rejected points. Canvas dots retain actual point locations;
 no averaged cluster centres are displayed.
 
+## Research article
+
+`research.html` is generated. Do not edit it by hand.
+
+| File | Holds |
+|---|---|
+| `scripts/research_text.py` | All text in English and Bangla, captions and references |
+| `scripts/build_research.py` | Fills numbers and tables from the data files and writes `research.html` |
+| `scripts/research_template.html`, `scripts/research_appendix.html` | Page frame and the four interactive tools |
+| `scripts/build_equity_score.py` | Writes `data/access/equity-score.json` and `.csv` |
+| `scripts/build_research_figures.py` | Writes `data/research/figures.json` (map shapes, values, curves) |
+| `research.js`, `research.css` | Figures, contents list, downloads, print layout |
+
+```bash
+python3 scripts/build_equity_score.py       # after access data change (numpy, geopandas, scipy)
+python3 scripts/build_research_figures.py   # after any result changes (geopandas)
+python3 scripts/build_research.py           # after text, data or figure changes (standard library)
+python3 scripts/build_dark_css.py           # after stylesheet changes
+NODE_PATH=... node tests/research.cjs
+```
+
+In the text, `{key}` is replaced by a number from `values()` in `build_research.py`, so results are never typed by hand. `[[fig:x]]`, `[[tab:x]]`, `[[sec:x]]`, `[[eq:x]]` and `[[ref:x]]` become numbered links. CI runs `build_research.py --check`. The registry numbers in Figure 2 are frozen in `figures.json`, so the nightly registry update does not change the article.
+
+`overview.html`, `statistics.html`, `analysis.html`, `accessibility.html` and `atlas.html` only redirect to the matching section. Their scripts now run the appendix tools.
+
 ## Access study (population access)
 
-`accessibility.html` / `accessibility.js` / `accessibility.css` show population-based access. Data come from `data/access/`, built together with the Distance atlas:
+`accessibility.js` / `accessibility.css` draw the area and flood maps in appendix A1. Data come from `data/access/`, built together with the Distance atlas:
 
 ```bash
 # once, when the census source changes (UNICEF Bangladesh dashboard of BBS Census 2022 tables):
@@ -119,7 +144,7 @@ python3 -m pytest -q tests/test_access.py
 NODE_PATH=... node tests/accessibility.cjs
 ```
 
-`scripts/population.py` holds the census-to-2015-boundary crosswalk (newer upazilas go to the unit they were carved from); review it when BBS or geoBoundaries change. `map-layers.js` provides the shared basemap/boundary control. The former Distance page (`atlas.html`) is a redirect to the Access page, whose *Land* basis and *Location data quality* section read `data/atlas/`.
+`scripts/population.py` holds the census-to-2015-boundary crosswalk (newer upazilas go to the unit they were carved from); review it when BBS or geoBoundaries change. `map-layers.js` provides the shared basemap/boundary control. The *Land* basis of the area map reads `data/atlas/`.
 
 Optional geospatial backend:
 
@@ -130,9 +155,9 @@ python3 -m unittest discover -s tests/geospatial -v
 
 `tests/geospatial` is a separate optional-dependency suite, exercised by its own workflow. Test grids are fictional and temporary. Do not deploy them as study results. Input/output directories are ignored; a completed model manifest and substantive source/travel validation precede publishing any real result. See [ACCESSIBILITY.md](docs/ACCESSIBILITY.md).
 
-## Analysis results page
+## Availability baseline (appendix A4)
 
-`analysis.html`, `analysis.js` and `analysis.css` present the frozen availability baseline from `data/accessibility/baseline/manifest.json`. Keep these source dates separate from daily registry updates. All main pages link to Analysis; both deployment workflows copy its assets, and `version_assets.py` versions its CSS/JS. No live DGHS index or external tile request is needed on this page. The existing accessibility study page links to these results.
+`analysis.js` and `analysis.css` present the frozen availability baseline from `data/accessibility/baseline/manifest.json`. Keep these source dates separate from daily registry updates. Both deployment workflows copy its assets, and `version_assets.py` versions its CSS/JS. No live DGHS index or external tile request is needed on this page. The existing accessibility study page links to these results.
 
 ```bash
 BASE_URL=http://127.0.0.1:8000 NODE_PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules node tests/analysis.cjs
@@ -146,9 +171,9 @@ Browser checks cover navigation, source-backed figures, map changes, division-on
 
 `prepare_study_status.py` records the motorised-only, 30/60/120 minute scenario and audits available inputs. `data/accessibility/study-status.json` describes readiness only; it never claims AccessMod 5 or the pilot was run. See [ADVANCED_ANALYSIS_INPUTS.md](docs/ADVANCED_ANALYSIS_INPUTS.md) for the required data and transport handoff.
 
-## Statistics visual dashboard
+## Statistics by division (appendix A3)
 
-The Statistics page uses vendored Chart.js 4.5.1 (`vendor/chartjs/`, official npm integrity verified, MIT) through `statistics-charts.js`. The other pages retain `charts.js`. Seven Statistics charts cover bed and ownership donuts, grouped workforce columns, facility/district rankings, division columns and population-share comparisons. Source tables/definitions remain unchanged. Figures include filter context and source dates; each offers PNG export and a local exact-value table. No runtime CDN requests are needed. Both deployment workflows copy the renderer and the existing recursive vendor copy includes the pinned library. The asset versioner fingerprints both scripts.
+The tool uses vendored Chart.js 4.5.1 (`vendor/chartjs/`, official npm integrity verified, MIT) through `statistics-charts.js`. The other pages retain `charts.js`. Five charts cover an ownership donut, facility/district rankings, division columns and population-share comparisons. Source tables/definitions remain unchanged. Figures include filter context and source dates; each offers PNG export and a local exact-value table. No runtime CDN requests are needed. Both deployment workflows copy the renderer and the existing recursive vendor copy includes the pinned library. The asset versioner fingerprints both scripts.
 
 `tests/statistics.cjs` verifies real chart datasets, seven filters, population rates, PNG/CSV exports, mobile layout and missing-data handling. Pasted page text contains canvas fallback tables rather than the plotted shapes; open the website or its PNG exports to see the figures.
 

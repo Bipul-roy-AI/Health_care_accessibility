@@ -7,7 +7,7 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:8000';
 // Basemap tiles are the only external requests the Distance page may make; tests answer them with a blank PNG.
 const TILE_HOSTS = /(^|\.)(tile\.openstreetmap\.org|tile\.opentopomap\.org)$/;
 const BLANK_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=', 'base64');
-const PAGES = ['index.html', 'overview.html', 'statistics.html', 'analysis.html', 'accessibility.html', 'helplines.html'];
+const PAGES = ['index.html', 'research.html', 'helplines.html'];
 
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || (fs.existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : chromium.executablePath()), headless: true, args: ['--no-sandbox'] });
@@ -21,18 +21,18 @@ const PAGES = ['index.html', 'overview.html', 'statistics.html', 'analysis.html'
   const context = await browser.newContext({ viewport: { width: 1360, height: 900 }, acceptDownloads: true });
   await context.route((url) => TILE_HOSTS.test(url.hostname), (route) => route.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
 
-  // The Distance page now lives on the Access page: old links redirect (keeping any #section).
-  const moved = await context.newPage();
-  watch(moved);
-  await moved.goto(base + '/atlas.html');
-  await moved.waitForURL(/accessibility\.html#map-section$/);
-  await moved.goto(base + '/atlas.html#quality');
-  await moved.waitForURL(/accessibility\.html#quality$/);
-  await moved.close();
+  // The former tabs are parts of the research article: old links redirect to the matching section.
+  for (const [from, to] of [['atlas.html', 'map-section'], ['overview.html', 'explore-registry'], ['statistics.html', 'r-system'], ['analysis.html#maps', 'explore-tiers'], ['accessibility.html', 'r-distance'], ['accessibility.html#floods', 'r-floods']]) {
+    const moved = await context.newPage();
+    watch(moved);
+    await moved.goto(`${base}/${from}`);
+    await moved.waitForURL(new RegExp(`research\\.html#${to}$`));
+    await moved.close();
+  }
 
   const page = await context.newPage();
   watch(page);
-  await page.goto(base + '/accessibility.html');
+  await page.goto(base + '/research.html#explore-areas');
   await page.evaluate(() => localStorage.removeItem('shasthopath-language'));
   await page.reload();
   await page.waitForSelector('#atlas-content:not([hidden])', { timeout: 30000 });
@@ -40,20 +40,18 @@ const PAGES = ['index.html', 'overview.html', 'statistics.html', 'analysis.html'
   // Language: switch, persist across pages, every page translated.
   await page.click('#language');
   assert.equal(await page.getAttribute('html', 'lang'), 'bn');
-  assert.equal(await page.textContent('h1'), 'স্বাস্থ্যসেবায় প্রবেশগম্যতা');
-  assert.match(await page.textContent('#k-public5'), /[০-৯]/);
+  assert.equal(await page.textContent('h1'), 'বাংলাদেশে স্বাস্থ্যসেবায় ভৌগোলিক প্রবেশগম্যতা: বিভাগ থেকে ইউনিয়ন পর্যন্ত প্রতিষ্ঠান, দূরত্ব, যাতায়াতের সময়, বন্যা ও সমতা');
   assert.equal((await page.textContent('#access-map .map-layer-control .map-layer-row span')).trim(), 'বেসম্যাপ');
   for (const name of PAGES) {
     const p = await context.newPage(); // same context: shares the stored language
-    watch(p, name === 'index.html' || name === 'overview.html');
+    watch(p, name === 'index.html');
     await p.goto(`${base}/${name}`);
     await p.waitForTimeout(1500);
     assert.equal(await p.getAttribute('html', 'lang'), 'bn', `${name} should open in Bangla`);
     assert.equal((await p.textContent('#language')).trim(), 'English', name);
     assert.match(await p.textContent('h1'), /[ঀ-৿]/, `${name} heading in Bangla`);
     const navLinks = await p.$$eval('nav[aria-label="Main navigation"] a', (as) => as.map((a) => a.textContent));
-    assert.equal(navLinks.length, 6, name);
-    assert.ok(!(await p.$('nav[aria-label="Main navigation"] a[href="./atlas.html"]')), `${name} still links the old Distance page`);
+    assert.equal(navLinks.length, 3, name);
     navLinks.forEach((t) => assert.match(t, /[ঀ-৿]/, `${name} nav "${t}"`));
     assert.match(await p.title(), /স্বাস্থ্যপথ/, `${name} title`);
     await p.close();
@@ -61,10 +59,10 @@ const PAGES = ['index.html', 'overview.html', 'statistics.html', 'analysis.html'
   await page.click('#language');
   assert.equal(await page.getAttribute('html', 'lang'), 'en');
 
-  // No page links to the removed research page.
+  // No page links to the former tabs.
   for (const name of PAGES) {
     const text = await (await page.request.get(`${base}/${name}`)).text();
-    assert.doesNotMatch(text, /research\.html|Al Jubaer|aljubaer/i, name);
+    assert.doesNotMatch(text, /href="\.\/(overview|statistics|analysis|accessibility|atlas)\.html|Al Jubaer|aljubaer/i, name);
     assert.match(text, /src="\.\/i18n\.js/, `${name} loads i18n.js`);
   }
 
@@ -88,7 +86,7 @@ const PAGES = ['index.html', 'overview.html', 'statistics.html', 'analysis.html'
     assert.equal(bg, 'rgb(15, 26, 23)', `${name} body background`);
   }
   // Charts take the dark chrome; their downloads keep light fallbacks.
-  await dark.goto(base + '/accessibility.html');
+  await dark.goto(base + '/research.html#explore-areas');
   await dark.waitForSelector('#c-rank svg');
   assert.equal(await dark.$eval('#c-rank svg', (svg) => getComputedStyle(svg).backgroundColor), 'rgb(15, 26, 23)');
   assert.match(await dark.$eval('#c-rank svg', (svg) => svg.getAttribute('style')), /var\(--chart-bg, white\)/);
@@ -105,8 +103,8 @@ const PAGES = ['index.html', 'overview.html', 'statistics.html', 'analysis.html'
 
   // An outdated data file must produce a visible message, never empty sections.
   const stale = await context.newPage();
-  await stale.route('**/data/atlas/distance.json', (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ classes: {}, national: {} }) }));
-  await stale.goto(base + '/accessibility.html');
+  await stale.route('**/data/access/summary.json', (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ classes: {}, national: {} }) }));
+  await stale.goto(base + '/research.html#explore-areas');
   await stale.waitForFunction(() => !document.querySelector('#atlas-status').hidden && document.querySelector('#atlas-content').hidden, null, { timeout: 30000 });
   assert.match(await stale.textContent('#atlas-status'), /older version|could not be loaded/);
   await stale.close();
@@ -114,5 +112,5 @@ const PAGES = ['index.html', 'overview.html', 'statistics.html', 'analysis.html'
   if (errors.length) console.error(errors.join("\n"));
   assert.deepEqual(errors, []);
   await browser.close();
-  console.log('PASS: Distance page redirects to Access (hash kept); English/Bangla on all 6 pages with persistence; 6-item navigation; dark mode (device setting, toggle, persistence, charts, mobile); stale-data message.');
+  console.log('PASS: the former tabs redirect to the article; English/Bangla on all pages with persistence; 3-item navigation; dark mode (device setting, toggle, persistence, charts, mobile); stale-data message.');
 })().catch((error) => { console.error(error); process.exit(1); });

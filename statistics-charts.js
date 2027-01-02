@@ -85,16 +85,5 @@
     }
     mount(target, config, { title, height: opt.kind === 'doughnut' ? 400 : opt.kind === 'columns' ? 440 : Math.max(310, rows.length * 47 + 160) }, [[L('Category', 'শ্রেণি'), opt.axisLabel || 'Value'], ...rows.map((r) => [r.label, r.value])]);
   }
-  function staffing(target, health) {
-    const title = L('DGHS workforce: existing staff and sanctioned posts', 'DGHS জনবল: কর্মরত ও অনুমোদিত পদ');
-    const rows = [[L('Doctors', 'চিকিৎসক'), health.doctorsUnderDGHS], [L('Medical technologists', 'মেডিকেল টেকনোলজিস্ট'), health.medicalTechnologistsUnderDGHS]];
-    const config = { type: 'bar', plugins: [figurePlugin], data: { labels: rows.map(([label]) => wrap(label, 18)), datasets: [
-      { label: L('Existing staff', 'কর্মরত'), data: rows.map(([, v]) => v.existing), backgroundColor: '#267a66', maxBarThickness: 42 },
-      { label: L('Sanctioned posts', 'অনুমোদিত পদ'), data: rows.map(([, v]) => v.sanctioned), backgroundColor: '#bba984', maxBarThickness: 42 }
-    ] }, options: options(title, L('BBS Yearbook 2025, table 13.01; original source: DGHS.', 'BBS বর্ষগ্রন্থ ২০২৫, সারণি ১৩.০১; মূল উৎস: DGHS।')) };
-    config.options.plugins.legend = { display: true, position: 'bottom', labels: { usePointStyle: true, font: { size: 13 } } };
-    config.options.scales = { x: { grid: { display: false }, ticks: { color: css('--chart-text', '#456456') } }, y: { beginAtZero: true, grid: { color: css('--chart-grid', '#e5ece7') }, title: { display: true, text: L('Staff or posts, 2025', 'জনবল / পদ · ২০২৫'), color: css('--chart-text', '#456456') } } };
-    mount(target, config, { title, height: 420 }, [[L('Staff category', 'জনবলের ধরন'), L('Existing staff', 'কর্মরত'), L('Sanctioned posts', 'অনুমোদিত পদ')], ...rows.map(([label, v]) => [label, v.existing, v.sanctioned])]);
-  }
-  window.StatisticsCharts = { plot, staffing };
+  window.StatisticsCharts = { plot };
 })();
